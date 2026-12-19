@@ -3,18 +3,21 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
+  ChevronRight,
   ClipboardCheck,
   Compass,
   FileSpreadsheet,
+  Home,
   Scale,
-  Target,
-  Users,
 } from "lucide-react";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { SECTORAL_TRAINING_BUDGET_MANDATES } from "@/lib/catalog/mandatory-training";
 import { SectoralBudgetCalculator } from "@/components/catalog/SectoralBudgetCalculator";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import {
+  HRD_PILLARS,
+  HrdSolutionsExplorer,
+  type HrdSolutionCardData,
+} from "@/components/hrd/HrdSolutionsExplorer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
@@ -40,139 +43,229 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-interface HrdSolutionItem {
-  no: string;
-  title: string;
-  problem: string;
-  approach: string;
-  stages: string[];
-  stakeholders: string;
-  deliverables: string;
-  businessValue: string;
-  ctaHref: string;
-  ctaLabel: string;
-}
-
-const HRD_SOLUTIONS_10: HrdSolutionItem[] = [
+const HRD_SOLUTIONS_10: HrdSolutionCardData[] = [
   {
     no: "01",
+    pillarId: "diagnosa",
     title: "Training Needs Analysis (TNA) Berbasis RBB",
-    problem: "Usulan pelatihan dari divisi sering bersifat reaktif dan belum terhubung ke sasaran Rencana Bisnis Bank (RBB) maupun temuan audit.",
-    approach: "Pemetaan kebutuhan pelatihan berbasis KPI unit kerja, perubahan regulasi OJK/BI, dan kesenjangan kompetensi prioritas.",
-    stages: ["Briefing sasaran RBB & KPI", "Kuesioner & wawancara user division", "Prioritas program & matriks TNA"],
+    problem:
+      "Usulan pelatihan dari divisi sering bersifat reaktif dan belum terhubung ke sasaran Rencana Bisnis Bank (RBB) maupun temuan audit.",
+    approach:
+      "Pemetaan kebutuhan pelatihan berbasis KPI unit kerja, perubahan regulasi OJK/BI, dan kesenjangan kompetensi prioritas.",
+    stages: [
+      "Briefing sasaran RBB & KPI",
+      "Kuesioner & wawancara user division",
+      "Prioritas program & matriks TNA",
+    ],
     stakeholders: "Head of HC, L&D Manager, Kepala Divisi Bisnis & Risiko",
     deliverables: "Dokumen TNA Unit Kerja, Peta Prioritas Program (T/S/R), Rekomendasi Katalog 2027",
-    businessValue: "Anggaran training fokus pada kesenjangan kompetensi yang berdampak langsung pada target bisnis dan kepatuhan.",
+    businessValue:
+      "Anggaran training fokus pada kesenjangan kompetensi yang berdampak langsung pada target bisnis dan kepatuhan.",
     ctaHref: "/tna",
     ctaLabel: "Isi Formulir TNA Online",
   },
   {
     no: "02",
+    pillarId: "diagnosa",
     title: "Competency Gap Assessment",
-    problem: "Sulit membedakan pegawai yang membutuhkan pelatihan teknis mendasar vs penguatan manajerial lanjutan.",
-    approach: "Pemetaan level kompetensi aktual terhadap target level jabatan (Level 1 Basic hingga Level 4 Executive).",
-    stages: ["Penetapan standar level jabatan", "Asesmen kesenjangan per fungsi", "Rekomendasi Individual Development Plan (IDP)"],
+    problem:
+      "Sulit membedakan pegawai yang membutuhkan pelatihan teknis mendasar vs penguatan manajerial lanjutan.",
+    approach:
+      "Pemetaan level kompetensi aktual terhadap target level jabatan (Level 1 Basic hingga Level 4 Executive).",
+    stages: [
+      "Penetapan standar level jabatan",
+      "Asesmen kesenjangan per fungsi",
+      "Rekomendasi Individual Development Plan (IDP)",
+    ],
     stakeholders: "Talent Management, HR Business Partner, L&D",
     deliverables: "Laporan Gap Kompetensi per Fungsi, Peta Rekomendasi IDP",
-    businessValue: "Peserta masuk ke kelas yang tepat sasaran sehingga waktu kerja tidak terbuang untuk materi yang tidak relevan.",
+    businessValue:
+      "Peserta masuk ke kelas yang tepat sasaran sehingga waktu kerja tidak terbuang untuk materi yang tidak relevan.",
     ctaHref: "/pathway",
     ctaLabel: "Lihat Matriks 13 Fungsi × 4 Level",
   },
   {
     no: "03",
+    pillarId: "diagnosa",
     title: "Annual Training Plan & Kalender 12 Bulan",
-    problem: "Pelaksanaan pelatihan sering menumpuk di akhir tahun karena tidak ada jadwal terstruktur sejak Q1.",
-    approach: "Penyusunan kalender pembelajaran 12 bulan yang diselaraskan dengan siklus pelaporan, audit, dan batas RBB.",
-    stages: ["Inventarisasi kebutuhan lintas divisi", "Penjadwalan per kuartal & segmen", "Review berkala Q1–Q4"],
+    problem:
+      "Pelaksanaan pelatihan sering menumpuk di akhir tahun karena tidak ada jadwal terstruktur sejak Q1.",
+    approach:
+      "Penyusunan kalender pembelajaran 12 bulan yang diselaraskan dengan siklus pelaporan, audit, dan batas RBB.",
+    stages: [
+      "Inventarisasi kebutuhan lintas divisi",
+      "Penjadwalan per kuartal & segmen",
+      "Review berkala Q1–Q4",
+    ],
     stakeholders: "L&D Manager, Corporate University, Divisi Perencanaan Strategis",
     deliverables: "Kalender Pelatihan 12 Bulan, Rencana Batch per Kuartal",
-    businessValue: "Realisasi pelatihan merata sepanjang tahun dan ketersediaan trainer praktisi lebih terjamin.",
+    businessValue:
+      "Realisasi pelatihan merata sepanjang tahun dan ketersediaan trainer praktisi lebih terjamin.",
     ctaHref: "/kalender",
     ctaLabel: "Lihat Kalender Perbankan 2027",
   },
   {
     no: "04",
+    pillarId: "arsitektur",
     title: "Training Budget Optimization (Efisiensi 6–21%)",
-    problem: "Pembelian kelas secara ad-hoc membuat biaya per peserta tinggi dan proses pengadaan berulang.",
-    approach: "Analisis titik impas (breakeven) In-House vs Publik serta konsolidasi ke skema Multi-Batch atau Annual Learning Partnership.",
-    stages: ["Audit rencana jumlah kelas & peserta", "Simulasi breakeven & Learning Credits", "Penetapan 1 kontrak kemitraan tahunan"],
+    problem:
+      "Pembelian kelas secara ad-hoc membuat biaya per peserta tinggi dan proses pengadaan berulang.",
+    approach:
+      "Analisis titik impas (breakeven) In-House vs Publik serta konsolidasi ke skema Multi-Batch atau Annual Learning Partnership.",
+    stages: [
+      "Audit rencana jumlah kelas & peserta",
+      "Simulasi breakeven & Learning Credits",
+      "Penetapan 1 kontrak kemitraan tahunan",
+    ],
     stakeholders: "Head of HR, Procurement / Vendor Management, Finance",
     deliverables: "Simulasi Efisiensi Anggaran, Proposal Annual Learning Partnership",
-    businessValue: "Efisiensi biaya 6–21% dengan tata kelola administrasi pengadaan yang jauh lebih ringkas.",
+    businessValue:
+      "Efisiensi biaya 6–21% dengan tata kelola administrasi pengadaan yang jauh lebih ringkas.",
     ctaHref: "/harga",
     ctaLabel: "Buka Kalkulator & Paket Kemitraan",
   },
   {
     no: "05",
+    pillarId: "arsitektur",
     title: "Learning Path Development (15 Jalur Karier)",
-    problem: "Pelatihan berjalan parsial tanpa kesinambungan dari staf baru hingga pimpinan cabang/divisi.",
-    approach: "Penerapan 15 Learning Pathway spesialis yang menghubungkan modul Basic → Intermediate → Advanced → Executive.",
-    stages: ["Pemilihan fungsi prioritas", "Penyesuaian urutan modul & sertifikasi", "Rollout bertahap per angkatan"],
+    problem:
+      "Pelatihan berjalan parsial tanpa kesinambungan dari staf baru hingga pimpinan cabang/divisi.",
+    approach:
+      "Penerapan 15 Learning Pathway spesialis yang menghubungkan modul Basic → Intermediate → Advanced → Executive.",
+    stages: [
+      "Pemilihan fungsi prioritas",
+      "Penyesuaian urutan modul & sertifikasi",
+      "Rollout bertahap per angkatan",
+    ],
     stakeholders: "Corporate University, Talent Development, HRBP",
     deliverables: "Blueprint Jalur Pembelajaran Spesialis, Urutan Kurikulum Multi-Tahap",
-    businessValue: "Mempercepat kesiapan kaderisasi pejabat kunci (branch manager, credit officer, risk & audit leader).",
+    businessValue:
+      "Mempercepat kesiapan kaderisasi pejabat kunci (branch manager, credit officer, risk & audit leader).",
     ctaHref: "/pathway",
     ctaLabel: "Jelajahi 15 Learning Pathway",
   },
   {
     no: "06",
+    pillarId: "arsitektur",
     title: "Employee Competency Framework",
-    problem: "Kamus kompetensi dan katalog pelatihan sering terpisah sehingga HRD kesulitan mencocokkan program.",
-    approach: "Integrasi 6 Kompetensi Inti seluruh pegawai bank dengan Matriks Kompetensi 13 Fungsi × 4 Jenjang Jabatan.",
-    stages: ["Review struktur jabatan bank", "Pemetaan kompetensi inti & teknis", "Tautan langsung ke kode program pelatihan"],
+    problem:
+      "Kamus kompetensi dan katalog pelatihan sering terpisah sehingga HRD kesulitan mencocokkan program.",
+    approach:
+      "Integrasi 6 Kompetensi Inti seluruh pegawai bank dengan Matriks Kompetensi 13 Fungsi × 4 Jenjang Jabatan.",
+    stages: [
+      "Review struktur jabatan bank",
+      "Pemetaan kompetensi inti & teknis",
+      "Tautan langsung ke kode program pelatihan",
+    ],
     stakeholders: "Organization Development (OD), Head of HC",
     deliverables: "Matriks Kompetensi Terpetakan ke Katalog Program & Flagship",
-    businessValue: "Mempermudah penyusunan IDP, promosi jabatan, dan pertanggungjawaban pengembangan SDM ke Direksi.",
+    businessValue:
+      "Mempermudah penyusunan IDP, promosi jabatan, dan pertanggungjawaban pengembangan SDM ke Direksi.",
     ctaHref: "/pathway#matriks-fungsi",
     ctaLabel: "Lihat Competency Matrix",
   },
   {
     no: "07",
+    pillarId: "eksekusi",
     title: "Customized In-House Training",
-    problem: "Materi pelatihan umum sering terlalu normatif dan tidak menyentuh kasus transaksi atau kendala riil bank.",
-    approach: "Kustomisasi silabus 25 elemen, studi kasus internal, serta fasilitasi oleh praktisi senior sesuai segmen bank.",
-    stages: ["Intake kebutuhan & topik khusus", "Penyusunan draft silabus < 24 jam", "Pelaksanaan & debrief hasil kelas"],
+    problem:
+      "Materi pelatihan umum sering terlalu normatif dan tidak menyentuh kasus transaksi atau kendala riil bank.",
+    approach:
+      "Kustomisasi silabus 25 elemen, studi kasus internal, serta fasilitasi oleh praktisi senior sesuai segmen bank.",
+    stages: [
+      "Intake kebutuhan & topik khusus",
+      "Penyusunan draft silabus < 24 jam",
+      "Pelaksanaan & debrief hasil kelas",
+    ],
     stakeholders: "L&D, Unit Bisnis, Unit Operasional & TI",
     deliverables: "Silabus Kustom 25 Elemen, Workbook & Template Kerja, Laporan Evaluasi",
-    businessValue: "Peserta langsung membawa alat kerja dan rencana aksi yang dapat diterapkan keesokan harinya.",
+    businessValue:
+      "Peserta langsung membawa alat kerja dan rencana aksi yang dapat diterapkan keesokan harinya.",
     ctaHref: "/in-house-training-perbankan",
     ctaLabel: "Pelajari In-House Training",
   },
   {
     no: "08",
+    pillarId: "eksekusi",
     title: "Technical & Regulatory Upskilling (OJK / BI / PDP)",
-    problem: "Perubahan ketentuan OJK & BI (POJK 17/2026 RBB, CRMS, ICOFR, PTIBU, UU PDP, APU PPT) menuntut kesiapan cepat lintas fungsi.",
-    approach: "Kurasi program berbasis Radar Regulasi 2027 dan 30 acuan ketentuan/standar resmi perbankan.",
-    stages: ["Pemetaan dampak regulasi ke unit kerja", "Workshop teknis & simulasi kepatuhan", "Review kesiapan dokumen/kontrol"],
+    problem:
+      "Perubahan ketentuan OJK & BI (POJK 17/2026 RBB, CRMS, ICOFR, PTIBU, UU PDP, APU PPT) menuntut kesiapan cepat lintas fungsi.",
+    approach:
+      "Kurasi program berbasis Radar Regulasi 2027 dan 30 acuan ketentuan/standar resmi perbankan.",
+    stages: [
+      "Pemetaan dampak regulasi ke unit kerja",
+      "Workshop teknis & simulasi kepatuhan",
+      "Review kesiapan dokumen/kontrol",
+    ],
     stakeholders: "Compliance, Risk Management, Internal Audit, Legal, IT Security",
     deliverables: "Pemahaman Operasional Regulasi, Checklist Kesiapan & Kertas Kerja Kontrol",
-    businessValue: "Mengurangi risiko temuan pemeriksaan regulator dan memperkuat tata kelola bank.",
+    businessValue:
+      "Mengurangi risiko temuan pemeriksaan regulator dan memperkuat tata kelola bank.",
     ctaHref: "/regulasi",
     ctaLabel: "Buka Radar Regulasi 2027",
   },
   {
     no: "09",
+    pillarId: "dampak",
     title: "Leadership & Managerial Development",
-    problem: "Staf teknis berprestasi sering kesulitan saat dipromosikan menjadi Supervisor, Branch Manager, atau Kepala Divisi.",
-    approach: "Program kepemimpinan perbankan berbasis kasus nyata: coaching tim cabang, manajemen kinerja, negosiasi, dan kepemimpinan strategis.",
-    stages: ["Pemetaan tantangan kepemimpinan per jenjang", "Workshop & simulasi coaching", "Action plan 30–60–90 hari"],
+    problem:
+      "Staf teknis berprestasi sering kesulitan saat dipromosikan menjadi Supervisor, Branch Manager, atau Kepala Divisi.",
+    approach:
+      "Program kepemimpinan perbankan berbasis kasus nyata: coaching tim cabang, manajemen kinerja, negosiasi, dan kepemimpinan strategis.",
+    stages: [
+      "Pemetaan tantangan kepemimpinan per jenjang",
+      "Workshop & simulasi coaching",
+      "Action plan 30–60–90 hari",
+    ],
     stakeholders: "Direksi, Head of HC, Pemimpin Wilayah & Cabang",
     deliverables: "Toolkit Kepemimpinan & Coaching, Action Plan Peningkatan Kinerja Unit",
-    businessValue: "Meningkatkan efektivitas supervisi cabang, retensi talenta, dan pencapaian target tim.",
+    businessValue:
+      "Meningkatkan efektivitas supervisi cabang, retensi talenta, dan pencapaian target tim.",
     ctaHref: "/academy/leadership-human-capital-professional",
     ctaLabel: "Lihat Program Leadership Academy",
   },
   {
     no: "10",
+    pillarId: "dampak",
     title: "Training Effectiveness Evaluation (Kirkpatrick L1–L4)",
-    problem: "Direksi dan komite anggaran menanyakan bukti hasil pelatihan di luar sekadar daftar hadir dan skor kepuasan.",
-    approach: "Evaluasi berjenjang dari reaksi & pembelajaran (Level 1–2 di setiap kelas) hingga review penerapan perilaku & KPI 30–60–90 hari (Level 3–4 untuk program strategis).",
-    stages: ["Pre-test & post-test terukur", "Review deliverable & action plan", "Sesi follow-up implementasi 30–90 hari"],
+    problem:
+      "Direksi dan komite anggaran menanyakan bukti hasil pelatihan di luar sekadar daftar hadir dan skor kepuasan.",
+    approach:
+      "Evaluasi berjenjang dari reaksi & pembelajaran (Level 1–2 di setiap kelas) hingga review penerapan perilaku & KPI 30–60–90 hari (Level 3–4 untuk program strategis).",
+    stages: [
+      "Pre-test & post-test terukur",
+      "Review deliverable & action plan",
+      "Sesi follow-up implementasi 30–90 hari",
+    ],
     stakeholders: "Head of HC, L&D, Atasan Langsung Peserta, Direksi",
     deliverables: "Laporan Pre/Post-Test, Ringkasan Deliverable Unit, Evaluasi Tindak Lanjut",
-    businessValue: "Memberikan bukti terukur bagi HRD dalam mengevaluasi efektivitas investasi pengembangan SDM.",
+    businessValue:
+      "Memberikan bukti terukur bagi HRD dalam mengevaluasi efektivitas investasi pengembangan SDM.",
     ctaHref: "/tentang",
     ctaLabel: "Pelajari Model Evaluasi Seraya Institute",
+  },
+];
+
+const EXECUTIVE_METRICS = [
+  {
+    value: "10",
+    label: "Kapabilitas End-to-End",
+    detail: "TNA, arsitektur kompetensi, eksekusi hingga evaluasi L1–L4",
+  },
+  {
+    value: "6–21%",
+    label: "Efisiensi Biaya Tahunan",
+    detail: "Melalui konsolidasi skema Annual Learning Partnership",
+  },
+  {
+    value: "< 24 Jam",
+    label: "Target Draft Silabus",
+    detail: "Struktur 25 elemen terstandar untuk kesiapan pengadaan bank",
+  },
+  {
+    value: "13 × 4",
+    label: "Matriks Kompetensi",
+    detail: "13 fungsi kunci perbankan × 4 jenjang jabatan (Basic–Executive)",
   },
 ];
 
@@ -218,192 +311,261 @@ export default async function HrdSolutionCenterPage() {
   ];
 
   return (
-    <div>
+    <div className="bg-[var(--surface)]">
       <JsonLd data={schemas} nonce={nonce} />
 
-      <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: "Solusi HRD & Corporate University Bank" }]} />
-          <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#E2C78E]">
-              <Users className="h-3.5 w-3.5" /> Solutions for HRD, Human Capital &amp; Corporate University
-            </span>
-            <h1 className="mt-4 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-5xl">
-              10 Solusi Pengembangan SDM untuk Divisi HRD, L&amp;D &amp; Corporate University Bank
-            </h1>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Dirancang khusus untuk menjawab tantangan praktis Head of Human Capital, L&amp;D Manager,
-              HRBP, dan Procurement perbankan—mulai dari pemetaan TNA, optimalisasi anggaran tahunan,
-              hingga evaluasi efektivitas pelatihan pasca kelas.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/hrd-planner"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
-              >
-                <Compass className="h-4 w-4" />
-                Gunakan HRD Training Planner
-              </Link>
-              <Link
-                href="/tna"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
-              >
-                <ClipboardCheck className="h-4 w-4" />
-                Isi TNA Form / RFQ 2027
-              </Link>
-              <Link
-                href="/dokumen"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
-              >
-                <FileSpreadsheet className="h-4 w-4 text-[#0F766E]" />
-                Unduh Paket Katalog &amp; Template HRD
-              </Link>
+      {/* ================================================================= */}
+      {/* 1. EXECUTIVE HERO BAND (Big 4 Institutional Navy Split Layout)    */}
+      {/* ================================================================= */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#061830] text-white">
+        {/* Crisp top gold hairline */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#A8843E] via-[#E2C78E] to-[#A8843E]"
+        />
+        {/* Subtle architectural drafting grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #FFFFFF 1px, transparent 1px), linear-gradient(to bottom, #FFFFFF 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+        />
+        {/* Soft directional navy spotlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 80% at 88% 18%, rgba(27,75,138,0.42), transparent 60%)",
+          }}
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-10 lg:px-8 lg:pb-20">
+          {/* Minimal Integrated Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-xs text-slate-300/80">
+            <Link href="/" className="inline-flex items-center gap-1 transition hover:text-[#E2C78E]">
+              <Home className="h-3.5 w-3.5" />
+              <span>Beranda</span>
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
+            <span className="font-semibold text-white">Solusi HRD &amp; Corporate University Bank</span>
+          </nav>
+
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            {/* Left Column: Editorial Headline & Action Hierarchy */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-3">
+                <span className="h-[2px] w-8 bg-[#E2C78E]" aria-hidden="true" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#E2C78E]">
+                  Banking Human Capital Practice
+                </span>
+              </div>
+
+              <h1 className="mt-4 font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[50px]">
+                Solusi Pengembangan SDM untuk{" "}
+                <span className="italic text-[#E2C78E]">HRD, L&amp;D &amp; Corporate University</span>{" "}
+                Bank
+              </h1>
+
+              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-200/85 sm:text-base">
+                Dirancang khusus untuk Head of Human Capital, L&amp;D Manager, HRBP, dan
+                Procurement perbankan—menyatukan pemetaan TNA berbasis RBB, optimalisasi anggaran
+                tahunan, eksekusi kelas kustom, dan evaluasi dampak pasca kelas.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/hrd-planner"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-md bg-[#E2C78E] px-5 text-sm font-bold text-[#061830] transition hover:bg-white"
+                >
+                  <Compass className="h-4 w-4" />
+                  Gunakan HRD Training Planner
+                </Link>
+                <Link
+                  href="/tna"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-md border border-white/30 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-[#E2C78E] hover:bg-white/10"
+                >
+                  <ClipboardCheck className="h-4 w-4 text-[#E2C78E]" />
+                  Isi TNA Form / RFQ 2027
+                </Link>
+                <Link
+                  href="/dokumen"
+                  className="inline-flex min-h-[46px] items-center gap-2 px-2 text-sm font-semibold text-slate-200 underline decoration-white/30 underline-offset-4 transition hover:text-[#E2C78E] hover:decoration-[#E2C78E]"
+                >
+                  <FileSpreadsheet className="h-4 w-4 text-[#E2C78E]" />
+                  Unduh Paket Katalog &amp; Template HRD
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Column: Big 4 Executive Summary Dossier */}
+            <div className="lg:col-span-5">
+              <div className="border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-7">
+                <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
+                  <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#E2C78E]">
+                    Executive Brief
+                  </span>
+                  <span className="font-mono text-[10.5px] tracking-wider text-slate-300/75">
+                    KATALOG 2027
+                  </span>
+                </div>
+
+                <dl className="divide-y divide-white/10">
+                  {EXECUTIVE_METRICS.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="grid grid-cols-12 items-baseline gap-3 py-3.5 first:pt-4 last:pb-0"
+                    >
+                      <dt className="col-span-4 font-editorial text-2xl font-semibold text-white tabular-nums sm:text-[26px]">
+                        {metric.value}
+                      </dt>
+                      <dd className="col-span-8">
+                        <p className="text-xs font-bold text-white">{metric.label}</p>
+                        <p className="mt-0.5 text-[11.5px] leading-snug text-slate-300/80">
+                          {metric.detail}
+                        </p>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-6 md:grid-cols-2">
-          {HRD_SOLUTIONS_10.map((sol) => (
-            <article key={sol.no} className="rti-card flex flex-col justify-between p-6">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-7 w-10 items-center justify-center rounded bg-[#0B1F3A] font-mono text-xs font-bold text-[#E2C78E]">
-                    {sol.no}
-                  </span>
-                  <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
-                    {sol.stakeholders}
-                  </span>
-                </div>
-
-                <h2 className="mt-3 font-sans text-lg font-bold text-[var(--text-primary)]">
-                  {sol.title}
-                </h2>
-
-                <div className="mt-4 space-y-3 text-xs leading-relaxed">
-                  <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3">
-                    <p className="font-bold text-[#0B1F3A] dark:text-[#E2C78E]">Tantangan Umum HRD</p>
-                    <p className="mt-1 text-[var(--text-secondary)]">{sol.problem}</p>
-                  </div>
-
-                  <div>
-                    <p className="font-bold text-[var(--royal)]">Pendekatan Seraya Institute</p>
-                    <p className="mt-1 text-[var(--text-secondary)]">{sol.approach}</p>
-                  </div>
-
-                  <div>
-                    <p className="font-bold text-[var(--text-primary)]">Tahapan Pelaksanaan</p>
-                    <ol className="mt-1.5 flex flex-wrap gap-1.5">
-                      {sol.stages.map((st, idx) => (
-                        <li
-                          key={st}
-                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)]"
-                        >
-                          {idx + 1}. {st}
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-
-                  <div className="grid gap-2.5 border-t border-[var(--border-subtle)] pt-3 sm:grid-cols-2">
-                    <div>
-                      <p className="inline-flex items-center gap-1 font-bold text-[#0F766E]">
-                        <CheckCircle2 className="h-3.5 w-3.5" /> Deliverables
-                      </p>
-                      <p className="mt-1 text-[11.5px] text-[var(--text-secondary)]">
-                        {sol.deliverables}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="inline-flex items-center gap-1 font-bold text-[#A8843E]">
-                        <Target className="h-3.5 w-3.5" /> Nilai Bisnis
-                      </p>
-                      <p className="mt-1 text-[11.5px] text-[var(--text-secondary)]">
-                        {sol.businessValue}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
-                <Link
-                  href={sol.ctaHref}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--royal)] hover:underline"
-                >
-                  {sol.ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Kewajiban Minimum Anggaran Pengembangan SDM Bank & LJK (OJK) */}
-        <div className="mt-12 rti-card p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--royal)]">
-                <Scale className="h-4 w-4 text-[#A8843E]" /> Acuan Regulasi Anggaran Pengembangan SDM OJK
-              </span>
-              <h2 className="mt-1.5 text-2xl font-bold text-[var(--text-primary)]">
-                Kewajiban Minimum Dana Pendidikan &amp; Pelatihan Bank dan LJK
-              </h2>
-              <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                Selain kewajiban pelatihan tahunan dan berkala, OJK menetapkan porsi minimum
-                anggaran pengembangan kualitas SDM lintas sektor sebagai dasar penyusunan rencana
-                pembelajaran tahunan dan RBB.
-              </p>
-            </div>
-            <Link
-              href="/regulasi#pelatihan-tahunan"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
-            >
-              Lihat Matriks Wajib Tahunan OJK &amp; BI
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SECTORAL_TRAINING_BUDGET_MANDATES.map((item) => (
-              <div
-                key={item.sector}
-                className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4"
+      {/* ================================================================= */}
+      {/* 2. 4-STAGE STRATEGIC VALUE CHAIN (Editorial Joined Strip)         */}
+      {/* ================================================================= */}
+      <section
+        aria-label="Rantai nilai 4 pilar solusi HRD"
+        className="border-b border-[var(--border-strong)] bg-[var(--card-bg)]"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid divide-y divide-[var(--border-subtle)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {HRD_PILLARS.map((pillar, idx) => (
+              <a
+                key={pillar.id}
+                href="#portofolio-solusi"
+                className={`group flex flex-col justify-between py-6 transition hover:bg-[var(--surface)]/70 ${
+                  idx === 0 ? "lg:pr-6" : idx === 3 ? "lg:pl-6" : "lg:px-6"
+                } sm:px-4 lg:first:pl-0 lg:last:pr-0`}
               >
                 <div>
-                  <p className="font-editorial text-3xl font-bold text-[#0B1F3A] dark:text-[#E2C78E] tabular-nums">
-                    {item.percentage}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+                      Tahap {pillar.numeral}
+                    </span>
+                    <span className="font-mono text-[10px] font-semibold text-[var(--text-secondary)]">
+                      {pillar.range}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 font-editorial text-lg font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--royal)]">
+                    {pillar.label}
+                  </h2>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {pillar.summary}
                   </p>
-                  <h3 className="mt-1.5 font-sans text-sm font-bold text-[var(--text-primary)]">
-                    {item.sector}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    Basis: {item.basis}
-                  </p>
-                  {item.note && (
-                    <p className="mt-1.5 text-[11px] italic text-[var(--text-secondary)]">
-                      {item.note}
-                    </p>
-                  )}
                 </div>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
-                >
-                  {item.regulation}
-                </a>
-              </div>
+                <span
+                  aria-hidden="true"
+                  className="mt-4 block h-[2px] w-10 transition-all duration-300 group-hover:w-full"
+                  style={{ backgroundColor: pillar.accentHex }}
+                />
+              </a>
             ))}
           </div>
-          <SectoralBudgetCalculator />
-          <p className="mt-4 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
-            Catatan: Penelusuran regulasi per 24 November 2026 dan bukan inventaris lengkap seluruh
-            ketentuan sektoral. Sebelum digunakan dalam perencanaan resmi, validasikan kembali
-            terhadap izin usaha dan ketentuan pelaksanaan masing-masing institusi.
-          </p>
         </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 3. INTERACTIVE 10 SOLUTIONS EXPLORER (Dossier / Matrix Switcher)  */}
+      {/* ================================================================= */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <HrdSolutionsExplorer solutions={HRD_SOLUTIONS_10} />
+
+        {/* =============================================================== */}
+        {/* 4. EXHIBIT 01 — REGULATORY BUDGET MANDATES (Big 4 Data Exhibit) */}
+        {/* =============================================================== */}
+        <section
+          aria-labelledby="exhibit-ojk-heading"
+          className="mt-16 overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)]"
+        >
+          <div className="h-[3px] w-full bg-[#0B1F3A]" aria-hidden="true" />
+
+          <div className="p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-strong)] pb-6 lg:flex-row lg:items-end">
+              <div className="max-w-3xl">
+                <span className="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#A8843E]">
+                  <Scale className="h-3.5 w-3.5" />
+                  Exhibit 01 · Acuan Regulasi Anggaran SDM OJK
+                </span>
+                <h2
+                  id="exhibit-ojk-heading"
+                  className="mt-2 font-editorial text-2xl font-semibold leading-tight text-[var(--text-primary)] sm:text-3xl"
+                >
+                  Kewajiban Minimum Dana Pendidikan &amp; Pelatihan Bank dan LJK
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                  Selain kewajiban pelatihan tahunan dan berkala, OJK menetapkan porsi minimum
+                  anggaran pengembangan kualitas SDM lintas sektor sebagai dasar penyusunan rencana
+                  pembelajaran tahunan dan RBB.
+                </p>
+              </div>
+              <Link
+                href="/regulasi#pelatihan-tahunan"
+                className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white lg:self-auto"
+              >
+                Lihat Matriks Wajib Tahunan OJK &amp; BI
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            {/* Joined Hairline Data Strip — Economist / McKinsey Exhibit Style */}
+            <div className="mt-6 grid divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] bg-[var(--surface)]/55 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+              {SECTORAL_TRAINING_BUDGET_MANDATES.map((item) => (
+                <div key={item.sector} className="flex flex-col justify-between p-5">
+                  <div>
+                    <p className="font-editorial text-4xl font-semibold leading-none text-[#0B1F3A] tabular-nums dark:text-[#E2C78E]">
+                      {item.percentage}
+                    </p>
+                    <h3 className="mt-3 font-sans text-sm font-bold text-[var(--text-primary)]">
+                      {item.sector}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      Basis: {item.basis}
+                    </p>
+                    {item.note && (
+                      <p className="mt-2 text-[11px] italic leading-relaxed text-[var(--text-secondary)]">
+                        {item.note}
+                      </p>
+                    )}
+                  </div>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1 border-t border-[var(--border-subtle)] pt-3 text-xs font-bold text-[#A8843E] underline underline-offset-2 transition hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                  >
+                    {item.regulation}
+                  </a>
+                </div>
+              ))}
+            </div>
+
+            <SectoralBudgetCalculator />
+
+            <p className="mt-5 border-t border-[var(--border-subtle)] pt-4 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+              Catatan metodologi: Penelusuran regulasi per 24 November 2026 dan bukan inventaris
+              lengkap seluruh ketentuan sektoral. Sebelum digunakan dalam perencanaan resmi,
+              validasikan kembali terhadap izin usaha dan ketentuan pelaksanaan masing-masing
+              institusi.
+            </p>
+          </div>
+        </section>
 
         <ContextualLeadCta
           eyebrow="KONSULTASI STRATEGIS HRD & PROCUREMENT"
