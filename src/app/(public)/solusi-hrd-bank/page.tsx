@@ -13,11 +13,8 @@ import {
 import { getSiteSettings } from "@/lib/cms/settings";
 import { SECTORAL_TRAINING_BUDGET_MANDATES } from "@/lib/catalog/mandatory-training";
 import { SectoralBudgetCalculator } from "@/components/catalog/SectoralBudgetCalculator";
-import {
-  HRD_PILLARS,
-  HrdSolutionsExplorer,
-  type HrdSolutionCardData,
-} from "@/components/hrd/HrdSolutionsExplorer";
+import { HrdSolutionsExplorer } from "@/components/hrd/HrdSolutionsExplorer";
+import { HRD_PILLARS, type HrdSolutionCardData } from "@/components/hrd/hrd-solutions-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
