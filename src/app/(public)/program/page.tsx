@@ -4,12 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  BarChart3,
-  CalendarDays,
-  Layers,
-  Target,
-  TrendingUp,
-  Users,
+  ChevronRight,
+  MessageCircle,
 } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { getFilterFacets, queryPublicPrograms } from "@/lib/catalog/queries";
@@ -19,6 +15,7 @@ import { ProgramExplorerClient } from "@/components/catalog/ProgramExplorerClien
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
+import { buildWhatsAppUrl } from "@/lib/utils";
 
 const FILTER_QUERY_KEYS = [
   "q", "category", "academy", "cluster", "level", "days", "duration",
@@ -64,26 +61,26 @@ export async function generateMetadata({
   });
 }
 
-const PROCESS_STEPS = [
+const ENGAGEMENT_STEPS = [
   {
-    icon: Target,
-    title: "Pilih Program",
-    desc: "Sesuai kebutuhan kompetensi & prioritas bank Anda.",
+    step: "01",
+    title: "Identifikasi Kebutuhan",
+    desc: "Pilih program sesuai gap kompetensi, RBB, dan kewajiban regulasi OJK/BI.",
   },
   {
-    icon: CalendarDays,
-    title: "Tentukan Skema",
-    desc: "In-Class, Online, Blended, atau In-House.",
+    step: "02",
+    title: "Desain & Kustomisasi",
+    desc: "Penyesuaian silabus 25 elemen, studi kasus internal, serta opsi skema In-House/Online.",
   },
   {
-    icon: Users,
-    title: "Diskusikan Kustomisasi",
-    desc: "Sesuaikan materi, studi kasus, dan target kompetensi.",
+    step: "03",
+    title: "Pelaksanaan & Simulasi",
+    desc: "Difasilitasi praktisi perbankan dengan kertas kerja dan rencana aksi aplikatif.",
   },
   {
-    icon: TrendingUp,
-    title: "Dapatkan Dampak Nyata",
-    desc: "Peningkatan kompetensi & kinerja organisasi.",
+    step: "04",
+    title: "Evaluasi & Dampak",
+    desc: "Laporan pre/post-test Kirkpatrick dan dokumen pertanggungjawaban HRD.",
   },
 ];
 
@@ -148,113 +145,137 @@ export default async function ProgramExplorerPage({
     })),
   });
 
-  return (
-    <div>
-      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
-      {/* Curved Navy & Gold Catalog Hero Banner */}
-      <section className="relative overflow-hidden bg-[#0E2240] pb-20 pt-10 sm:pb-24 sm:pt-12">
-        {/* Right Bank Building Background Image */}
-        <div className="absolute inset-0 lg:left-[44%]">
-          <Image
-            src="/brand/bank-building-modern.jpg"
-            alt="Gedung perbankan modern Katalog Program Pengembangan Kompetensi Seraya Institute"
-            fill
-            priority
-            sizes="(min-width: 1024px) 56vw, 100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0C1E3A]/95 via-[#0E2240]/88 to-[#0E2240]/50 lg:hidden" />
-        </div>
+  const waUrl = buildWhatsAppUrl(
+    settings.contact.whatsappNumber,
+    `Halo Tim ${settings.brand.name}, saya ingin berkonsultasi dan meminta rekomendasi program pelatihan dari Katalog 2027.`
+  );
 
-        {/* Desktop Sweeping Navy + Gold Diagonal Curve Divider */}
+  return (
+    <div className="bg-[#F8FAFC] dark:bg-[#07101D]">
+      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
+
+      {/* ================================================================= */}
+      {/* BIG 4 ARCHITECTURAL EDITORIAL HERO                                */}
+      {/* ================================================================= */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#071426] text-white">
+        {/* Precision Swiss Hairline Grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden lg:block"
-        >
-          <svg
-            viewBox="0 0 1440 360"
-            preserveAspectRatio="none"
-            className="h-full w-full"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#0B5FA5]/20 blur-3xl"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex items-center gap-1.5 text-xs font-medium text-slate-400"
           >
-            <defs>
-              <linearGradient id="catHeroNavy" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#0B1C36" />
-                <stop offset="60%" stopColor="#122B51" />
-                <stop offset="100%" stopColor="#0E2240" />
-              </linearGradient>
-              <linearGradient id="catHeroGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#F5D37E" />
-                <stop offset="50%" stopColor="#D4A039" />
-                <stop offset="100%" stopColor="#B88326" />
-              </linearGradient>
-            </defs>
+            <Link href="/" className="transition hover:text-white">
+              Beranda
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
+            <span className="text-slate-200">Katalog Program 2027</span>
+          </nav>
 
-            {/* Sweeping gold accent ribbon */}
-            <path
-              d="M 960 0 L 1015 0 C 960 115, 895 240, 815 360 L 758 360 C 838 240, 905 115, 960 0 Z"
-              fill="url(#catHeroGold)"
-            />
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            {/* Left 7 Cols: Authoritative Editorial Positioning */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-3">
+                <span className="h-[2px] w-8 bg-[#D4A039]" aria-hidden="true" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E5C16C]">
+                  Practice Catalog · 2027
+                </span>
+              </div>
 
-            {/* Deep navy left surface */}
-            <path
-              d="M 0 0 L 972 0 C 915 118, 845 242, 768 360 L 0 360 Z"
-              fill="url(#catHeroNavy)"
-            />
+              <h1 className="mt-4 font-sans text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[46px]">
+                Program Pengembangan Kompetensi{" "}
+                <span className="text-[#E5C16C]">Perbankan &amp; LJK</span>
+              </h1>
 
-            {/* Crisp gold edge highlight */}
-            <path
-              d="M 972 0 C 915 118, 845 242, 768 360"
-              fill="none"
-              stroke="#F6DC93"
-              strokeWidth="2"
-              strokeOpacity="0.65"
-            />
-          </svg>
-        </div>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                Kurikulum pelatihan terstruktur yang disusun praktisi perbankan — selaras dengan
+                regulasi OJK &amp; Bank Indonesia serta target kinerja bisnis dari level{" "}
+                <span className="font-semibold text-white">Basic hingga Executive</span>.
+              </p>
 
-        {/* Hero Foreground Content */}
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5">
-              <span className="h-[2px] w-7 bg-[#EBC266]" aria-hidden="true" />
-              <span className="font-sans text-xs font-bold tracking-wide text-[#EBC266] sm:text-sm">
-                Katalog Program 2027
-              </span>
+              {/* Executive Action Buttons */}
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/tna?tab=rfq"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#D4A039] px-6 text-xs font-extrabold uppercase tracking-wider text-[#071426] transition hover:bg-[#E5C16C]"
+                >
+                  Ajukan Proposal (RFQ)
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-white/25 bg-white/[0.04] px-5 text-xs font-bold text-white transition hover:border-white/60 hover:bg-white/10"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#E5C16C]" />
+                  Konsultasi Advisory Desk
+                </a>
+              </div>
             </div>
 
-            <h1 className="mt-3 font-sans text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[42px]">
-              <span className="text-[#B8CFE8]">Program</span> Pengembangan
-              <br />
-              Kompetensi Perbankan
-            </h1>
+            {/* Right 5 Cols: Editorial Boardroom Panel + Precision Portfolio Ledger */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-lg border border-white/15 bg-[#0C1E38]/90 shadow-2xl">
+                <div className="relative h-36 w-full overflow-hidden sm:h-40">
+                  <Image
+                    src="/brand/executive-boardroom.jpg"
+                    alt="Sesi executive advisory & pelatihan perbankan Seraya Institute"
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 42vw, 100vw"
+                    className="object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C1E38] via-[#0C1E38]/40 to-transparent" />
+                  <span className="absolute bottom-3 left-4 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#E5C16C]">
+                    Executive Curriculum Ledger
+                  </span>
+                </div>
 
-            <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-200/90 sm:text-[15px]">
-              Pilihan program training yang komprehensif, relevan dengan regulasi
-              dan kebutuhan bisnis bank, dari level Basic – Intermediate – Advanced.
-            </p>
-
-            {/* 3 Inline Highlights */}
-            <div className="mt-6 flex flex-wrap items-center gap-y-3 divide-white/20 sm:divide-x">
-              <div className="flex items-center gap-2.5 pr-5">
-                <Target className="h-6 w-6 shrink-0 stroke-[1.6] text-[#EBC266]" />
-                <p className="text-xs leading-tight text-white">
-                  <strong className="block font-bold">Berbasis</strong>
-                  <span className="text-slate-200/85">Kebutuhan Industri</span>
-                </p>
-              </div>
-              <div className="flex items-center gap-2.5 pr-5 sm:px-5">
-                <Layers className="h-6 w-6 shrink-0 stroke-[1.6] text-[#EBC266]" />
-                <p className="text-xs leading-tight text-white">
-                  <strong className="block font-bold">Terkini</strong>
-                  <span className="text-slate-200/85">Regulasi &amp; Praktik</span>
-                </p>
-              </div>
-              <div className="flex items-center gap-2.5 sm:pl-5">
-                <BarChart3 className="h-6 w-6 shrink-0 stroke-[1.6] text-[#EBC266]" />
-                <p className="text-xs leading-tight text-white">
-                  <strong className="block font-bold">Berdampak pada</strong>
-                  <span className="text-slate-200/85">Kinerja Bisnis</span>
-                </p>
+                <div className="grid grid-cols-2 divide-x divide-y divide-white/10 border-t border-white/10">
+                  <div className="p-4">
+                    <p className="font-sans text-2xl font-bold tabular-nums text-white">
+                      {publishedCount || results.total}
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-300">
+                      Program Terstruktur
+                    </p>
+                  </div>
+                  <div className="p-4">
+                    <p className="font-sans text-2xl font-bold tabular-nums text-white">
+                      {facets.academies.length}
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-300">
+                      Practice Academies
+                    </p>
+                  </div>
+                  <div className="p-4">
+                    <p className="font-sans text-2xl font-bold text-[#E5C16C]">4 Level</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-300">
+                      Basic · Inter · Adv · Exec
+                    </p>
+                  </div>
+                  <div className="p-4">
+                    <p className="font-sans text-2xl font-bold text-white">&lt; 24 Jam</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-300">
+                      Draft Silabus &amp; Estimasi
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -269,11 +290,12 @@ export default async function ProgramExplorerPage({
         totalPages={results.totalPages}
         facets={facets}
         allowPriceSort={mode === "exact"}
+        publishedTotal={publishedCount || results.total}
       />
 
       {/* Crawlable catalogue pagination, preserving the current filters. */}
       {results.totalPages > 1 && (
-        <nav aria-label="Halaman katalog" className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 px-4 pb-8 text-sm">
+        <nav aria-label="Halaman katalog" className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 px-4 pb-10 text-xs">
           {[results.page - 1, results.page + 1].filter((page) => page >= 1 && page <= results.totalPages).map((page) => {
             const params = new URLSearchParams();
             for (const key of FILTER_QUERY_KEYS) {
@@ -282,45 +304,62 @@ export default async function ProgramExplorerPage({
             }
             if (page > 1) params.set("page", String(page));
             const query = params.toString();
-            return <Link key={page} href={query ? `/program?${query}` : "/program"} className="rounded-lg border border-[var(--border-strong)] px-4 py-2 font-semibold">{page < results.page ? "Halaman sebelumnya" : "Halaman berikutnya"}</Link>;
+            return (
+              <Link
+                key={page}
+                href={query ? `/program?${query}` : "/program"}
+                className="rounded-md border border-slate-300 bg-white px-4 py-2 font-semibold text-[#071426] transition hover:border-[#071426] dark:border-white/15 dark:bg-[#102038] dark:text-white"
+              >
+                {page < results.page ? "Halaman sebelumnya" : "Halaman berikutnya"}
+              </Link>
+            );
           })}
         </nav>
       )}
 
-      {/* Bottom 4-Step Process Strip */}
+      {/* ================================================================= */}
+      {/* BIG 4 ENGAGEMENT METHODOLOGY STRIP                                */}
+      {/* ================================================================= */}
       <section
-        aria-label="Alur Pemilihan Program Pelatihan"
-        className="bg-gradient-to-r from-[#0C1E3A] via-[#122C54] to-[#0C1E3A] py-8 text-white"
+        aria-label="Metodologi Pelaksanaan Pelatihan"
+        className="border-t border-white/10 bg-[#071426] py-12 text-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#E5C16C]">
+                Engagement Methodology
+              </span>
+              <h2 className="mt-1.5 font-sans text-xl font-bold tracking-tight text-white sm:text-2xl">
+                Alur Pelaksanaan Pelatihan Terstandar
+              </h2>
+            </div>
+            <Link
+              href="/tna?tab=rfq"
+              className="inline-flex h-10 w-fit items-center gap-2 rounded-md border border-[#D4A039] px-4 text-xs font-bold text-[#E5C16C] transition hover:bg-[#D4A039] hover:text-[#071426]"
+            >
+              Mulai Diskusi TNA / RFQ
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((step, idx) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.title}
-                  className="relative flex items-center gap-3.5"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#EBC266]/45 bg-[#EBC266]/15 text-[#F3CB6E]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0 flex-1 pr-2">
-                    <h3 className="font-sans text-[13.5px] font-extrabold text-white">
-                      {step.title}
-                    </h3>
-                    <p className="mt-0.5 text-[11.5px] leading-snug text-slate-300">
-                      {step.desc}
-                    </p>
-                  </div>
-                  {idx < PROCESS_STEPS.length - 1 && (
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="hidden h-4 w-4 shrink-0 text-white/45 lg:block"
-                    />
-                  )}
-                </div>
-              );
-            })}
+            {ENGAGEMENT_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="border-t-2 border-white/15 pt-4 transition hover:border-[#D4A039]"
+              >
+                <span className="font-mono text-xs font-bold tracking-widest text-[#E5C16C]">
+                  {item.step}
+                </span>
+                <h3 className="mt-2 font-sans text-sm font-bold text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
