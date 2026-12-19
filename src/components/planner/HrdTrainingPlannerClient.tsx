@@ -385,41 +385,55 @@ export function HrdTrainingPlannerClient({
 
   return (
     <div className="space-y-6">
-      {/* 3-Step Progress Indicator */}
-      <nav aria-label="Tahapan HRD Training Planner" className="rti-card p-4">
-        <ol className="grid gap-3 sm:grid-cols-3">
+      {/* 3-Step Big 4 Progress Indicator */}
+      <nav
+        aria-label="Tahapan HRD Training Planner"
+        className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_8px_24px_-16px_rgba(8,37,87,0.14)] dark:border-white/10 dark:bg-[#102038]"
+      >
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#082557] via-[#0B5FA5] to-[#F5B81A]" />
+        <ol className="grid divide-y divide-slate-200/80 sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-white/10">
           {[
-            { id: 1 as const, label: "1. Profil Kebutuhan & Sasaran", sub: "Kategori, peserta, metode & tujuan" },
-            { id: 2 as const, label: "2. Rekomendasi Katalog 2027", sub: "Kurasi program, format & skema" },
-            { id: 3 as const, label: "3. Data PIC & Kirim Inquiry", sub: "Nomor referensi & tindak lanjut proposal" },
+            { id: 1 as const, no: "01", label: "Profil Kebutuhan & Sasaran", sub: "Kategori, peserta, metode & tujuan" },
+            { id: 2 as const, no: "02", label: "Rekomendasi Katalog 2027", sub: "Kurasi program, format & skema" },
+            { id: 3 as const, no: "03", label: "Data PIC & Kirim Inquiry", sub: "Nomor referensi & tindak lanjut proposal" },
           ].map((item) => {
             const active = step === item.id;
             const done = step > item.id;
             return (
               <li
                 key={item.id}
-                className={`flex items-center gap-3 rounded-xl border p-3 transition ${
+                className={`relative flex items-center gap-3.5 px-5 py-4 transition ${
                   active
-                    ? "border-[#0B1F3A] bg-[#0B1F3A] text-white dark:border-[#D4B474] dark:bg-[#D4B474] dark:text-[#071528]"
+                    ? "bg-[#082557] text-white"
                     : done
-                      ? "border-[#0F766E]/35 bg-[#0F766E]/8 text-[var(--text-primary)]"
-                      : "border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-secondary)]"
+                      ? "bg-[#F0FAF8] text-[#082557] dark:bg-teal-950/25 dark:text-white"
+                      : "bg-white text-[#52627A] dark:bg-[#102038] dark:text-slate-400"
                 }`}
               >
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-extrabold ${
                     active
-                      ? "bg-[#E2C78E] text-[#0B1F3A] dark:bg-[#071528] dark:text-[#E2C78E]"
+                      ? "bg-[#F7D44C] text-[#082557]"
                       : done
                         ? "bg-[#0F766E] text-white"
-                        : "bg-[var(--card-bg)] text-[var(--text-secondary)]"
+                        : "bg-[#F4F8FD] text-[#475569] dark:bg-white/10 dark:text-slate-300"
                   }`}
                 >
-                  {done ? <Check className="h-3.5 w-3.5" /> : item.id}
+                  {done ? <Check className="h-4 w-4" /> : item.no}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold">{item.label}</p>
-                  <p className={`truncate text-[11px] ${active ? "opacity-85" : "text-[var(--text-secondary)]"}`}>
+                  <p
+                    className={`truncate text-xs font-extrabold ${
+                      active ? "text-white" : "text-[#082557] dark:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </p>
+                  <p
+                    className={`truncate text-[11px] ${
+                      active ? "text-slate-200" : "text-[#52627A] dark:text-slate-400"
+                    }`}
+                  >
                     {item.sub}
                   </p>
                 </div>
@@ -438,171 +452,300 @@ export function HrdTrainingPlannerClient({
         </div>
       )}
 
-      {/* STEP 1: Training Needs Profile */}
+      {/* STEP 1: Training Needs Profile — Big 4 Split (Form + Live Executive Brief) */}
       {step === 1 && (
-        <div className="rti-card space-y-6 p-6 sm:p-8">
-          <div>
-            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
-              TAHAP 1 DARI 3
-            </span>
-            <h2 className="mt-1 text-xl font-bold text-[var(--text-primary)]">
-              Tentukan Kategori Kompetensi, Profil Peserta &amp; Metode Pelatihan
-            </h2>
-          </div>
+        <div className="grid items-start gap-6 lg:grid-cols-12">
+          <div className="space-y-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_8px_28px_-16px_rgba(8,37,87,0.14)] sm:p-8 lg:col-span-8 dark:border-white/10 dark:bg-[#102038]">
+            <div className="border-b border-slate-200/80 pb-4 dark:border-white/10">
+              <span className="font-mono text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#0B5FA5] dark:text-[#F7D44C]">
+                Tahap 01 dari 03 · Identifikasi Kebutuhan
+              </span>
+              <h2 className="mt-1 font-sans text-xl font-extrabold text-[#082557] sm:text-2xl dark:text-white">
+                Tentukan Bidang Kompetensi, Profil Peserta &amp; Format
+              </h2>
+            </div>
 
-          <div>
-            <p className="text-xs font-bold text-[var(--text-primary)]">
-              Pilih 1–4 Kategori / Academy Prioritas
-            </p>
-            <div className="mt-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {academies.map((ac) => {
-                const selected = academyCodes.includes(ac.code);
-                return (
-                  <button
-                    key={ac.code}
-                    type="button"
-                    onClick={() => toggleAcademy(ac.code)}
-                    aria-pressed={selected}
-                    className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs transition ${
-                      selected
-                        ? "border-[#0B1F3A] bg-[#0B1F3A] text-white dark:border-[#D4B474] dark:bg-[#D4B474] dark:text-[#071528]"
-                        : "border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[#1B4B8A]"
-                    }`}
+            {/* A. Academy Selector */}
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-extrabold text-[#082557] dark:text-white">
+                  A. Pilih 1–4 Bidang / Academy Prioritas
+                </p>
+                <span className="rounded-full bg-[#E8F2FC] px-2.5 py-0.5 font-mono text-[10.5px] font-extrabold text-[#0B5FA5] dark:bg-white/10 dark:text-[#F7D44C]">
+                  {academyCodes.length} / 4 dipilih
+                </span>
+              </div>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {academies.map((ac) => {
+                  const selected = academyCodes.includes(ac.code);
+                  return (
+                    <button
+                      key={ac.code}
+                      type="button"
+                      onClick={() => toggleAcademy(ac.code)}
+                      aria-pressed={selected}
+                      className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-xs transition ${
+                        selected
+                          ? "border-[#082557] bg-[#082557] text-white shadow-xs dark:border-[#F7D44C] dark:bg-[#F7D44C] dark:text-[#082557]"
+                          : "border-slate-200/90 bg-[#F8FBFF] text-[#082557] hover:border-[#0B5FA5]/50 hover:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200"
+                      }`}
+                    >
+                      <span className="flex min-w-0 items-center gap-2 font-bold">
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: selected ? "#F7D44C" : ac.colorHex }}
+                        />
+                        <span className="truncate">
+                          <span className="mr-1 font-mono text-[10.5px] opacity-85">{ac.code}</span>
+                          {ac.shortName}
+                        </span>
+                      </span>
+                      <span
+                        className={`shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                          selected
+                            ? "bg-white/15 text-[#F7D44C] dark:bg-[#082557]/15 dark:text-[#082557]"
+                            : "bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                        }`}
+                      >
+                        {ac.programCount}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* B. Participant, Institution & Format Details */}
+            <div className="space-y-4 border-t border-slate-200/80 pt-5 dark:border-white/10">
+              <p className="text-xs font-extrabold text-[#082557] dark:text-white">
+                B. Profil Peserta, Institusi &amp; Format Pelaksanaan
+              </p>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Level Peserta
+                  <select
+                    value={level}
+                    onChange={(e) => setLevel(e.target.value as PlannerCriteria["level"])}
+                    className="rti-input text-xs"
                   >
-                    <span className="truncate font-semibold">
-                      <span className="mr-1.5 font-mono font-bold">{ac.code}</span>
-                      {ac.shortName}
-                    </span>
-                    <span className="shrink-0 font-mono text-[10.5px] opacity-80">
-                      {ac.programCount}
-                    </span>
-                  </button>
-                );
-              })}
+                    <option value="ALL">Semua Level (Basic–Executive)</option>
+                    <option value="BASIC">Basic (Staf / Officer)</option>
+                    <option value="INTERMEDIATE">Intermediate (Supervisor)</option>
+                    <option value="ADVANCED">Advanced (Manager / Pinca)</option>
+                    <option value="EXECUTIVE">Executive (Kadiv / Direksi)</option>
+                  </select>
+                </label>
+
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Estimasi Jumlah Peserta
+                  <input
+                    type="number"
+                    min={1}
+                    max={2000}
+                    value={participants}
+                    onChange={(e) => setParticipants(Math.min(2000, Math.max(1, Math.floor(Number(e.target.value) || 1))))}
+                    className="rti-input text-xs"
+                  />
+                </label>
+
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Metode Pembelajaran
+                  <select
+                    value={deliveryMode}
+                    onChange={(e) => setDeliveryMode(e.target.value as PlannerCriteria["deliveryMode"])}
+                    className="rti-input text-xs"
+                  >
+                    <option value="INHOUSE">In-House (On-Site / Custom)</option>
+                    <option value="ONLINE">Live Online / Virtual</option>
+                    <option value="HYBRID">Blended / Hybrid</option>
+                    <option value="PUBLIC">Kelas Publik (Per Peserta)</option>
+                  </select>
+                </label>
+
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Preferensi Durasi
+                  <select
+                    value={durationPref}
+                    onChange={(e) => setDurationPref(e.target.value as PlannerCriteria["durationPref"])}
+                    className="rti-input text-xs"
+                  >
+                    <option value="ANY">Fleksibel</option>
+                    <option value="1">1 Hari</option>
+                    <option value="2">2 Hari (Workshop Standar)</option>
+                    <option value="3PLUS">3+ Hari (Masterclass / Flagship)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Jenis Institusi
+                  <select
+                    className="rti-input text-xs"
+                    value={institutionType}
+                    onChange={(e) => setInstitutionType(e.target.value)}
+                  >
+                    {["BPD", "Bank Umum", "Bank Syariah / UUS", "BPR / BPRS", "Multifinance", "Asuransi", "LJK lainnya", "BUMN / BUMD"].map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Jumlah Cabang / Unit
+                  <input
+                    className="rti-input text-xs"
+                    type="number"
+                    min={1}
+                    max={10000}
+                    value={branchCount}
+                    onChange={(e) => setBranchCount(Math.min(10000, Math.max(1, Math.floor(Number(e.target.value) || 1))))}
+                  />
+                </label>
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Jumlah Pegawai (Opsional)
+                  <input
+                    className="rti-input text-xs"
+                    type="number"
+                    min={0}
+                    max={50000}
+                    value={headcount}
+                    onChange={(e) => setHeadcount(Math.min(50000, Math.max(0, Math.floor(Number(e.target.value) || 0))))}
+                  />
+                </label>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Estimasi Waktu Pelaksanaan
+                  <input
+                    type="text"
+                    value={targetTimeline}
+                    onChange={(e) => setTargetTimeline(e.target.value)}
+                    placeholder="Contoh: Q2 2027 / Mei 2027"
+                    className="rti-input text-xs"
+                  />
+                </label>
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Lokasi Pelaksanaan
+                  <input
+                    type="text"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    placeholder="Contoh: Jakarta / Surabaya / Live Online"
+                    className="rti-input text-xs"
+                  />
+                </label>
+              </div>
+            </div>
+
+            {/* C. RBB Goals & Customization */}
+            <div className="space-y-4 border-t border-slate-200/80 pt-5 dark:border-white/10">
+              <p className="text-xs font-extrabold text-[#082557] dark:text-white">
+                C. Sasaran Bisnis / RBB &amp; Kebutuhan Kustomisasi (Opsional)
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Tujuan Pelatihan &amp; Sasaran RBB
+                  <textarea
+                    rows={3}
+                    value={goalText}
+                    onChange={(e) => setGoalText(e.target.value)}
+                    placeholder="Contoh: Penguatan analisis kredit komersial, kesiapan POJK 17/2026 RBB, penurunan temuan audit..."
+                    className="rti-input text-xs"
+                  />
+                </label>
+                <label className="grid gap-1.5 text-xs font-bold text-[#082557] dark:text-slate-200">
+                  Tantangan Kompetensi &amp; Studi Kasus
+                  <textarea
+                    rows={3}
+                    value={challengeText}
+                    onChange={(e) => setChallengeText(e.target.value)}
+                    placeholder="Contoh: Studi kasus agunan proyek, integrasi RCSA/KRI, simulasi penanganan fraud..."
+                    className="rti-input text-xs"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-5 dark:border-white/10">
+              <p className="text-[11px] text-[#52627A] dark:text-slate-400">
+                Rekomendasi awal dihasilkan langsung dari katalog resmi {catalog.length} program Seraya Institute.
+              </p>
+              <button
+                type="button"
+                onClick={goToStep2}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#082557] px-6 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#0B5FA5] dark:bg-[#F7D44C] dark:text-[#082557]"
+              >
+                Lihat Rekomendasi Program
+                <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              Level Peserta
-              <select
-                value={level}
-                onChange={(e) => setLevel(e.target.value as PlannerCriteria["level"])}
-                className="rti-input text-xs"
+          {/* Right 4 Cols: Live Real-Time Diagnostic Preview Panel */}
+          <aside className="overflow-hidden rounded-2xl border border-[#0B5FA5]/30 bg-gradient-to-br from-[#082557] via-[#0B3A75] to-[#0B5FA5] text-white shadow-[0_20px_48px_-20px_rgba(8,37,87,0.45)] lg:sticky lg:top-24 lg:col-span-4">
+            <div className="h-[3.5px] w-full bg-[#F5B81A]" />
+            <div className="p-6">
+              <span className="font-mono text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#F7D44C]">
+                Live Diagnostic Brief
+              </span>
+              <h3 className="mt-1.5 font-sans text-lg font-extrabold text-white">
+                Pratinjau Rencana Anda
+              </h3>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {academyCodes.map((code) => (
+                  <span
+                    key={code}
+                    className="rounded-md border border-white/20 bg-white/12 px-2.5 py-0.5 font-mono text-[10.5px] font-extrabold text-[#F7D44C]"
+                  >
+                    {code}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-5 space-y-3 border-t border-white/15 pt-4 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-300">Program Relevan Ditemukan</span>
+                  <span className="font-mono text-base font-extrabold text-[#F7D44C] tabular-nums">
+                    {recommendation.recommendedPrograms.length} program
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-300">Profil Peserta &amp; Skala</span>
+                  <span className="font-bold text-white">
+                    {participants} org · {recommendation.estimatedBatchesPerProgram} batch
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-300">Institusi &amp; Format</span>
+                  <span className="font-bold text-white">
+                    {institutionType} · {deliveryMode}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-5 rounded-xl border border-white/15 bg-black/20 p-3.5">
+                <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#F7D44C]">
+                  Skema Disarankan Otomatis
+                </p>
+                <p className="mt-1 text-xs font-bold leading-relaxed text-white">
+                  {recommendation.suggestedScheme}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={goToStep2}
+                className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#F7D44C] px-5 text-xs font-extrabold text-[#082557] shadow-md transition hover:bg-white"
               >
-                <option value="ALL">Semua Level (Basic–Executive)</option>
-                <option value="BASIC">Basic (Staf / Officer)</option>
-                <option value="INTERMEDIATE">Intermediate (Supervisor)</option>
-                <option value="ADVANCED">Advanced (Manager / Pinca)</option>
-                <option value="EXECUTIVE">Executive (Kadiv / Direksi)</option>
-              </select>
-            </label>
-
-            <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              Estimasi Jumlah Peserta
-              <input
-                type="number"
-                min={1}
-                max={2000}
-                value={participants}
-                onChange={(e) => setParticipants(Math.min(2000, Math.max(1, Math.floor(Number(e.target.value) || 1))))}
-                className="rti-input text-xs"
-              />
-            </label>
-
-            <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              Metode Pembelajaran
-              <select
-                value={deliveryMode}
-                onChange={(e) => setDeliveryMode(e.target.value as PlannerCriteria["deliveryMode"])}
-                className="rti-input text-xs"
-              >
-                <option value="INHOUSE">In-House (On-Site / Custom)</option>
-                <option value="ONLINE">Live Online / Virtual</option>
-                <option value="HYBRID">Blended / Hybrid</option>
-                <option value="PUBLIC">Kelas Publik (Per Peserta)</option>
-              </select>
-            </label>
-
-            <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              Preferensi Durasi
-              <select
-                value={durationPref}
-                onChange={(e) => setDurationPref(e.target.value as PlannerCriteria["durationPref"])}
-                className="rti-input text-xs"
-              >
-                <option value="ANY">Fleksibel</option>
-                <option value="1">1 Hari</option>
-                <option value="2">2 Hari (Workshop Standar)</option>
-                <option value="3PLUS">3+ Hari (Masterclass / Flagship)</option>
-              </select>
-            </label>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-3">
-            <label className="grid gap-1 text-sm">Jenis institusi<select className="rti-input" value={institutionType} onChange={e => setInstitutionType(e.target.value)}>{["BPD","Bank Umum","Bank Syariah / UUS","BPR / BPRS","Multifinance","Asuransi","LJK lainnya","BUMN / BUMD"].map(v => <option key={v}>{v}</option>)}</select></label>
-            <label className="grid gap-1 text-sm">Jumlah cabang/unit<input className="rti-input" type="number" min={1} max={10000} value={branchCount} onChange={e => setBranchCount(Math.min(10000, Math.max(1, Math.floor(Number(e.target.value) || 1))))} /></label>
-            <label className="grid gap-1 text-sm">Jumlah pegawai (opsional)<input className="rti-input" type="number" min={0} max={50000} value={headcount} onChange={e => setHeadcount(Math.min(50000, Math.max(0, Math.floor(Number(e.target.value) || 0))))} /></label>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              Estimasi Waktu Pelaksanaan
-              <input
-                type="text"
-                value={targetTimeline}
-                onChange={(e) => setTargetTimeline(e.target.value)}
-                placeholder="Contoh: Q2 2027 / Mei 2027"
-                className="rti-input text-xs"
-              />
-            </label>
-            <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              Lokasi Pelaksanaan
-              <input
-                type="text"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                placeholder="Contoh: Jakarta / Surabaya / Live Online"
-                className="rti-input text-xs"
-              />
-            </label>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              Tujuan Pelatihan &amp; Sasaran Bisnis / RBB (Opsional)
-              <textarea
-                rows={3}
-                value={goalText}
-                onChange={(e) => setGoalText(e.target.value)}
-                placeholder="Contoh: Penguatan analisis kredit komersial, kesiapan POJK 17/2026 RBB, penurunan temuan audit..."
-                className="rti-input text-xs"
-              />
-            </label>
-            <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              Tantangan Kompetensi &amp; Kebutuhan Kustomisasi (Opsional)
-              <textarea
-                rows={3}
-                value={challengeText}
-                onChange={(e) => setChallengeText(e.target.value)}
-                placeholder="Contoh: Studi kasus agunan proyek, integrasi RCSA/KRI, simulasi penanganan fraud..."
-                className="rti-input text-xs"
-              />
-            </label>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
-            <p className="text-[11px] text-[var(--text-secondary)]">
-              Rekomendasi awal dihasilkan langsung dari katalog resmi {catalog.length} program Seraya Institute.
-            </p>
-            <button
-              type="button"
-              onClick={goToStep2}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
-            >
-              Lihat Rekomendasi Program
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
+                Lanjut ke {recommendation.recommendedPrograms.length} Rekomendasi
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </aside>
         </div>
       )}
 
