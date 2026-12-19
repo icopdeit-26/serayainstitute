@@ -539,14 +539,6 @@ export function SiteHeader({
           </button>
 
           <Link
-            href="/tna?tab=rfq"
-            className="inline-flex h-9 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#0B5FA5] px-3.5 text-xs font-bold text-white shadow-sm shadow-[#0B5FA5]/30 transition hover:bg-[#084B84] sm:hidden"
-          >
-            Proposal
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-
-          <Link
             href="/kontak"
             className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full bg-[#0B5FA5] px-5 text-[13px] font-bold text-white shadow-sm shadow-[#0B5FA5]/30 transition hover:bg-[#084B84] sm:inline-flex"
           >

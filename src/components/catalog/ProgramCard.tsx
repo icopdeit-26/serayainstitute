@@ -100,7 +100,7 @@ export function ProgramCard({
 
   return (
     <article
-      className={`group flex overflow-hidden rounded-lg border border-slate-200/95 bg-white shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:border-[#071426]/40 hover:shadow-[0_14px_30px_-16px_rgba(7,20,38,0.22)] dark:border-white/10 dark:bg-[#0E1C33] dark:hover:border-[#D4A039]/50 ${
+      className={`group flex overflow-hidden rounded-2xl border border-slate-200/95 bg-white shadow-[0_6px_20px_-14px_rgba(8,37,87,0.14)] transition duration-200 hover:-translate-y-0.5 hover:border-[#0B5FA5]/40 hover:shadow-[0_18px_36px_-18px_rgba(8,37,87,0.22)] dark:border-white/10 dark:bg-[#0E1C33] dark:hover:border-[#F7D44C]/50 ${
         isList ? "flex-col sm:flex-row" : "flex-col"
       }`}
     >
@@ -196,7 +196,7 @@ export function ProgramCard({
         <div className="mt-3.5 flex items-center gap-1.5">
           <Link
             href={`/program/${program.slug}`}
-            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md bg-[#071426] px-3.5 text-xs font-bold text-white transition hover:bg-[#0B5FA5] dark:bg-[#D4A039] dark:text-[#071426] dark:hover:bg-[#E5C16C]"
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#082557] px-3.5 text-xs font-extrabold text-white transition hover:bg-[#0B5FA5] dark:bg-[#F7D44C] dark:text-[#082557] dark:hover:bg-white"
           >
             <span>Lihat Silabus</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" />

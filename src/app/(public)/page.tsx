@@ -28,6 +28,7 @@ import {
   VerifiedProofSection,
 } from "@/components/home/HomeSections";
 import { HomeHeroCarousel, type HomeHeroSlideItem } from "@/components/home/HomeHeroCarousel";
+import { HomeAcademyShowcase } from "@/components/home/HomeAcademyShowcase";
 import { MobileHomeExperience } from "@/components/home/MobileHomeExperience";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { z } from "zod";
@@ -481,57 +482,18 @@ export default async function HomePage() {
       </section>
     ),
     ACADEMY_CAROUSEL: (
-      <section className="bg-white py-10 sm:py-16 dark:bg-[#0A1628]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* BOOST Our Services style left intro column */}
-            <div className="lg:col-span-4">
-              <div className="seraya-heading-bar">
-                <h2 className={heading}>Academy Spesialis</h2>
-                <p className={description}>
-                  Kurikulum terstruktur lintas fungsi perbankan — dari level Basic, Intermediate, Advanced hingga Executive.
-                </p>
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-3 sm:mt-6 sm:justify-start">
-                <Link href="/program" className="seraya-pill-primary h-10 px-5 text-xs sm:h-11 sm:px-6">
-                  Lihat {home.stats.programs} Program
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <span className="font-mono text-[10.5px] font-bold text-[#0B5FA5] sm:hidden dark:text-[#F7D44C]">
-                  Geser →
-                </span>
-              </div>
-            </div>
-
-            {/* Right 2x3 Academy Pill-Style Cards (Horizontal snap on HP, 2-col grid on tablet/desktop) */}
-            <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-8">
-              {featuredAcademies.map((ac) => (
-                <Link
-                  key={ac.code}
-                  href={`/academy/${ac.slug}`}
-                  className="group flex w-[76vw] max-w-[285px] shrink-0 snap-start items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-[#F7F9FC] p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-[#0B5FA5]/40 hover:bg-white hover:shadow-md sm:w-auto sm:max-w-none sm:gap-4 sm:p-4 dark:border-white/10 dark:bg-[#102038]"
-                >
-                  <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-mono text-xs font-extrabold text-white shadow-xs sm:h-12 sm:w-12"
-                    style={{ backgroundColor: ac.colorHex }}
-                  >
-                    {ac.code}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate font-sans text-xs font-extrabold text-[#082557] transition group-hover:text-[#0B5FA5] sm:text-sm dark:text-white">
-                      {ac.nameId}
-                    </h3>
-                    <p className="mt-1 inline-flex items-center rounded-full bg-[#E8F2FC] px-2.5 py-0.5 text-[10.5px] font-bold text-[#0B5FA5] sm:text-[11px] dark:bg-white/10 dark:text-[#93C5FD]">
-                      {ac._count.programs} program tersedia
-                    </p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#0B5FA5]" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeAcademyShowcase
+        academies={home.academies.map((ac) => ({
+          code: ac.code,
+          slug: ac.slug,
+          nameId: ac.nameId,
+          shortName: ac.shortName,
+          focusId: ac.focusId,
+          colorHex: ac.colorHex,
+          programCount: ac._count.programs,
+        }))}
+        programCount={home.stats.programs}
+      />
     ),
     FLAGSHIP_CAROUSEL: (
       <section className={section}>
