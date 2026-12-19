@@ -88,7 +88,7 @@ export const ASSET_CATEGORY_META: Record<
 
 export const VISIBILITY_META: Record<AssetVisibility, { label: string; desc: string }> = {
   INTERNAL_ONLY: {
-    label: "Internal Tim RTI",
+    label: "Internal Tim Seraya Institute",
     desc: "Hanya dapat diakses tim internal & trainer di panel admin",
   },
   CLIENT_PORTAL: {

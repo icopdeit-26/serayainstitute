@@ -7,7 +7,7 @@ const fixture = vi.hoisted(() => ({
   db: {
     page: { update: vi.fn() },
     pageBlock: { update: vi.fn() },
-    heroSlide: { update: vi.fn(), create: vi.fn() },
+    heroSlide: { update: vi.fn(), create: vi.fn(), updateMany: vi.fn() },
     segment: { update: vi.fn() },
     partnershipPackage: { update: vi.fn() },
     priceTier: { update: vi.fn() },
@@ -37,7 +37,7 @@ function req(path: string, method: "PUT" | "PATCH", body: object) {
 describe("admin parameter management APIs", () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    fixture.requirePermission.mockResolvedValue({ userId: testId, email: "admin@rtiinstitute.id" });
+    fixture.requirePermission.mockResolvedValue({ userId: testId, email: "admin@serayainstitute.id" });
     fixture.transaction.mockImplementation(async (work) =>
       typeof work === "function" ? work(fixture.db) : Promise.all(work)
     );
@@ -50,7 +50,7 @@ describe("admin parameter management APIs", () => {
 
     const res = await saveHome(req("pages/home", "PUT", {
       seo: {
-        seoTitle: "Pelatihan Perbankan Enterprise | RTI Institute",
+        seoTitle: "Pelatihan Perbankan Enterprise | Seraya Institute",
         seoDescription: "Solusi In-House Training dan Annual Learning Partnership untuk bank di Indonesia.",
       },
       slides: [
@@ -79,7 +79,7 @@ describe("admin parameter management APIs", () => {
     expect(fixture.db.page.update).toHaveBeenCalledWith(expect.objectContaining({
       where: { slug: "home" },
       data: expect.objectContaining({
-        seoTitle: "Pelatihan Perbankan Enterprise | RTI Institute",
+        seoTitle: "Pelatihan Perbankan Enterprise | Seraya Institute",
       }),
     }));
     expect(fixture.db.heroSlide.update).toHaveBeenCalledOnce();
@@ -102,6 +102,54 @@ describe("admin parameter management APIs", () => {
     }));
     expect(res.status).toBe(400);
     expect(fixture.db.heroSlide.create).not.toHaveBeenCalled();
+  });
+
+  it("saves slide mediaUrl from /brand/, rejects unsafe media paths, and soft-deletes removed slides", async () => {
+    const badMedia = await saveHome(req("pages/home", "PUT", {
+      slides: [
+        {
+          titleId: "Slide Gambar Tidak Valid",
+          subtitleId: "Mencoba tautan gambar eksternal",
+          mediaUrl: "https://evil.example/banner.jpg",
+          ctaPrimaryJson: { labelId: "Lihat Detail", href: "/flagship/flg-10-ai-for-banking-professionals#penawaran" },
+          sortOrder: 1,
+          status: "PUBLISHED",
+        },
+      ],
+    }));
+    expect(badMedia.status).toBe(400);
+
+    fixture.db.heroSlide.create.mockResolvedValue({ id: "22222222-2222-4222-8222-222222222222" });
+    fixture.db.heroSlide.updateMany.mockResolvedValue({ count: 1 });
+
+    const okRes = await saveHome(req("pages/home", "PUT", {
+      slides: [
+        {
+          titleId: "AI for Banking Professionals",
+          subtitleId: "Program unggulan AI Governance OJK untuk perbankan.",
+          mediaUrl: "/brand/digital-banking-ai.jpg",
+          ctaPrimaryJson: {
+            labelId: "Lihat Detail & Pesan Program",
+            href: "/flagship/flg-10-ai-for-banking-professionals#penawaran",
+          },
+          sortOrder: 1,
+          status: "PUBLISHED",
+        },
+      ],
+      deleteSlideIds: [testId],
+    }));
+
+    expect(okRes.status).toBe(200);
+    expect(fixture.db.heroSlide.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        mediaUrl: "/brand/digital-banking-ai.jpg",
+        mediaType: "image",
+      }),
+    });
+    expect(fixture.db.heroSlide.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: { id: { in: [testId] }, deletedAt: null },
+      data: expect.objectContaining({ status: "ARCHIVED" }),
+    }));
   });
 
   it("saves segment content, painPoints, and FAQ JSON for SEO", async () => {

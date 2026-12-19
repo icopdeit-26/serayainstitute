@@ -1,8 +1,8 @@
 {
-  "name": "rti-institute-platform",
+  "name": "seraya-institute-platform",
   "version": "1.0.0",
   "private": true,
-  "description": "RTI Institute — Learning Commerce & AI Sales Platform",
+  "description": "Seraya Institute — Learning Commerce & AI Sales Platform",
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/build.mjs",

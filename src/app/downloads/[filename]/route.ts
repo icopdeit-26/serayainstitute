@@ -33,7 +33,7 @@ export async function GET(_request: Request, context: { params: Promise<{ filena
   } else {
     const { pricing } = await getSiteSettings();
     if (await getPublicPriceMode(pricing) !== "exact") {
-      return new Response("Hubungi RTI untuk memperoleh dokumen investasi resmi.", { status: 403, headers });
+      return new Response("Hubungi Seraya Institute untuk memperoleh dokumen investasi resmi.", { status: 403, headers });
     }
   }
 

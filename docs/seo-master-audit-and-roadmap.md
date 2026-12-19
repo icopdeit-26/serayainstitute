@@ -1,7 +1,7 @@
-# RTI Institute — Baseline Audit, Arsitektur SEO & 90-Day Growth Roadmap
+# Seraya Institute — Baseline Audit, Arsitektur SEO & 90-Day Growth Roadmap
 
 **Tanggal Audit:** 22 November 2026  
-**Target Domain Produksi:** `https://rtiinstitute.id`  
+**Target Domain Produksi:** `https://serayainstitute.id`  
 **Status Lingkungan:** Pengembangan lokal (`localhost`) dengan arsitektur siap produksi  
 **Pendekatan:** SEO-First, Conversion-First, HRD-Centric, UU PDP Compliant, Zero Fabricated Claims
 
@@ -45,7 +45,7 @@
 ## 3. Gap Analysis (Audit Temuan Awal)
 
 ### 3.1 Technical & On-Page SEO Gaps
-1. **Duplikasi Title Brand**: 9 halaman sebelumnya menulis `— RTI Institute` padahal `layout.tsx` menerapkan template `%s | RTI Institute`.
+1. **Duplikasi Title Brand**: 9 halaman sebelumnya menulis `— Seraya Institute` padahal `layout.tsx` menerapkan template `%s | Seraya Institute`.
 2. **Canonical & OpenGraph Belum Lengkap**: `/solusi/[segmen]`, `/topik/[slug]`, dan `/privasi` sebelumnya tanpa canonical; sub-halaman tidak memiliki OG/Twitter card dan tidak ada gambar OpenGraph 1200×630 (krusial untuk share WhatsApp/LinkedIn HRD).
 3. **Faceted Crawl Bloat**: `/program?q=...&level=...&page=2` belum memiliki `noindex, follow` sehingga berisiko memboroskan crawl budget.
 4. **Structured Data Terbatas**: Hanya `Organization` dasar & `Course` minimal. Belum ada `WebSite SearchAction`, `hasCourseInstance`, `ItemList`, `FAQPage`, `Service`, `Article`, `ContactPage`, `AboutPage`.
@@ -96,11 +96,11 @@ Rumus prioritas: `SEO Priority Score = Weighted Intent (40%) + Business Relevanc
 ## 6. 90-Day Post-Launch SEO Growth Roadmap
 
 ### Hari 1–30 — Indexing, Telemetry & Commercial Baseline
-1. Aktifkan environment produksi: `NEXT_PUBLIC_SITE_URL="https://rtiinstitute.id"`, `RTI_PUBLIC_INDEXING="1"`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, dan `NEXT_PUBLIC_GA_MEASUREMENT_ID` (opsional, otomatis tunduk pada consent UU PDP).
-2. Verifikasi kepemilikan domain di **Google Search Console (GSC)** & **Bing Webmaster Tools**, lalu kirim `https://rtiinstitute.id/sitemap.xml`.
+1. Aktifkan environment produksi: `NEXT_PUBLIC_SITE_URL="https://serayainstitute.id"`, `RTI_PUBLIC_INDEXING="1"`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, dan `NEXT_PUBLIC_GA_MEASUREMENT_ID` (opsional, otomatis tunduk pada consent UU PDP).
+2. Verifikasi kepemilikan domain di **Google Search Console (GSC)** & **Bing Webmaster Tools**, lalu kirim `https://serayainstitute.id/sitemap.xml`.
 3. Validasi Rich Results (`Course`, `FAQPage`, `Organization`, `WebSite`, `Article`, `BreadcrumbList`) pada 10 URL prioritas.
 4. Uji end-to-end funnel lead di produksi: `/hrd-planner`, `/tna`, `/request-tema`, WhatsApp CTA, dan outbox relay ke tim sales.
-5. Distribusi katalog 2027 & artikel panduan HRD melalui LinkedIn resmi RTI Institute dengan parameter UTM terstruktur (`utm_source=linkedin&utm_medium=organic`).
+5. Distribusi katalog 2027 & artikel panduan HRD melalui LinkedIn resmi Seraya Institute dengan parameter UTM terstruktur (`utm_source=linkedin&utm_medium=organic`).
 
 ### Hari 31–60 — Topical Authority & Conversion Optimization
 1. Tinjau laporan **Search Performance GSC** aktual: identifikasi query ber-impresi tinggi dengan CTR rendah untuk menyempurnakan `seoTitle` & `seoDescription` melalui `/admin/katalog`.

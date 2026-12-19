@@ -20,11 +20,11 @@ async function main() {
   });
 
   await server.start();
-  console.log(`[RTI Local PostgreSQL] Listening on postgresql://postgres:postgres@${HOST}:${PORT}/postgres`);
-  console.log(`[RTI Local PostgreSQL] Data directory: ${DATA_DIR}`);
+  console.log(`[Seraya Institute Local PostgreSQL] Listening on postgresql://postgres:postgres@${HOST}:${PORT}/postgres`);
+  console.log(`[Seraya Institute Local PostgreSQL] Data directory: ${DATA_DIR}`);
 
   const shutdown = async () => {
-    console.log("\n[RTI Local PostgreSQL] Shutting down cleanly...");
+    console.log("\n[Seraya Institute Local PostgreSQL] Shutting down cleanly...");
     await server.stop();
     await db.close();
     process.exit(0);
@@ -35,6 +35,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("[RTI Local PostgreSQL] Failed to start:", err);
+  console.error("[Seraya Institute Local PostgreSQL] Failed to start:", err);
   process.exit(1);
 });

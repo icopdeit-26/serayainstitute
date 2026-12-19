@@ -1,4 +1,4 @@
-# Operasi produksi RTI Institute
+# Operasi produksi Seraya Institute
 
 Jalankan rilis Next.js dari direktori utama dengan PostgreSQL. Catat versi Node, commit sumber, hash artefak, hasil CI, serta penanggung jawab database, ingress, dan relay. Gunakan Node.js seri 24 LTS minimal 24.22.3 atau seri 26 minimal 26.13.1 dengan patch keamanan terbaru pada seri yang dipilih. `npm run start` memvalidasi konfigurasi produksi sebelum menerima trafik.
 
@@ -32,13 +32,13 @@ Siapkan endpoint HTTPS relay melalui `RTI_NOTIFICATION_WEBHOOK_URL`, rahasia tan
 
 Relay menerima objek JSON `reference_code` dan `kind`. Verifikasi `X-RTI-Timestamp` sebagai detik Unix dan `X-RTI-Signature` dalam format `sha256=<hex>` untuk HMAC-SHA256 atas `<timestamp>.<byte JSON mentah>`. Batasi usia tanda tangan dan simpan `Idempotency-Key` bersama pekerjaan relay secara atomik sebelum menjawab sukses. Verifikasi pengajuan sintetis dari formulir hingga kotak masuk, retry setelah kegagalan relay, deduplikasi, dan bounce.
 
-Pasang monitor `GET /api/health`. HTTP 200 berarti database merespons, jumlah program publik mencapai ambang `RTI_MIN_PUBLISHED_PROGRAMS`, dan tersedia Super Admin aktif yang sudah mengaktifkan faktor. Monitor penjadwal dan relay secara terpisah. Konfigurasikan alert untuk respons 5xx, 429 login, usia antrean, terminal delivery failures, latensi database, ruang penyimpanan, cadangan gagal, dan checkout aset yang gagal. Ekspor jejak audit minimum ke penyimpanan terbatas dengan retensi sesuai kebijakan RTI.
+Pasang monitor `GET /api/health`. HTTP 200 berarti database merespons, jumlah program publik mencapai ambang `RTI_MIN_PUBLISHED_PROGRAMS`, dan tersedia Super Admin aktif yang sudah mengaktifkan faktor. Monitor penjadwal dan relay secara terpisah. Konfigurasikan alert untuk respons 5xx, 429 login, usia antrean, terminal delivery failures, latensi database, ruang penyimpanan, cadangan gagal, dan checkout aset yang gagal. Ekspor jejak audit minimum ke penyimpanan terbatas dengan retensi sesuai kebijakan Seraya Institute.
 
 ## Pengelolaan prospek dan persetujuan
 
 Staf dengan izin `crm:manage` membuka `/admin/prospek`, mencari nomor referensi, dan memilih pengajuan. Verifikasi identitas pemohon serta kanal kontak yang dimasukkan sebelum tindak lanjut. Detail pengajuan menampilkan status, formulir, dan catatan versi persetujuan. Perbarui tahapan prospek dari detail. Jadwalkan ulang notifikasi berstatus `DEAD` setelah penyebabnya ditangani dan persetujuan masih berlaku.
 
-Untuk permintaan pencabutan, verifikasi identitas dan catat permintaan melalui proses internal RTI. Gunakan tindakan pencabutan pada detail prospek. Tindakan ini mencatat waktu pencabutan dan menghentikan pekerjaan notifikasi yang masih ada dalam antrean. Koordinasikan penghentian di relay dan sistem lain jika pengiriman sudah dimulai. Peninjauan detail, perubahan tahap, penjadwalan ulang, dan pencabutan tercatat pada audit log.
+Untuk permintaan pencabutan, verifikasi identitas dan catat permintaan melalui proses internal Seraya Institute. Gunakan tindakan pencabutan pada detail prospek. Tindakan ini mencatat waktu pencabutan dan menghentikan pekerjaan notifikasi yang masih ada dalam antrean. Koordinasikan penghentian di relay dan sistem lain jika pengiriman sudah dimulai. Peninjauan detail, perubahan tahap, penjadwalan ulang, dan pencabutan tercatat pada audit log.
 
 ## Cadangan, pemulihan, dan retensi
 
@@ -60,6 +60,6 @@ Atur `RTI_PUBLIC_FORM_RETENTION_DAYS` sesuai kebijakan data yang disahkan. Halam
 
 ## Bukti sebelum membuka trafik
 
-Verifikasi artefak yang sama dengan CI pada staging HTTPS. Rekam hasil readiness, login MFA, isolasi peran, publikasi katalog, perhitungan harga, pengajuan consent, pengiriman relay, pembatasan akses aset, restore, dan target beban. Pengindeksan publik dinonaktifkan secara bawaan. Aktifkan `RTI_PUBLIC_INDEXING=1` setelah domain HTTPS, kanal kontak, dan konten resmi RTI disetujui dan mode pemeliharaan dimatikan. Perlu dicatat bahwa `maintenanceMode` pada pengaturan situs hanya menahan pengindeksan; mode itu tidak menyajikan halaman pemeliharaan dan tidak menghentikan trafik, sehingga penghentian layanan terencana dilakukan pada lapis ingress.
+Verifikasi artefak yang sama dengan CI pada staging HTTPS. Rekam hasil readiness, login MFA, isolasi peran, publikasi katalog, perhitungan harga, pengajuan consent, pengiriman relay, pembatasan akses aset, restore, dan target beban. Pengindeksan publik dinonaktifkan secara bawaan. Aktifkan `RTI_PUBLIC_INDEXING=1` setelah domain HTTPS, kanal kontak, dan konten resmi Seraya Institute disetujui dan mode pemeliharaan dimatikan. Perlu dicatat bahwa `maintenanceMode` pada pengaturan situs hanya menahan pengindeksan; mode itu tidak menyajikan halaman pemeliharaan dan tidak menghentikan trafik, sehingga penghentian layanan terencana dilakukan pada lapis ingress.
 
-Mode visibilitas harga menentukan dokumen mana yang dapat diunduh publik. Bila pengaturan `pricing` belum tersimpan, produksi memakai `REQUEST_ONLY`. Pengunjung menghubungi tim RTI untuk keenam dokumen investasi, lalu tim menyalurkan dokumen melalui kanal yang disetujui. Mode `GATED` memberi akses otomatis setelah formulir dan persetujuan dikirim. Gunakan `REQUEST_ONLY` untuk materi yang memerlukan pemeriksaan identitas atau persetujuan staf. Tetapkan `visibilityMode` secara eksplisit sebelum membuka trafik. Setelah pengujian lulus, catat persetujuan go-live serta jalur eskalasi operator.
+Mode visibilitas harga menentukan dokumen mana yang dapat diunduh publik. Bila pengaturan `pricing` belum tersimpan, produksi memakai `REQUEST_ONLY`. Pengunjung menghubungi tim Seraya Institute untuk keenam dokumen investasi, lalu tim menyalurkan dokumen melalui kanal yang disetujui. Mode `GATED` memberi akses otomatis setelah formulir dan persetujuan dikirim. Gunakan `REQUEST_ONLY` untuk materi yang memerlukan pemeriksaan identitas atau persetujuan staf. Tetapkan `visibilityMode` secara eksplisit sebelum membuka trafik. Setelah pengujian lulus, catat persetujuan go-live serta jalur eskalasi operator.

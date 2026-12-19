@@ -1,4 +1,4 @@
-# RTI Institute V3 — P0/P1 initial increment (2026-11-25)
+# Seraya Institute V3 — P0/P1 initial increment (2026-11-25)
 
 Baseline commit: dbac38a01412fc90bb439880229ec204ff42b227. Existing architecture: Next.js 16.4.6, React 19, Prisma 6.19.3, PostgreSQL, Node 24/26. Existing production verification workflow covers lint, typecheck, tests, build, migrations, restore and smoke tests.
 

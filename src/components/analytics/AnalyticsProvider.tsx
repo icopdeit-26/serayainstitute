@@ -30,7 +30,7 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
     const safePath = analyticsPagePath(pathname ?? "");
     if (!safePath) { window[disableKey] = true; lastPage.current = null; return; }
     const siteUrl = `${window.location.origin}/`;
-    const pageContext = { page_location: new URL(safePath, siteUrl).href, page_referrer: siteUrl, page_title: "RTI Institute" };
+    const pageContext = { page_location: new URL(safePath, siteUrl).href, page_referrer: siteUrl, page_title: "Seraya Institute" };
     let expirationTimer: ReturnType<typeof setTimeout> | undefined;
 
     const ensureGtagLoaded = () => {

@@ -267,7 +267,7 @@ export function SettingsEditorClient({
                 <input
                   value={brand.websiteDomain}
                   onChange={(e) => setBrand({ ...brand, websiteDomain: e.target.value })}
-                  placeholder="rtiinstitute.id"
+                  placeholder="serayainstitute.id"
                   className="min-h-[40px] rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-mono font-normal"
                 />
               </label>
@@ -352,7 +352,7 @@ export function SettingsEditorClient({
                 <input
                   value={contact.whatsappDisplay}
                   onChange={(e) => setContact({ ...contact, whatsappDisplay: e.target.value })}
-                  placeholder="wa.me/628111143989"
+                  placeholder="wa.me/6287883336017"
                   className="min-h-[40px] rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-mono font-normal"
                 />
               </label>
@@ -435,7 +435,7 @@ export function SettingsEditorClient({
                 onClick={() => setTheme({ ...DEFAULT_RTI_THEME })}
                 className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] px-3 font-bold text-[var(--text-secondary)] hover:bg-[var(--surface-muted)]"
               >
-                <RotateCcw className="h-3.5 w-3.5" /> Reset ke Default RTI
+                <RotateCcw className="h-3.5 w-3.5" /> Reset ke Default Seraya
               </button>
             </div>
 

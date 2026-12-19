@@ -32,7 +32,7 @@ const NAV_ITEMS: Array<{
   { href: "/admin/perangkat-training", label: "Silabus & Perangkat", icon: FolderKanban, permission: "catalog:read" },
   { href: "/admin/harga", label: "Harga & Simulator", icon: DollarSign, permission: "pricing:read" },
   { href: "/admin/prospek", label: "Prospek", icon: Inbox, permission: "crm:manage" },
-  { href: "/admin/halaman", label: "Page Builder", icon: LayoutTemplate, permission: "pages:read" },
+  { href: "/admin/halaman", label: "Beranda & Carousel", icon: LayoutTemplate, permission: "pages:read" },
   { href: "/admin/segmen", label: "10 Segmen", icon: Globe, permission: "catalog:read" },
   { href: "/admin/pengaturan", label: "Parameter & Tema", icon: Settings, permission: "settings:write" },
   { href: "/admin/audit", label: "Audit Log", icon: FileClock, permission: "audit:read" },
@@ -112,14 +112,14 @@ export function AdminShell({
       <aside className="hidden w-64 shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--navy)] text-white lg:flex">
         <div className="flex items-center gap-2.5 border-b border-white/10 px-5 py-5">
           <Image
-            src="/brand/rti-emblem.png"
-            alt="Logo RTI Institute"
+            src="/brand/seraya-emblem.png"
+            alt="Logo Seraya Institute"
             width={34}
             height={34}
             className="h-8 w-8 shrink-0 object-contain"
           />
           <div className="min-w-0">
-            <p className="text-sm font-extrabold text-white">RTI Institute Admin</p>
+            <p className="text-sm font-extrabold text-white">Seraya Institute Admin</p>
             <p className="mt-0.5 text-[11px] font-semibold text-[var(--gold)]">{session.roleCode}</p>
             <p className="mt-0.5 truncate text-[11px] text-white/60">{session.email}</p>
           </div>

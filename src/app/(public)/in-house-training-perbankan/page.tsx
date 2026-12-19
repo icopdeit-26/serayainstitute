@@ -72,7 +72,7 @@ const INHOUSE_FAQS: FaqSchemaItem[] = [
   {
     question: "Apakah In-House Training dapat dilaksanakan di luar Jakarta?",
     answer:
-      "Ya. RTI Institute menyelenggarakan in-house training di seluruh kota di Indonesia maupun secara Live Online/Hybrid. Untuk on-site di luar Jabodetabek, penyesuaian biaya transportasi dan akomodasi fasilitator disampaikan secara transparan di awal penawaran.",
+      "Ya. Seraya Institute menyelenggarakan in-house training di seluruh kota di Indonesia maupun secara Live Online/Hybrid. Untuk on-site di luar Jabodetabek, penyesuaian biaya transportasi dan akomodasi fasilitator disampaikan secara transparan di awal penawaran.",
   },
   {
     question: "Apakah materi bisa disesuaikan dengan SOP, temuan audit, atau produk internal bank kami?",
@@ -220,7 +220,7 @@ export default async function InHouseTrainingPage() {
             METODOLOGI PELAKSANAAN
           </span>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-            4 Tahap Penyelenggaraan In-House Training RTI Institute
+            4 Tahap Penyelenggaraan In-House Training Seraya Institute
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {INHOUSE_STEPS.map((st) => (
@@ -265,7 +265,7 @@ export default async function InHouseTrainingPage() {
               "Kustomisasi modul, studi kasus, dan latihan sesuai konteks bank",
               "Materi digital, workbook peserta, dan template kertas kerja",
               "Pre-test, post-test, dan evaluasi reaksi (Kirkpatrick Level 1–2)",
-              "Sertifikat keikutsertaan resmi RTI Institute",
+              "Sertifikat keikutsertaan resmi Seraya Institute",
               "Laporan pelaksanaan kelas & rekomendasi tindak lanjut HRD",
             ].map((item) => (
               <div

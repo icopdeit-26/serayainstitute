@@ -155,7 +155,7 @@ export default async function FlagshipDetailPage({
     {
       question: "Apakah program Flagship ini bisa menggunakan Learning Credit Annual Learning Partnership?",
       answer: extraMeta?.learningCredit
-        ? `Ya. ${flg.code} setara dengan ${extraMeta.learningCredit} Learning Credit dalam skema Annual Learning Partnership RTI Institute.`
+        ? `Ya. ${flg.code} setara dengan ${extraMeta.learningCredit} Learning Credit dalam skema Annual Learning Partnership Seraya Institute.`
         : "Ya. Seluruh program Flagship dapat dikonversi menggunakan Learning Credit pada kontrak Annual Learning Partnership sesuai tabel konversi resmi 2027.",
     },
     {
@@ -190,6 +190,23 @@ export default async function FlagshipDetailPage({
           <p className="mt-4 text-xs text-white/75">
             <strong>Target Peserta:</strong> {flg.target}
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <ProgramDetailActions
+              id={flg.id}
+              code={flg.code}
+              title={flg.titleId}
+              inhousePrice={basePriceProjected}
+              refType="flagship"
+              flagshipOption="A"
+              variant="hero"
+            />
+            <a
+              href="#penawaran"
+              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-lg border border-white/35 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-[#F3CB6E] hover:bg-white/20"
+            >
+              Pilih Opsi A / B / C
+            </a>
+          </div>
         </div>
       </section>
 
@@ -364,7 +381,7 @@ export default async function FlagshipDetailPage({
         </div>
 
         {/* Opsi Investasi A / B / C */}
-        <div className="mt-10">
+        <div id="penawaran" className="mt-10 scroll-mt-24">
           <h2 className="text-2xl font-bold text-[var(--text-primary)]">
             Pilihan Opsi Investasi (A / B / C)
           </h2>

@@ -1,6 +1,6 @@
-# Lembaran Spesifikasi Desain Website (Top-to-Bottom) — RTI Institute
+# Lembaran Spesifikasi Desain Website (Top-to-Bottom) — Seraya Institute
 
-> **Dokumen Blueprint & Spesifikasi UI/UX** untuk seluruh **14 template halaman publik** platform **RTI Institute — Learning Commerce & Strategic Human Capital Development Partner** (`rtiinstitute.id`).  
+> **Dokumen Blueprint & Spesifikasi UI/UX** untuk seluruh **14 template halaman publik** platform **Seraya Institute — Learning Commerce & Strategic Human Capital Development Partner** (`serayainstitute.id`).  
 > Total cakupan terindeks: **366 URL publik** (306 Program, 12 Academy, 15 Flagship, 15 Learning Pathway, 8 Hot Topics 2027, 10 Segmen Industri, dan halaman inti).
 
 ---
@@ -18,7 +18,7 @@
 
 ## 1. Design System & Token Visual
 
-Gaya visual RTI Institute mengusung estetika **Institutional Swiss-Banking Editorial**: terang, berwibawa, terstruktur dengan garis hairline presisi, angka tabular, dan aksen brass gold pada permukaan deep navy.
+Gaya visual Seraya Institute mengusung estetika **Institutional Swiss-Banking Editorial**: terang, berwibawa, terstruktur dengan garis hairline presisi, angka tabular, dan aksen brass gold pada permukaan deep navy.
 
 ### 1.1 Palet Warna
 
@@ -63,13 +63,13 @@ Gaya visual RTI Institute mengusung estetika **Institutional Swiss-Banking Edito
 ## 2. Komponen Global (Tampil di Semua 14 Halaman)
 
 1. **Sticky Header (`SiteHeader`, tinggi `70px`)** — `src/components/layout/SiteHeader.tsx`
-   - **Kiri**: Emblem logo RTI Institute + Brand lockup (`RTI Institute` / `RISET TEKNOLOGI INDONESIA`).
+   - **Kiri**: Emblem logo Seraya Institute + Brand lockup (`Seraya Institute` / `SERAYA INSTITUTE`).
    - **Tengah**: 8 menu utama — `Program` (membuka **Mega-Menu 780px** berisi 12 Academy grid 3×4 + tautan cepat Flagship, Pathway, Partnership, Request Tema), `Solusi`, `Flagship`, `Harga`, `Request Tema`, `Topik 2027`, `Tentang`, `Kontak` dengan indikator garis bawah aktif `2px`.
    - **Kanan**: Switcher bahasa (`ID`/`EN`), toggle Dark/Light Mode, tombol Keranjang Penawaran (dengan badge jumlah item), tombol `Konsultasi` (WhatsApp), dan CTA primer `Minta Penawaran →`.
 2. **Institutional Footer (`SiteFooter`, tinggi `~450px`)** — `src/components/layout/SiteFooter.tsx`
    - Garis aksen gradien emas `2px` di tepi atas pada latar `#071528`.
-   - **Grid 12 Kolom**: Brand & Kontak Resmi (4 kol) · Katalog 2027 (2 kol) · Institusi & Tata Kelola (3 kol) · Akses Cepat 2 QR Code SVG — WhatsApp RTI & `rtiinstitute.id` + jam layanan (3 kol).
-   - **Bottom Bar**: Hak cipta resmi RTI Institute — Riset Teknologi Indonesia.
+   - **Grid 12 Kolom**: Brand & Kontak Resmi (4 kol) · Katalog 2027 (2 kol) · Institusi & Tata Kelola (3 kol) · Akses Cepat 2 QR Code SVG — WhatsApp Seraya Institute & `serayainstitute.id` + jam layanan (3 kol).
+   - **Bottom Bar**: Hak cipta resmi Seraya Institute.
 3. **Drawer, Modal & Mobile Bar**:
    - `MobileBottomBar`: 5 tab tetap di bawah (`Cari`, `Program`, `Penawaran`, `Chat AI`, `WhatsApp`) khusus `< lg`.
    - `QuoteCartDrawer`: Slide-over kanan (`max-w-md`) kalkulasi penawaran multi-batch, peserta, PPN 11%, dan kirim langsung ke WhatsApp.
@@ -94,7 +94,7 @@ Gaya visual RTI Institute mengusung estetika **Institutional Swiss-Banking Edito
 | 09 | **Detail Hot Topic 2027** | `/topik/[slug]` | `/topik/rbb-pojk-17-2026` | `1440 × 2682 px` | [09-hot-topic-2027.png](./screenshots/09-hot-topic-2027.png) |
 | 10 | **Harga & Kemitraan Tahunan** | `/harga` | `/harga` | `1440 × 4692 px` | [10-harga-kemitraan.png](./screenshots/10-harga-kemitraan.png) |
 | 11 | **Request Tema Pelatihan Kustom** | `/request-tema` | `/request-tema` | `1440 × 2233 px` | [11-request-tema.png](./screenshots/11-request-tema.png) |
-| 12 | **Tentang RTI Institute** | `/tentang` | `/tentang` | `1440 × 1772 px` | [12-tentang-kami.png](./screenshots/12-tentang-kami.png) |
+| 12 | **Tentang Seraya Institute** | `/tentang` | `/tentang` | `1440 × 1772 px` | [12-tentang-kami.png](./screenshots/12-tentang-kami.png) |
 | 13 | **Kontak & Konsultasi** | `/kontak` | `/kontak` | `1440 × 1356 px` | [13-kontak-konsultasi.png](./screenshots/13-kontak-konsultasi.png) |
 | 14 | **Kebijakan Privasi (UU PDP)** | `/privasi` | `/privasi` | `1440 × 1265 px` | [14-kebijakan-privasi.png](./screenshots/14-kebijakan-privasi.png) |
 
@@ -311,7 +311,7 @@ Gaya visual RTI Institute mengusung estetika **Institutional Swiss-Banking Edito
 
 ---
 
-### Halaman 12 — Tentang RTI Institute
+### Halaman 12 — Tentang Seraya Institute
 - **Route**: `/tentang` · **File**: `src/app/(public)/tentang/page.tsx`
 - **Dimensi Capture**: `1440 × 1772 px` · **Screenshot**: [12-tentang-kami.png](./screenshots/12-tentang-kami.png)
 - **Tujuan**: Membangun kredibilitas institusional, menjelaskan metodologi 4 tahap, tata kelola mutu, dan standar keluaran per kelas.
@@ -322,7 +322,7 @@ Gaya visual RTI Institute mengusung estetika **Institutional Swiss-Banking Edito
 3. **Metodologi Pembelajaran 4 Tahap** — Kartu penuh dengan 4 box langkah (`01 Diagnose`, `02 Learn`, `03 Apply`, `04 Review`).
 4. **3 Pilar Tata Kelola + Keluaran Kelas & CTA Sidebar (`8 + 4` kol)**:
    - **Kiri (`8 kol`)**: 3 kartu nilai inti (`Transparansi Rate Card`, `Integritas Terverifikasi`, `Kepatuhan UU PDP`) + kartu horizontal berfoto `Keluaran Nyata per Kelas` (Workbook, Template Kertas Kerja & Laporan Evaluasi HRD).
-   - **Kanan (`4 kol`)**: Kartu `Mulai Perencanaan SDM 2027` dengan 3 CTA bertumpuk (`Buka 306 Program Explorer`, `Lihat Harga & Paket Tahunan`, `Hubungi Tim RTI Institute`).
+   - **Kanan (`4 kol`)**: Kartu `Mulai Perencanaan SDM 2027` dengan 3 CTA bertumpuk (`Buka 306 Program Explorer`, `Lihat Harga & Paket Tahunan`, `Hubungi Tim Seraya Institute`).
 5. **SiteFooter**.
 
 ---
@@ -337,7 +337,7 @@ Gaya visual RTI Institute mengusung estetika **Institutional Swiss-Banking Edito
 2. **Contact Hero Aura (`279 px`)** — Breadcrumb, badge SLA `SLA Respons < 15 Menit Jam Kerja`, H1 `Hubungi Tim Business & Training Consultation`, dan deskripsi layanan.
 3. **Saluran Resmi & QR Card (`528 px`, 7 + 5 kol)**:
    - **Kiri (`7 kol`)**: Daftar 5 saluran resmi berikon (Telepon, WhatsApp Resmi, Email Resmi, Jam Operasional, Alamat) + tombol primer `Chat WhatsApp Sekarang` (`#0F766E`).
-   - **Kanan (`5 kol`)**: Kartu terpusat `Pindai QR untuk Konsultasi Cepat` dengan 2 QR Code besar (`140×140 px`) untuk WhatsApp Resmi RTI dan katalog `rtiinstitute.id`.
+   - **Kanan (`5 kol`)**: Kartu terpusat `Pindai QR untuk Konsultasi Cepat` dengan 2 QR Code besar (`140×140 px`) untuk WhatsApp Resmi Seraya Institute dan katalog `serayainstitute.id`.
 4. **SiteFooter**.
 
 ---
@@ -353,5 +353,5 @@ Gaya visual RTI Institute mengusung estetika **Institutional Swiss-Banking Edito
    - Breadcrumb (`Beranda > Kebijakan Privasi (UU PDP)`).
    - Badge versi kebijakan (`Versi Kebijakan 2027.1 · Kepatuhan UU No. 27 Tahun 2022`) + H1 `Kebijakan Pelindungan Data Pribadi`.
    - 3 Pasal Utama: `1. Tujuan & Dasar Pemrosesan Data`, `2. Hak Subjek Data Pribadi`, `3. Retensi & Keamanan Data` (retensi 730 hari, notifikasi insiden ≤ 3 × 24 jam).
-   - Box kontak resmi **Pejabat Pelindungan Data Pribadi (DPO)** dengan tautan email `privacy@rtiinstitute.id`.
+   - Box kontak resmi **Pejabat Pelindungan Data Pribadi (DPO)** dengan tautan email `privacy@serayainstitute.id`.
 3. **SiteFooter**.

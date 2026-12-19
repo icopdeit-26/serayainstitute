@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { getProgramDetailBySlugOrCode } from "@/lib/catalog/queries";
 
 export const dynamic = "force-dynamic";
-export const alt = "Program Pelatihan Perbankan RTI Institute";
+export const alt = "Program Pelatihan Perbankan Seraya Institute";
 export const size = {
   width: 1200,
   height: 630,
@@ -14,7 +14,7 @@ export const contentType = "image/png";
 
 async function loadEmblemDataUri(): Promise<string | null> {
   try {
-    const raw = await readFile(join(process.cwd(), "public", "brand", "rti-emblem.png"), "base64");
+    const raw = await readFile(join(process.cwd(), "public", "brand", "seraya-emblem.png"), "base64");
     return `data:image/png;base64,${raw}`;
   } catch {
     return null;
@@ -36,7 +36,7 @@ export default async function ProgramOpenGraphImage({
   const tagline =
     detail?.program.taglineId ??
     "Program pelatihan perbankan berbasis studi kasus & regulasi OJK terkini.";
-  const code = detail?.program.code ?? "RTI-2027";
+  const code = detail?.program.code ?? "SRY-2027";
   const academyName = detail?.program.academy.shortName ?? "Katalog Pelatihan 2027";
   const level = detail?.program.level ?? "INTERMEDIATE";
   const days = detail ? Number(detail.program.days) : 2;
@@ -102,7 +102,7 @@ export default async function ProgramOpenGraphImage({
             {emblemSrc ? (
               <img src={emblemSrc} width={44} height={44} alt="" style={{ objectFit: "contain" }} />
             ) : null}
-            <span style={{ fontSize: 22, fontWeight: 800, color: "#FFFFFF" }}>RTI Institute</span>
+            <span style={{ fontSize: 22, fontWeight: 800, color: "#FFFFFF" }}>Seraya Institute</span>
           </div>
         </div>
 
@@ -150,7 +150,7 @@ export default async function ProgramOpenGraphImage({
               fontWeight: 700,
             }}
           >
-            Proposal &lt; 24 Jam · rtiinstitute.id
+            Proposal &lt; 24 Jam · serayainstitute.id
           </div>
         </div>
       </div>

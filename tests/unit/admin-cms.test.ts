@@ -74,7 +74,7 @@ describe("admin content controls", () => {
   });
 
   it("saves pricing policy and keeps the active tax rule in sync", async () => {
-    fixture.db.setting.findUnique.mockResolvedValue({ valueJson: { quoteNumberPrefix: "RTI-QT" } });
+    fixture.db.setting.findUnique.mockResolvedValue({ valueJson: { quoteNumberPrefix: "SRY-QT" } });
     fixture.db.pricingRule.findMany.mockResolvedValue([{ id: "tax-fixture", paramsJson: { includeVatByDefault: true } }]);
     const response = await saveSettings(payload("settings", "PUT", {
       key: "pricing",
@@ -82,7 +82,7 @@ describe("admin content controls", () => {
     }));
     expect(response.status).toBe(200);
     expect(fixture.db.setting.upsert).toHaveBeenCalledWith(expect.objectContaining({
-      update: { valueJson: { quoteNumberPrefix: "RTI-QT", visibilityMode: "RANGE", vatPercent: 12, disclaimerText: "Catatan harga uji." } },
+      update: { valueJson: { quoteNumberPrefix: "SRY-QT", visibilityMode: "RANGE", vatPercent: 12, disclaimerText: "Catatan harga uji." } },
     }));
     expect(fixture.db.pricingRule.update).toHaveBeenCalledWith({
       where: { id: "tax-fixture" },
@@ -102,13 +102,38 @@ describe("admin content controls", () => {
   });
 
   it("normalizes the legacy consultation email while preserving other contact addresses", async () => {
-    fixture.db.setting.findUnique.mockResolvedValue({ valueJson: { email: "consultation@rtiinstitute.id", dpoEmail: "privacy@rtiinstitute.id" } });
+    fixture.db.setting.findUnique.mockResolvedValue({ valueJson: { email: "consultation@serayainstitute.id", dpoEmail: "privacy@serayainstitute.id" } });
     const response = await saveSettings(payload("settings", "PUT", {
       key: "contact", value: { whatsappNumber: "+62 811-000-0000" },
     }));
     expect(response.status).toBe(200);
     expect(fixture.db.setting.upsert).toHaveBeenCalledWith(expect.objectContaining({
-      update: { valueJson: expect.objectContaining({ email: "learning@rtiinstitute.id", dpoEmail: "privacy@rtiinstitute.id" }) },
+      update: { valueJson: expect.objectContaining({ email: "learning@serayainstitute.id", dpoEmail: "privacy@serayainstitute.id" }) },
+    }));
+  });
+
+  it("normalizes the legacy phone and WhatsApp contact numbers", async () => {
+    fixture.db.setting.findUnique.mockResolvedValue({
+      valueJson: {
+        consultationPhoneDisplay: "0811 1143 989",
+        whatsappNumber: "628111143989",
+        whatsappDisplay: "wa.me/628111143989",
+        email: "learning@serayainstitute.id",
+      },
+    });
+    const response = await saveSettings(payload("settings", "PUT", {
+      key: "contact", value: { operatingHours: "Senin–Jumat, 08.30–17.30 WIB" },
+    }));
+    expect(response.status).toBe(200);
+    expect(fixture.db.setting.upsert).toHaveBeenCalledWith(expect.objectContaining({
+      update: {
+        valueJson: expect.objectContaining({
+          consultationPhoneDisplay: "0878 8333 6017",
+          whatsappNumber: "6287883336017",
+          whatsappDisplay: "wa.me/6287883336017",
+          email: "learning@serayainstitute.id",
+        }),
+      },
     }));
   });
 

@@ -334,7 +334,7 @@ export function HrdTrainingPlannerClient({
               Permintaan Rencana Pelatihan Anda Berhasil Diterima
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-              Sistem telah mencatat ringkasan kebutuhan pelatihan Anda. Tim konsultan RTI Institute
+              Sistem telah mencatat ringkasan kebutuhan pelatihan Anda. Tim konsultan Seraya Institute
               akan meninjau ruang lingkup, menyusun draft silabus 25 elemen, dan menyiapkan penawaran
               resmi untuk institusi Anda.
             </p>
@@ -592,7 +592,7 @@ export function HrdTrainingPlannerClient({
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
             <p className="text-[11px] text-[var(--text-secondary)]">
-              Rekomendasi awal dihasilkan langsung dari katalog resmi {catalog.length} program RTI Institute.
+              Rekomendasi awal dihasilkan langsung dari katalog resmi {catalog.length} program Seraya Institute.
             </p>
             <button
               type="button"
@@ -627,7 +627,7 @@ export function HrdTrainingPlannerClient({
 
               <p className="mt-2 text-xs text-[var(--text-secondary)]">
                 Hasil di bawah ini merupakan rekomendasi awal otomatis berbasis aturan katalog—proposal
-                resmi, jadwal final, dan ruang lingkup tetap disusun serta dikonfirmasi oleh konsultan RTI Institute.
+                resmi, jadwal final, dan ruang lingkup tetap disusun serta dikonfirmasi oleh konsultan Seraya Institute.
               </p>
 
               <div className="mt-4 space-y-3">
@@ -920,7 +920,7 @@ export function HrdTrainingPlannerClient({
           <p className="flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
             <span>
-              Pengajuan ini menghasilkan nomor referensi resmi dan diteruskan ke konsultan RTI
+              Pengajuan ini menghasilkan nomor referensi resmi dan diteruskan ke konsultan Seraya
               Institute untuk penyusunan proposal (bukan komitmen kontrak otomatis).
             </span>
           </p>

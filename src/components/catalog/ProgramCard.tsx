@@ -121,17 +121,22 @@ export function ProgramCard({
 
   return (
     <article
-      className={`group flex overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-12px_rgba(15,35,66,0.14)] transition duration-200 hover:-translate-y-0.5 hover:border-[#D4A64A]/70 hover:shadow-[0_14px_30px_-14px_rgba(15,35,66,0.2)] dark:border-white/10 dark:bg-[#102038] ${
+      className={`group flex overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-12px_rgba(8,37,87,0.14)] transition duration-200 hover:-translate-y-0.5 hover:border-[#0B5FA5]/40 hover:shadow-[0_16px_32px_-14px_rgba(11,95,165,0.2)] dark:border-white/10 dark:bg-[#102038] ${
         isList ? "flex-col sm:flex-row" : "flex-col"
       }`}
     >
-      {/* Top / Left Cover Image */}
+      {/* Inset Rounded Cover Image (BOOST course card signature) */}
       <div
-        className={`relative shrink-0 overflow-hidden bg-slate-100 dark:bg-[#091527] ${
-          isList ? "h-44 w-full sm:h-auto sm:w-56" : "h-[136px] w-full"
+        className={`relative shrink-0 ${
+          isList ? "p-3 sm:w-56 sm:pr-0" : "p-3 pb-0"
         }`}
       >
-        <Link href={`/program/${program.slug}`} className="block h-full w-full">
+        <Link
+          href={`/program/${program.slug}`}
+          className={`relative block overflow-hidden rounded-xl bg-slate-100 dark:bg-[#091527] ${
+            isList ? "h-44 w-full sm:h-full" : "h-[144px] w-full"
+          }`}
+        >
           <Image
             src={coverSrc}
             alt={program.titleId}
@@ -141,34 +146,33 @@ export function ProgramCard({
             className="object-cover transition duration-500 group-hover:scale-105"
           />
         </Link>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/25 to-transparent" />
       </div>
 
       {/* Card Body */}
       <div className="relative flex flex-1 flex-col px-4 pb-4 pt-3">
-        {/* Overlapping Category Pill & Popular / New Badge */}
-        <div
-          className={`flex items-center justify-between gap-2 ${
-            isList ? "mb-2" : "-mt-7 mb-2.5"
-          }`}
-        >
+        {/* Category Pill & Code / Popular Badge */}
+        <div className="mb-2.5 flex items-center justify-between gap-2">
           <span
-            className={`inline-flex max-w-[74%] items-center gap-1.5 truncate rounded-full border border-white/80 px-2.5 py-1 text-[10.5px] font-bold shadow-xs ${pill.bg}`}
+            className="inline-flex max-w-[70%] items-center gap-1.5 truncate rounded-full bg-[#E8F2FC] px-2.5 py-1 text-[10.5px] font-bold text-[#0B5FA5] dark:bg-white/10 dark:text-[#93C5FD]"
           >
             <PillIcon className="h-3 w-3 shrink-0" />
             <span className="truncate">{program.academy.shortName}</span>
           </span>
 
           {program.isFlagship ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#F4CE72] to-[#D9A238] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0F2342] shadow-xs">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FEF6DC] px-2.5 py-0.5 text-[10px] font-extrabold text-[#9A6E05]">
               <Sparkles className="h-2.5 w-2.5" />
               Populer
             </span>
           ) : program.isNew ? (
-            <span className="inline-flex shrink-0 items-center rounded-full bg-gradient-to-r from-[#F4CE72] to-[#D9A238] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0F2342] shadow-xs">
+            <span className="inline-flex shrink-0 items-center rounded-full bg-[#FEF6DC] px-2.5 py-0.5 text-[10px] font-extrabold text-[#9A6E05]">
               Baru
             </span>
-          ) : null}
+          ) : (
+            <span className="font-mono text-[11px] font-extrabold text-[#0B5FA5] dark:text-[#F7D44C]">
+              {program.code}
+            </span>
+          )}
         </div>
 
         {program.trainingRequirement && (
@@ -182,37 +186,37 @@ export function ProgramCard({
         )}
 
         {/* Title */}
-        <h3 className="font-sans text-[15px] font-extrabold leading-snug text-[#0F2342] line-clamp-2 dark:text-white">
+        <h3 className="font-sans text-[15px] font-extrabold leading-snug text-[#082557] line-clamp-2 dark:text-white">
           <Link
             href={`/program/${program.slug}`}
-            className="transition hover:text-[#1B4B8A] dark:hover:text-[#F3CB6E]"
+            className="transition hover:text-[#0B5FA5] dark:hover:text-[#F7D44C]"
           >
             {program.titleId}
           </Link>
         </h3>
 
         {/* Description */}
-        <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-[#52627A] dark:text-slate-300">
           {program.taglineId}
         </p>
 
         {/* Metadata Row: Level + Duration */}
-        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11.5px] font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300">
+        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11.5px] font-semibold text-[#52627A] dark:border-white/10 dark:text-slate-300">
           <span className="inline-flex items-center gap-1.5 truncate">
-            <LevelIcon className="h-3.5 w-3.5 shrink-0 text-[#1B4B8A] dark:text-[#93C5FD]" />
+            <LevelIcon className="h-3.5 w-3.5 shrink-0 text-[#0B5FA5] dark:text-[#F7D44C]" />
             <span className="truncate">{levelLabel}</span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-[#0B5FA5] dark:text-[#F7D44C]" />
             {durationText}
           </span>
         </div>
 
-        {/* Footer CTA + Compact HRD Tools */}
+        {/* BOOST Pill Footer CTA + Circular HRD Tools */}
         <div className="mt-3.5 flex items-center gap-1.5">
           <Link
             href={`/program/${program.slug}`}
-            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#102A52] px-3.5 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4A039] dark:text-[#091527] dark:hover:bg-[#E5B853]"
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0B5FA5] px-4 text-xs font-bold text-white shadow-xs transition hover:bg-[#084B84]"
           >
             Lihat Detail
             <ArrowRight className="h-3.5 w-3.5" />
@@ -223,7 +227,7 @@ export function ProgramCard({
             onClick={handleAdd}
             title="Tambah ke Keranjang Penawaran"
             aria-label={`Tambah ${program.titleId} ke penawaran`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#102A52] transition hover:border-[#D4A039] hover:bg-[#FDF8EC] dark:border-white/15 dark:bg-white/5 dark:text-white"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#F4F8FD] text-[#082557] transition hover:border-[#0B5FA5] hover:bg-[#E8F2FC] hover:text-[#0B5FA5] dark:border-white/15 dark:bg-white/5 dark:text-white"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -234,10 +238,10 @@ export function ProgramCard({
             aria-pressed={isCompared}
             title="Bandingkan program"
             aria-label={`Bandingkan ${program.titleId}`}
-            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition ${
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition ${
               isCompared
-                ? "border-[#1B4B8A] bg-[#1B4B8A]/10 text-[#1B4B8A]"
-                : "border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300 hover:text-[#102A52] dark:border-white/15 dark:bg-white/5 dark:text-slate-300"
+                ? "border-[#0B5FA5] bg-[#E8F2FC] text-[#0B5FA5]"
+                : "border-slate-200 bg-[#F4F8FD] text-slate-500 hover:border-[#0B5FA5] hover:text-[#0B5FA5] dark:border-white/15 dark:bg-white/5 dark:text-slate-300"
             }`}
           >
             <GitCompareArrows className="h-3.5 w-3.5" />
@@ -249,10 +253,10 @@ export function ProgramCard({
             aria-pressed={isSaved}
             title="Simpan program"
             aria-label={`Simpan ${program.titleId}`}
-            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition ${
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition ${
               isSaved
-                ? "border-[#D4A039] bg-[#FDF8EC] text-[#B88326]"
-                : "border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300 hover:text-[#102A52] dark:border-white/15 dark:bg-white/5 dark:text-slate-300"
+                ? "border-[#F5B81A] bg-[#FEF6DC] text-[#9A6E05]"
+                : "border-slate-200 bg-[#F4F8FD] text-slate-500 hover:border-[#F5B81A] hover:text-[#9A6E05] dark:border-white/15 dark:bg-white/5 dark:text-slate-300"
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" fill={isSaved ? "currentColor" : "none"} />

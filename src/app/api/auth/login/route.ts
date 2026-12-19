@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       }
       if (!encrypted) return invalidCredentials();
       const secret = decryptTotpSecret(encrypted);
-      setup = { qrDataUrl: await QRCode.toDataURL(authenticator.keyuri(email, "RTI Institute Admin", secret), { width: 220, margin: 1 }), manualSecret: secret };
+      setup = { qrDataUrl: await QRCode.toDataURL(authenticator.keyuri(email, "Seraya Institute Admin", secret), { width: 220, margin: 1 }), manualSecret: secret };
     } else if (!activeUser.totpSecretEncrypted) {
       return NextResponse.json({ error: "Faktor 2FA belum disiapkan. Hubungi administrator." }, { status: 403 });
     }

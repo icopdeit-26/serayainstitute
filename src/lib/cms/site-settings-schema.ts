@@ -31,11 +31,27 @@ const groupFields = {
     logoUrl: logo, logoFullUrl: logo, defaultLocale: z.enum(["id", "en"]), timezone: shortText,
   },
   contact: {
-    consultationPhoneDisplay: shortText,
+    consultationPhoneDisplay: shortText.transform((value) => {
+      const digits = value.replace(/\D/g, "");
+      return digits === "08111143989" || digits === "628111143989" ? "0878 8333 6017" : value;
+    }),
     whatsappNumber: z.string().trim().max(30).regex(/^\+?[\d ()-]+$/)
-      .transform((value) => value.replace(/\D/g, ""))
+      .transform((value) => {
+        const digits = value.replace(/\D/g, "");
+        return digits === "628111143989" ? "6287883336017" : digits;
+      })
       .pipe(z.string().regex(/^62[1-9]\d{5,12}$/, "Gunakan nomor WhatsApp yang dimulai dengan 62.")),
-    whatsappDisplay: shortText, email: email.transform((value) => value.toLowerCase() === "consultation@rtiinstitute.id" ? "learning@rtiinstitute.id" : value), address: longText, operatingHours: shortText,
+    whatsappDisplay: shortText.transform((value) => {
+      const normalized = value.toLowerCase();
+      return normalized === "wa.me/628111143989" || normalized === "https://wa.me/628111143989"
+        ? "wa.me/6287883336017"
+        : value;
+    }), email: email.transform((value) => {
+      const normalized = value.toLowerCase();
+      return normalized === "consultation@rtiinstitute.id" || normalized === "consultation@serayainstitute.id"
+        ? "learning@serayainstitute.id"
+        : value;
+    }), address: longText, operatingHours: shortText,
     mapEmbedUrl: z.string().trim().max(300).refine((value) => !value || URL.parse(value)?.protocol === "https:"),
     dpoEmail: email, dpoName: shortText,
   },

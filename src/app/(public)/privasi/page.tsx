@@ -12,7 +12,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata: Metadata = buildPageMetadata({
   title: "Kebijakan Privasi & Kepatuhan UU No. 27/2022 (UU PDP)",
   description:
-    "Informasi pemrosesan data pribadi, hak subjek data, retensi data, dan kontak Pejabat Pelindungan Data Pribadi (DPO) RTI Institute sesuai UU PDP.",
+    "Informasi pemrosesan data pribadi, hak subjek data, retensi data, dan kontak Pejabat Pelindungan Data Pribadi (DPO) Seraya Institute sesuai UU PDP.",
   canonicalPath: "/privasi",
 });
 
@@ -48,7 +48,9 @@ export default async function PrivacyPage() {
               1. Tujuan &amp; Dasar Pemrosesan Data
             </h2>
             <p className="mt-1.5">
-              {settings.brand.name} ({settings.brand.legalName}) menggunakan data pada formulir untuk menanggapi pengajuan Anda, termasuk permintaan estimasi harga, penawaran pelatihan, dan konsultasi kebutuhan kompetensi (TNA). Kami mencatat persetujuan untuk setiap pengajuan beserta versi kebijakan dan waktunya. Staf yang menangani pengajuan dapat menggunakan email atau WhatsApp yang Anda isi untuk menindaklanjuti permintaan.
+              {settings.brand.legalName && settings.brand.legalName !== settings.brand.name
+                ? `${settings.brand.name} (${settings.brand.legalName})`
+                : settings.brand.name} menggunakan data pada formulir untuk menanggapi pengajuan Anda, termasuk permintaan estimasi harga, penawaran pelatihan, dan konsultasi kebutuhan kompetensi (TNA). Kami mencatat persetujuan untuk setiap pengajuan beserta versi kebijakan dan waktunya. Staf yang menangani pengajuan dapat menggunakan email atau WhatsApp yang Anda isi untuk menindaklanjuti permintaan.
             </p>
             <p className="mt-1.5">
               Persetujuan untuk menanggapi pengajuan terpisah dari preferensi cookie analitik dan pemasaran. Ketika relay notifikasi dipakai, layanan tersebut menerima nomor referensi dan jenis pengajuan untuk memberi tahu staf.

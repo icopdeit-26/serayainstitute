@@ -7,7 +7,7 @@ function csvCell(value: string) {
 
 export function GET() {
   const rows = [
-    ["Kategori", "Regulator", "Topik", "Cakupan (validasi Compliance)", "Referensi", "Tautan sumber", "Kode program RTI", "PIC", "Target peserta", "Jadwal", "Status", "Bukti pelaksanaan"],
+    ["Kategori", "Regulator", "Topik", "Cakupan (validasi Compliance)", "Referensi", "Tautan sumber", "Kode program Seraya Institute", "PIC", "Target peserta", "Jadwal", "Status", "Bukti pelaksanaan"],
     ...ANNUAL_TRAINING_MATRIX.map((row) => [
       row.obligationClass, row.regulator, row.topic, row.scope,
       row.references.map((ref) => ref.label).join("; "),
@@ -19,7 +19,7 @@ export function GET() {
   return new Response(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="RTI-Checklist-Training-Regulasi-2027.csv"',
+      "Content-Disposition": 'attachment; filename="Seraya-Checklist-Training-Regulasi-2027.csv"',
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
     },

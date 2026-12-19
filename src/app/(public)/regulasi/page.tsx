@@ -238,7 +238,7 @@ export default async function RegulatoryReferencePage() {
               </h2>
               <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                 Pemetaan kewajiban pelatihan dan pengembangan kompetensi OJK &amp; Bank Indonesia
-                ke program katalog RTI Institute dengan pembedaan 3 kategori kewajiban agar
+                ke program katalog Seraya Institute dengan pembedaan 3 kategori kewajiban agar
                 perencanaan HRD/L&amp;D memiliki landasan hukum yang presisi.
               </p>
             </div>
@@ -310,7 +310,7 @@ export default async function RegulatoryReferencePage() {
                   <th className="w-24 px-4 py-3 font-bold">Regulator</th>
                   <th className="w-48 px-4 py-3 font-bold">Topik</th>
                   <th className="px-4 py-3 font-bold">Lembaga &amp; Peserta</th>
-                  <th className="w-80 px-4 py-3 font-bold">Padanan Katalog RTI &amp; Rujukan</th>
+                  <th className="w-80 px-4 py-3 font-bold">Padanan Katalog Seraya Institute &amp; Rujukan</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -432,7 +432,7 @@ export default async function RegulatoryReferencePage() {
                   <th className="w-24 px-4 py-3 font-bold">Regulator</th>
                   <th className="w-48 px-4 py-3 font-bold">Program</th>
                   <th className="px-4 py-3 font-bold">Kewajiban &amp; Cakupan</th>
-                  <th className="w-80 px-4 py-3 font-bold">Padanan Katalog RTI &amp; Rujukan</th>
+                  <th className="w-80 px-4 py-3 font-bold">Padanan Katalog Seraya Institute &amp; Rujukan</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -634,7 +634,7 @@ export default async function RegulatoryReferencePage() {
                   <th className="w-52 px-4 py-3 font-bold">Program / Topik</th>
                   <th className="w-52 px-4 py-3 font-bold">Dasar Regulasi BI</th>
                   <th className="px-4 py-3 font-bold">Ketentuan &amp; Catatan</th>
-                  <th className="w-60 px-4 py-3 font-bold">Padanan Katalog RTI</th>
+                  <th className="w-60 px-4 py-3 font-bold">Padanan Katalog Seraya Institute</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -715,7 +715,7 @@ export default async function RegulatoryReferencePage() {
                   <th className="px-4 py-2.5 font-bold">Tema Pelatihan</th>
                   <th className="px-4 py-2.5 font-bold">Landasan Regulasi Utama</th>
                   <th className="w-36 px-4 py-2.5 font-bold">Usulan Siklus</th>
-                  <th className="w-60 px-4 py-2.5 font-bold">Padanan Katalog RTI</th>
+                  <th className="w-60 px-4 py-2.5 font-bold">Padanan Katalog Seraya Institute</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -940,7 +940,7 @@ export default async function RegulatoryReferencePage() {
           </ol>
           <div className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-4 text-xs leading-relaxed text-[var(--text-secondary)]">
             <strong className="text-[var(--text-primary)]">Catatan Penggunaan:</strong> Status
-            regulasi dan data diverifikasi per 21 November 2026. Ketentuan dapat berubah; RTI
+            regulasi dan data diverifikasi per 21 November 2026. Ketentuan dapat berubah; Seraya
             Institute memutakhirkan materi setiap program sebelum pelaksanaan. Practical deliverable
             bersifat templat yang perlu disesuaikan dengan kebijakan internal masing-masing bank dan
             tidak menggantikan kebijakan resmi bank.
@@ -950,7 +950,7 @@ export default async function RegulatoryReferencePage() {
         <ContextualLeadCta
           eyebrow="KESIAPAN KEPATUHAN OJK & BI 2027"
           title="Butuh Pelatihan Penyelarasan Regulasi Terbaru (POJK 17/2026, CRMS, ICOFR, UU PDP)?"
-          description="Tim konsultan dan praktisi perbankan RTI Institute siap merancang in-house workshop maupun pendampingan implementasi sesuai temuan audit dan agenda kepatuhan bank Anda."
+          description="Tim konsultan dan praktisi perbankan Seraya Institute siap merancang in-house workshop maupun pendampingan implementasi sesuai temuan audit dan agenda kepatuhan bank Anda."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai pelatihan kepatuhan regulasi OJK/BI 2027 untuk bank kami.`}
         />

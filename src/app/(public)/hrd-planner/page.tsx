@@ -92,7 +92,7 @@ export default async function HrdTrainingPlannerPage() {
       siteUrl,
       name: "HRD Training Planner — Perencanaan Pelatihan Perbankan 2027",
       description:
-        `Alat perencanaan pelatihan interaktif untuk memilih program dari ${catalogItems.length} program RTI Institute dan mengajukan permintaan proposal resmi.`,
+        `Alat perencanaan pelatihan interaktif untuk memilih program dari ${catalogItems.length} program Seraya Institute dan mengajukan permintaan proposal resmi.`,
       path: "/hrd-planner",
       serviceType: "Interactive Banking Training Needs Planner",
       providerName: settings.brand.name,

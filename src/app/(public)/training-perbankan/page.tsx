@@ -47,12 +47,12 @@ export const metadata: Metadata = buildPageMetadata({
 
 const TRAINING_PERBANKAN_FAQS: FaqSchemaItem[] = [
   {
-    question: "Lembaga jasa keuangan apa saja yang dilayani oleh RTI Institute?",
+    question: "Lembaga jasa keuangan apa saja yang dilayani oleh Seraya Institute?",
     answer:
-      "RTI Institute melayani Bank Umum Konvensional (KBMI 1–4), Bank Pembangunan Daerah (BPD), Bank Umum Syariah & UUS, BPR/BPRS, perusahaan pembiayaan (multifinance), asuransi, fintech, dan lembaga jasa keuangan lainnya di seluruh Indonesia.",
+      "Seraya Institute melayani Bank Umum Konvensional (KBMI 1–4), Bank Pembangunan Daerah (BPD), Bank Umum Syariah & UUS, BPR/BPRS, perusahaan pembiayaan (multifinance), asuransi, fintech, dan lembaga jasa keuangan lainnya di seluruh Indonesia.",
   },
   {
-    question: "Apakah program pelatihan perbankan RTI Institute bisa disesuaikan dengan kebutuhan spesifik bank?",
+    question: "Apakah program pelatihan perbankan Seraya Institute bisa disesuaikan dengan kebutuhan spesifik bank?",
     answer:
       "Ya. Seluruh 306 program dalam katalog 2027 dapat dikustomisasi studi kasus, simulasi, dan kertas kerjanya berdasarkan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) masing-masing institusi.",
   },
@@ -64,7 +64,7 @@ const TRAINING_PERBANKAN_FAQS: FaqSchemaItem[] = [
   {
     question: "Bagaimana proses permintaan silabus, profil trainer, dan proposal resmi?",
     answer:
-      "HRD atau tim Procurement dapat mengisi HRD Training Planner atau Formulir TNA/RFQ. Tim konsultan RTI Institute menyiapkan draft silabus 25 elemen, kualifikasi trainer praktisi, dan estimasi awal dalam waktu kurang dari 24 jam kerja.",
+      "HRD atau tim Procurement dapat mengisi HRD Training Planner atau Formulir TNA/RFQ. Tim konsultan Seraya Institute menyiapkan draft silabus 25 elemen, kualifikasi trainer praktisi, dan estimasi awal dalam waktu kurang dari 24 jam kerja.",
   },
 ];
 
@@ -129,7 +129,7 @@ export default async function TrainingPerbankanPage() {
     ]),
     buildServiceJsonLd({
       siteUrl,
-      name: "Jasa Training Perbankan & Pengembangan SDM Bank — RTI Institute",
+      name: "Jasa Training Perbankan & Pengembangan SDM Bank — Seraya Institute",
       description:
         "Layanan pelatihan perbankan terstruktur lintas 12 Academy dan 306 program untuk Bank Umum, BPD, Bank Syariah, BPR, dan LJK di Indonesia.",
       path: "/training-perbankan",
@@ -139,7 +139,7 @@ export default async function TrainingPerbankanPage() {
     }),
     buildItemListJsonLd({
       siteUrl,
-      name: "12 Kategori Academy Training Perbankan RTI Institute",
+      name: "12 Kategori Academy Training Perbankan Seraya Institute",
       description: "Struktur 12 Academy pelatihan perbankan & jasa keuangan 2027.",
       path: "/training-perbankan",
       items: academies.map((a) => ({
@@ -167,7 +167,10 @@ export default async function TrainingPerbankanPage() {
               Solusi Training Perbankan untuk Membangun Kompetensi &amp; Kinerja SDM Bank
             </h1>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              RTI Institute ({settings.brand.legalName}) menyediakan {programCount} program pelatihan
+              {settings.brand.legalName && settings.brand.legalName !== settings.brand.name
+                ? `${settings.brand.name} (${settings.brand.legalName})`
+                : settings.brand.name}{" "}
+              menyediakan {programCount} program pelatihan
               perbankan lintas {academies.length} Academy spesialis—dirancang bagi Divisi Human Capital,
               L&amp;D, Corporate University, dan Procurement untuk menjawab target bisnis, penguatan
               manajemen risiko, dan kepatuhan regulasi OJK &amp; Bank Indonesia.
@@ -516,7 +519,7 @@ export default async function TrainingPerbankanPage() {
       </section>
 
       <SeoFaqSection
-        title="Pertanyaan Umum tentang Layanan Training Perbankan RTI Institute"
+        title="Pertanyaan Umum tentang Layanan Training Perbankan Seraya Institute"
         items={TRAINING_PERBANKAN_FAQS}
         ctaHref="/hrd-planner"
         ctaLabel="Buka HRD Training Planner"

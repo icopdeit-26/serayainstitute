@@ -518,7 +518,7 @@ export function VerifiedProofSection({
                 <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--card-bg)] px-3.5 py-2 text-[10px] font-bold">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[#0B1F3A] dark:text-[#E2C78E]">
                     <FileCheck2 className="h-3.5 w-3.5 text-[#A8843E]" />
-                    {docRefs[idx] ?? `DOC-RTI-0${idx + 1}`}
+                    {docRefs[idx] ?? `DOC-SRY-0${idx + 1}`}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[var(--teal)]">
                     <CheckCircle2 className="h-3 w-3" /> Terverifikasi

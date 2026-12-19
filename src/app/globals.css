@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #0B1F3A;
-  --navy-deep: #071528;
-  --royal: #1B4B8A;
-  --gold: #A8843E;
-  --gold-light: #D4B474;
+  --navy: #082557;
+  --navy-deep: #061A3E;
+  --royal: #0B5FA5;
+  --royal-hover: #084B84;
+  --ice-blue: #E8F2FC;
+  --gold: #F5B81A;
+  --gold-light: #F7D44C;
   --teal: #0F766E;
   --surface: #F7F9FC;
-  --surface-muted: #EEF2F7;
+  --surface-muted: #EEF4FB;
   --card-bg: #FFFFFF;
-  --text-primary: #0B1F3A;
-  --text-secondary: #475569;
-  --border-subtle: rgba(11, 31, 58, 0.11);
-  --border-strong: rgba(11, 31, 58, 0.18);
+  --text-primary: #14223B;
+  --text-secondary: #52627A;
+  --border-subtle: rgba(8, 37, 87, 0.1);
+  --border-strong: rgba(8, 37, 87, 0.18);
   --level-basic: #0F766E;
-  --level-intermediate: #1B4B8A;
+  --level-intermediate: #0B5FA5;
   --level-advanced: #5B439E;
-  --level-executive-bg: #0B1F3A;
-  --level-executive-text: #E2C78E;
-  --radius-card: 12px;
-  --radius-pill: 999px;
-  --radius-modal: 16px;
+  --level-executive-bg: #082557;
+  --level-executive-text: #F7D44C;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --radius-modal: 20px;
 }
 
 .dark {
@@ -48,7 +50,12 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1, h2, .font-editorial {
+  h1, h2 {
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-editorial {
     font-family: var(--font-fraunces), Georgia, serif;
     letter-spacing: -0.02em;
   }
@@ -87,20 +94,28 @@
   background-size: 72px 72px;
 }
 
-/* Clean institutional page subheader for inner pages */
+/* Clean BOOST-inspired page subheader for inner pages */
 .rti-page-aura {
   position: relative;
   background-color: var(--card-bg);
   background-image:
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(11, 95, 165, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, rgba(245, 184, 26, 0.08), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #F4F8FD 100%);
+}
+
+.dark .rti-page-aura {
+  background-image:
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(11, 95, 165, 0.18), transparent 60%),
     linear-gradient(180deg, var(--card-bg) 0%, var(--surface) 100%);
 }
 
-/* Sovereign Deep Navy institutional surface for CTA, Executive Ledger & Flagship headers */
+/* Signature Seraya × BOOST Corporate Blue surface */
 .rti-hex-grid {
-  background-color: #0B1F3A;
+  background-color: #082557;
   background-image:
-    radial-gradient(ellipse 60% 70% at 92% 10%, rgba(168, 132, 62, 0.16), transparent 55%),
-    linear-gradient(135deg, #091930 0%, #0E2749 60%, #0B1F3A 100%);
+    radial-gradient(ellipse 55% 75% at 92% 10%, rgba(245, 184, 26, 0.2), transparent 55%),
+    linear-gradient(135deg, #082557 0%, #0B5FA5 70%, #094D88 100%);
 }
 
 /* Delicate dot lattice overlay */
@@ -114,6 +129,60 @@
 }
 
 @layer components {
+  /* BOOST-inspired signature golden-yellow left accent bar for section headings */
+  .seraya-heading-bar {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  .seraya-heading-bar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #F7D44C 0%, #F5B81A 100%);
+  }
+
+  /* Primary & Outlined Pill CTAs */
+  .seraya-pill-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: #0B5FA5;
+    color: #FFFFFF;
+    font-weight: 700;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    box-shadow: 0 6px 18px -8px rgba(11, 95, 165, 0.55);
+  }
+
+  .seraya-pill-primary:hover {
+    background-color: #084B84;
+    transform: translateY(-1px);
+  }
+
+  .seraya-pill-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1.5px solid #0B5FA5;
+    background-color: #FFFFFF;
+    color: #0B5FA5;
+    font-weight: 700;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .seraya-pill-outline:hover {
+    background-color: #E8F2FC;
+    color: #082557;
+  }
+
   /* Structured institutional card — crisp borders, measured elevation.
      Layered in components so Tailwind utilities (bg-*, border-*, etc.) override cleanly. */
   .rti-card {
@@ -121,8 +190,8 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
     box-shadow:
-      0 1px 2px rgba(11, 31, 58, 0.04),
-      0 4px 16px -8px rgba(11, 31, 58, 0.06);
+      0 2px 6px rgba(8, 37, 87, 0.04),
+      0 10px 24px -14px rgba(8, 37, 87, 0.09);
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 180ms ease;
@@ -130,10 +199,10 @@
 
   .rti-card-hover:hover {
     transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--navy) 28%, var(--border-subtle));
+    border-color: rgba(11, 95, 165, 0.35);
     box-shadow:
-      0 2px 6px rgba(11, 31, 58, 0.05),
-      0 14px 28px -12px rgba(11, 31, 58, 0.12);
+      0 4px 10px rgba(8, 37, 87, 0.06),
+      0 16px 32px -14px rgba(11, 95, 165, 0.16);
   }
 
   .dark .rti-card {
@@ -144,6 +213,144 @@
 
   .dark .rti-card-hover:hover {
     border-color: rgba(212, 180, 116, 0.35);
+  }
+
+  /* Responsive OFF MENU 2023 3D Book-Flip / Stacked Fan Carousel variables (70% open / 30% stacked, 1-screen fit) */
+  .seraya-fan-stage {
+    --fan-perspective: 1120px;
+    --fan-origin-x: 68%;
+    --fan-spine-right: 21%;
+    --fan-card-w: 77%;
+    --fan-card-h: clamp(325px, calc(100svh - 245px), 400px);
+    --fan-active-x: 0px;
+    --fan-prev-x: -10px;
+    --fan-base-z: -42px;
+    --fan-start-x: 4px;
+    --fan-step-x: 11px;
+    --fan-step-z: 16px;
+    --fan-leaf-step-x: 5px;
+    --fan-leaf-step-z: 10px;
+    --fan-base-angle: 104deg;
+    height: calc(var(--fan-card-h) + 32px);
+    perspective: var(--fan-perspective);
+    perspective-origin: var(--fan-origin-x) 50%;
+  }
+
+  @media (min-width: 420px) {
+    .seraya-fan-stage {
+      --fan-perspective: 1260px;
+      --fan-origin-x: 68%;
+      --fan-spine-right: 24%;
+      --fan-card-w: 74%;
+      --fan-card-h: clamp(340px, calc(100svh - 245px), 415px);
+      --fan-base-z: -64px;
+      --fan-start-x: 5px;
+      --fan-step-x: 13px;
+      --fan-step-z: 18px;
+      --fan-leaf-step-x: 6px;
+      --fan-leaf-step-z: 11px;
+      --fan-base-angle: 105deg;
+      height: calc(var(--fan-card-h) + 36px);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .seraya-fan-stage {
+      --fan-perspective: 1650px;
+      --fan-origin-x: 72%;
+      --fan-spine-right: 28%;
+      --fan-card-w: 67%;
+      --fan-card-h: clamp(340px, calc(100svh - 255px), 430px);
+      --fan-active-x: -2px;
+      --fan-prev-x: -16px;
+      --fan-base-z: -155px;
+      --fan-start-x: 5px;
+      --fan-step-x: 14px;
+      --fan-step-z: 22px;
+      --fan-leaf-step-x: 6px;
+      --fan-leaf-step-z: 13px;
+      --fan-base-angle: 104deg;
+      height: calc(var(--fan-card-h) + 52px);
+    }
+  }
+
+  /* Tablet / iPad Portrait (768px - 1023px) — 70/30 shifted right */
+  @media (min-width: 768px) {
+    .seraya-fan-stage {
+      --fan-perspective: 1950px;
+      --fan-origin-x: 73%;
+      --fan-spine-right: 27%;
+      --fan-card-w: 66%;
+      --fan-card-h: clamp(355px, calc(100svh - 260px), 455px);
+      --fan-active-x: -2px;
+      --fan-prev-x: -20px;
+      --fan-base-z: -200px;
+      --fan-start-x: 5px;
+      --fan-step-x: 16px;
+      --fan-step-z: 26px;
+      --fan-leaf-step-x: 7px;
+      --fan-leaf-step-z: 15px;
+      --fan-base-angle: 104deg;
+      height: calc(var(--fan-card-h) + 66px);
+    }
+  }
+
+  /* iPad Landscape / Compact Desktop (1024px - 1279px) — 70/30 shifted right */
+  @media (min-width: 1024px) {
+    .seraya-fan-stage {
+      --fan-perspective: 2350px;
+      --fan-origin-x: 74%;
+      --fan-spine-right: 26%;
+      --fan-card-w: 66%;
+      --fan-card-h: clamp(365px, calc(100svh - 260px), 485px);
+      --fan-active-x: -2px;
+      --fan-prev-x: -24px;
+      --fan-base-z: -275px;
+      --fan-start-x: 6px;
+      --fan-step-x: 18px;
+      --fan-step-z: 32px;
+      --fan-leaf-step-x: 8px;
+      --fan-leaf-step-z: 16px;
+      --fan-base-angle: 103deg;
+      height: calc(var(--fan-card-h) + 76px);
+    }
+  }
+
+  /* Desktop (1280px+) — 70/30 shifted right, natural book-stack pages */
+  @media (min-width: 1280px) {
+    .seraya-fan-stage {
+      --fan-perspective: 2800px;
+      --fan-origin-x: 74%;
+      --fan-spine-right: 26%;
+      --fan-card-w: 66%;
+      --fan-card-h: clamp(385px, calc(100svh - 268px), 530px);
+      --fan-active-x: -2px;
+      --fan-prev-x: -28px;
+      --fan-base-z: -340px;
+      --fan-start-x: 6px;
+      --fan-step-x: 20px;
+      --fan-step-z: 36px;
+      --fan-leaf-step-x: 9px;
+      --fan-leaf-step-z: 18px;
+      --fan-base-angle: 103deg;
+      height: calc(var(--fan-card-h) + 86px);
+    }
+  }
+
+  .seraya-fan-card {
+    right: var(--fan-spine-right);
+    width: var(--fan-card-w);
+    height: var(--fan-card-h);
+    transform-origin: 100% 50%;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 

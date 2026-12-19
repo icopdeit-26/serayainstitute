@@ -1,7 +1,7 @@
 limit_conn_zone $server_name zone=rti_uploads:1m;
 log_format rti_access '$time_iso8601 $request_method "$uri" $status $body_bytes_sent $request_time';
 
-# Ganti seluruh "rti.example.invalid" dengan domain produksi resmi (mis. rtiinstitute.id)
+# Ganti seluruh "rti.example.invalid" dengan domain produksi resmi (mis. serayainstitute.id)
 server {
     listen 80;
     server_name rti.example.invalid www.rti.example.invalid;

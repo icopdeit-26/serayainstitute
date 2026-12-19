@@ -1,5 +1,5 @@
 [Unit]
-Description=RTI Institute Next.js
+Description=Seraya Institute Next.js
 After=network-online.target
 Wants=network-online.target
 

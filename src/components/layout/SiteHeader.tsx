@@ -6,14 +6,22 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowRight,
+  Award,
+  BookOpen,
+  CalendarDays,
   ChevronDown,
+  Compass,
   Menu as MenuIcon,
+  MessageCircle,
+  Phone,
   Search,
   ShoppingBag,
+  Sparkles,
   X,
 } from "lucide-react";
 import type { NavMenuItem } from "@/lib/cms/settings";
 import { useApp } from "@/components/providers/AppProviders";
+import { buildWhatsAppUrl } from "@/lib/utils";
 
 export interface HeaderAcademyLink {
   code: string;
@@ -57,6 +65,53 @@ const SERVICE_LINKS: HeaderLink[] = [
     href: "/request-tema",
   },
 ];
+
+const ACADEMY_TOPICS: Record<string, string> = {
+  SBG: "Kredit bisnis, CASA & akuisisi nasabah",
+  OPX: "Operasional cabang, kliring & efisiensi proses",
+  TFB: "ALCO, likuiditas, valas & keuangan bank",
+  CSD: "RBB, strategi bisnis & pengembangan korporat",
+  GRC: "POJK, manajemen risiko & kepatuhan OJK/BI",
+  IAC: "Audit intern, ICOFR & investigasi anti-fraud",
+  DTC: "AI perbankan, keamanan siber & PTIBU",
+  CXS: "Layanan prima, penanganan keluhan & retensi",
+  LHP: "Kepemimpinan, coaching & human capital",
+  SBC: "CRMS OJK, TKBI & keuangan berkelanjutan",
+  RDG: "Transformasi BPD & sektor pemerintahan",
+  ISB: "Akad syariah, tata kelola & bisnis UUS/BUS",
+};
+
+const PROGRAM_QUICK_META: Record<
+  string,
+  {
+    titleId: string;
+    descId: string;
+    badge?: string;
+    Icon: React.ComponentType<{ className?: string }>;
+  }
+> = {
+  "/flagship": {
+    titleId: "Program Flagship",
+    descId: "15 masterclass prioritas dengan Opsi A/B/C",
+    badge: "Unggulan",
+    Icon: Award,
+  },
+  "/kalender": {
+    titleId: "Kalender Publik 2027",
+    descId: "Jadwal kelas terbuka sepanjang tahun 2027",
+    Icon: CalendarDays,
+  },
+  "/pathway": {
+    titleId: "Learning Pathways",
+    descId: "Jalur berjenjang Basic hingga Executive",
+    Icon: Compass,
+  },
+  "/training-perbankan": {
+    titleId: "Ringkasan Training Bank",
+    descId: "Panduan format In-House, Online & Hybrid",
+    Icon: BookOpen,
+  },
+};
 
 const PROGRAM_MENU_PATHS = new Set(["/program", "/training-perbankan", "/flagship", "/kalender", "/pathway"]);
 const MOBILE_LINK_CLASS = "flex min-h-[42px] items-center rounded-lg px-3 text-sm font-semibold text-[#0F2342] hover:bg-slate-50 dark:text-white dark:hover:bg-white/5";
@@ -161,30 +216,32 @@ export function SiteHeader({
     pathname.startsWith("/regulasi") ||
     pathname.startsWith("/topik");
 
+  const phoneDisplay = settings.contact.consultationPhoneDisplay || "0878 8333 6017";
+  const logoFullSrc = settings.brand.logoFullUrl || "/brand/seraya-logo.png";
+  const waUrl = buildWhatsAppUrl(
+    settings.contact.whatsappNumber,
+    `Halo Tim ${settings.brand.name}, saya ingin berkonsultasi dan meminta rekomendasi program training untuk institusi kami.`
+  );
+
   return (
-    <header onKeyDown={handleEscape} className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/96 backdrop-blur-md dark:border-white/10 dark:bg-[#091527]/96">
-      <div className="relative mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
-        {/* Brand Lockup matching reference: Hexagonal emblem + RTI Institute + People • Competency • Performance */}
-        <Link href="/" onClick={() => setMobileOpen(false)} className="group flex min-w-0 items-center gap-2 sm:gap-3">
-          <Image
-            src={settings.brand.logoUrl || "/brand/rti-emblem.png"}
-            alt={`Logo ${settings.brand.name}`}
-            width={44}
-            height={44}
-            priority
-            className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
-          />
-          <div className="min-w-0 leading-tight">
-            <span className="block truncate font-sans text-[19px] font-extrabold tracking-tight text-[#0F2342] sm:text-[21px] dark:text-white">
-              {settings.brand.name}
-            </span>
-            <span className="block truncate font-sans text-[9.5px] font-semibold tracking-[0.04em] text-[#4B5B73] sm:text-[10px] dark:text-slate-300">
-              People &bull; Competency &bull; Performance
-            </span>
-          </div>
+    <header onKeyDown={handleEscape} className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/98 shadow-[0_2px_14px_-8px_rgba(8,37,87,0.12)] backdrop-blur-md dark:border-white/10 dark:bg-[#081529]/98">
+      {/* Main Navigation Row */}
+      <div className="relative mx-auto flex h-[62px] max-w-7xl items-center justify-between gap-2 px-3.5 sm:h-[72px] sm:gap-4 sm:px-6 lg:px-8">
+        {/* Official Seraya Institute Full Horizontal Logo */}
+        <Link href="/" onClick={() => setMobileOpen(false)} className="group flex min-w-0 shrink-0 items-center">
+          <span className="inline-flex items-center rounded-lg dark:bg-white dark:px-2.5 dark:py-1">
+            <Image
+              src={logoFullSrc}
+              alt={`Logo ${settings.brand.name}`}
+              width={216}
+              height={64}
+              priority
+              className="h-9 w-auto object-contain sm:h-11"
+            />
+          </span>
         </Link>
 
-        {/* Center Navigation matching reference: Beranda | Program Training ⌄ | Layanan ⌄ | Tentang Kami | Insight */}
+        {/* Center Navigation: Beranda | Program Training ⌄ | Layanan ⌄ | Tentang Kami | Insight */}
         <nav
           aria-label="Navigasi utama"
           className="hidden h-full items-center gap-1 lg:flex xl:gap-2"
@@ -194,13 +251,13 @@ export function SiteHeader({
             aria-current={pathname === "/" ? "page" : undefined}
             className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
               pathname === "/"
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
+                ? "text-[#0B5FA5] dark:text-white"
+                : "text-[#334663] hover:text-[#0B5FA5] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             Beranda
             {pathname === "/" && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+              <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[#F5B81A]" />
             )}
           </Link>
 
@@ -216,8 +273,8 @@ export function SiteHeader({
               aria-controls="header-program"
               className={`relative inline-flex h-full items-center gap-1 px-3 text-[13.5px] font-semibold transition ${
                 isProgramActive
-                  ? "text-[#0F2342] dark:text-white"
-                  : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
+                  ? "text-[#0B5FA5] dark:text-white"
+                  : "text-[#334663] hover:text-[#0B5FA5] dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               Program Training
@@ -225,65 +282,148 @@ export function SiteHeader({
                 className={`h-3.5 w-3.5 transition-transform ${programMenuOpen ? "rotate-180" : ""}`}
               />
               {isProgramActive && (
-                <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+                <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[#F5B81A]" />
               )}
             </button>
 
             {programMenuOpen && (
-              <div id="header-program" className="absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-1">
-                <div className="max-h-[calc(100dvh-90px)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xl shadow-[#0F2342]/15 dark:border-white/15 dark:bg-[#0E1E36]">
-                  <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-4 dark:border-white/10">
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C89635]">
+              <div id="header-program" className="absolute left-1/2 top-full w-[min(920px,calc(100vw-2rem))] -translate-x-1/2 pt-1.5">
+                <div className="max-h-[calc(100dvh-108px)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-18px_rgba(8,37,87,0.22)] dark:border-white/15 dark:bg-[#0E1E36]">
+                  {/* Top Summary & Primary Catalog CTA */}
+                  <div className="flex items-center justify-between gap-4 border-b border-slate-200/80 bg-[#F8FBFF] px-6 py-4 dark:border-white/10 dark:bg-[#0A172B]">
+                    <div className="seraya-heading-bar">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0B5FA5] dark:text-[#F5B81A]">
                         Katalog Program Pelatihan Perbankan 2027
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
-                        {academies.length} Academy spesialis &middot; {academies.reduce((count, academy) => count + academy.programCount, 0)} program terstruktur &middot; Basic hingga Executive
+                        <span className="font-bold text-[#082557] dark:text-white">{academies.length} Academy spesialis</span>
+                        {" · "}
+                        <span className="font-bold text-[#082557] dark:text-white">
+                          {academies.reduce((count, academy) => count + academy.programCount, 0)} program terstruktur
+                        </span>
+                        {" · "}Basic hingga Executive
                       </p>
                     </div>
                     <Link
                       href="/program"
                       onClick={() => setDesktopMenu(null)}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#0F2342] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1B4B8A]"
+                      className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-[#0B5FA5] px-5 text-xs font-bold text-white shadow-sm shadow-[#0B5FA5]/25 transition hover:bg-[#082557]"
                     >
-                      {catalogLink ? menuLink(catalogLink).label : "Lihat Semua Program"}
+                      Jelajahi Semua Program
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2">
-                    {academies.map((ac) => (
-                      <Link
-                        key={ac.code}
-                        href={`/academy/${ac.slug}`}
-                        onClick={() => setDesktopMenu(null)}
-                        className="group flex items-center gap-2.5 rounded-lg border border-transparent p-2 text-left transition hover:border-slate-200 hover:bg-slate-50 dark:hover:border-white/10 dark:hover:bg-white/5"
-                      >
-                        <span
-                          className="flex h-7 w-9 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white"
-                          style={{ backgroundColor: ac.colorHex }}
-                        >
-                          {ac.code}
+                  {/* Two-Zone Structured Body: 12 Academies (Left) + Guided Shortcuts (Right) */}
+                  <div className="grid grid-cols-12 gap-5 p-5">
+                    {/* Left 8 Cols: 12 Specialist Academies with Human-Readable Topic Hints */}
+                    <div className="col-span-8">
+                      <div className="mb-2.5 flex items-center justify-between px-1">
+                        <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                          Pilih Berdasarkan Bidang &amp; Academy
+                        </p>
+                        <span className="text-[11px] font-medium text-slate-400">
+                          Klik untuk lihat silabus
                         </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-[#0F2342] group-hover:text-[#1B4B8A] dark:text-white">
-                            {ac.shortName}
-                          </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            {ac.programCount} program
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
+                      </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-3.5 text-xs dark:border-white/10">
-                    {programLinks.map((item) => (
-                      <Link key={item.href} href={item.href} onClick={() => setDesktopMenu(null)}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/10 dark:bg-white/5 dark:text-white">
-                        {item.label}{item.badge && <span className="ml-2 text-[#936215] dark:text-[#E2C78E]">{item.badge}</span>}
-                      </Link>
-                    ))}
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {academies.map((ac) => (
+                          <Link
+                            key={ac.code}
+                            href={`/academy/${ac.slug}`}
+                            onClick={() => setDesktopMenu(null)}
+                            className="group flex items-start gap-3 rounded-xl border border-transparent p-2.5 text-left transition hover:border-[#0B5FA5]/20 hover:bg-[#F4F8FD] dark:hover:border-white/10 dark:hover:bg-white/5"
+                          >
+                            <span
+                              className="mt-0.5 flex h-8 w-10 shrink-0 items-center justify-center rounded-lg font-mono text-[10px] font-extrabold text-white shadow-2xs transition group-hover:scale-105"
+                              style={{ backgroundColor: ac.colorHex }}
+                            >
+                              {ac.code}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="truncate text-[12.5px] font-extrabold text-[#082557] transition group-hover:text-[#0B5FA5] dark:text-white dark:group-hover:text-[#F7D44C]">
+                                  {ac.shortName}
+                                </p>
+                                <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-600 transition group-hover:bg-[#0B5FA5]/10 group-hover:text-[#0B5FA5] dark:bg-white/10 dark:text-slate-300">
+                                  {ac.programCount}
+                                </span>
+                              </div>
+                              <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
+                                {ACADEMY_TOPICS[ac.code] ?? `${ac.programCount} program terstruktur`}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Right 4 Cols: Guided Shortcuts & Interactive Planner Highlight */}
+                    <div className="col-span-4 flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#F4F8FD] p-3.5 dark:border-white/10 dark:bg-[#0A1628]">
+                      <div>
+                        <p className="px-2 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#0B5FA5] dark:text-[#F5B81A]">
+                          Jalur Cepat
+                        </p>
+                        <div className="mt-2 space-y-1">
+                          {programLinks.map((item) => {
+                            const meta = PROGRAM_QUICK_META[item.href];
+                            const Icon = meta?.Icon ?? BookOpen;
+                            const displayLabel = meta?.titleId ?? item.label;
+                            const displayDesc = meta?.descId;
+                            const displayBadge = meta?.badge ?? item.badge;
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setDesktopMenu(null)}
+                                className="group flex items-start gap-2.5 rounded-xl bg-white/80 p-2.5 transition hover:bg-white hover:shadow-xs dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"
+                              >
+                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E8F2FC] text-[#0B5FA5] transition group-hover:bg-[#0B5FA5] group-hover:text-white dark:bg-white/10 dark:text-[#F7D44C]">
+                                  <Icon className="h-4 w-4" />
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-1.5">
+                                    <p className="truncate text-xs font-extrabold text-[#082557] group-hover:text-[#0B5FA5] dark:text-white">
+                                      {displayLabel}
+                                    </p>
+                                    {displayBadge && (
+                                      <span className="shrink-0 rounded-full bg-[#FEF6E0] px-1.5 py-0.5 text-[9.5px] font-extrabold text-[#B47B09] dark:bg-[#F7D44C]/20 dark:text-[#F7D44C]">
+                                        {displayBadge}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {displayDesc && (
+                                    <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                                      {displayDesc}
+                                    </p>
+                                  )}
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Mini Guided Consultation Card */}
+                      <div className="mt-3 rounded-xl bg-gradient-to-br from-[#082557] to-[#0B5FA5] p-3.5 text-white">
+                        <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#F7D44C]">
+                          <Sparkles className="h-3 w-3" />
+                          <span>Rekomendasi Cepat</span>
+                        </div>
+                        <p className="mt-1 text-xs font-bold leading-snug">
+                          Bingung pilih program untuk divisi Anda?
+                        </p>
+                        <Link
+                          href="/hrd-planner"
+                          onClick={() => setDesktopMenu(null)}
+                          className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#F7D44C] px-3 py-1.5 text-[11px] font-extrabold text-[#082557] transition hover:bg-white"
+                        >
+                          Buka HRD Planner
+                          <ArrowRight className="h-3 w-3" />
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -302,8 +442,8 @@ export function SiteHeader({
               aria-controls="header-services"
               className={`relative inline-flex h-full items-center gap-1 px-3 text-[13.5px] font-semibold transition ${
                 isServiceActive
-                  ? "text-[#0F2342] dark:text-white"
-                  : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
+                  ? "text-[#0B5FA5] dark:text-white"
+                  : "text-[#334663] hover:text-[#0B5FA5] dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               Layanan
@@ -311,22 +451,22 @@ export function SiteHeader({
                 className={`h-3.5 w-3.5 transition-transform ${servicesMenuOpen ? "rotate-180" : ""}`}
               />
               {isServiceActive && (
-                <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+                <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[#F5B81A]" />
               )}
             </button>
 
             {servicesMenuOpen && (
               <div id="header-services" className="absolute left-0 top-full w-[330px] pt-1">
-                <div className="max-h-[calc(100dvh-90px)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-2xl shadow-[#0F2342]/15 dark:border-white/15 dark:bg-[#0E1E36]">
+                <div className="max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-2xl shadow-[#082557]/15 dark:border-white/15 dark:bg-[#0E1E36]">
                   {serviceLinks.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setDesktopMenu(null)}
-                      className="block rounded-xl px-3.5 py-2.5 transition hover:bg-slate-50 dark:hover:bg-white/5"
+                      className="block rounded-xl px-3.5 py-2.5 transition hover:bg-[#F4F8FD] dark:hover:bg-white/5"
                     >
-                      <p className="text-xs font-bold text-[#0F2342] dark:text-white">
-                        {item.label}{item.badge && <span className="ml-2 text-[#936215] dark:text-[#E2C78E]">{item.badge}</span>}
+                      <p className="text-xs font-bold text-[#082557] dark:text-white">
+                        {item.label}{item.badge && <span className="ml-2 text-[#B47B09] dark:text-[#F5B81A]">{item.badge}</span>}
                       </p>
                       {item.desc && <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{item.desc}</p>}
                     </Link>
@@ -341,13 +481,13 @@ export function SiteHeader({
             aria-current={pathname === "/tentang" ? "page" : undefined}
             className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
               pathname.startsWith("/tentang")
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
+                ? "text-[#0B5FA5] dark:text-white"
+                : "text-[#334663] hover:text-[#0B5FA5] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             Tentang Kami
             {pathname.startsWith("/tentang") && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+              <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[#F5B81A]" />
             )}
           </Link>
 
@@ -356,28 +496,28 @@ export function SiteHeader({
             aria-current={pathname === "/insight" ? "page" : undefined}
             className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
               isInsightActive
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
+                ? "text-[#0B5FA5] dark:text-white"
+                : "text-[#334663] hover:text-[#0B5FA5] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             Insight
             {isInsightActive && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+              <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[#F5B81A]" />
             )}
           </Link>
         </nav>
 
-        {/* Right Action Cluster: Search Icon + (Optional Quote Cart when > 0) + Gold Hubungi Kami CTA */}
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+        {/* Right Action Cluster: Quote Cart + Search Icon + BOOST Pill CTA */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           {cartItems.length > 0 && (
             <button
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Daftar penawaran (${cartItems.length} item)`}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/15 dark:bg-white/5 dark:text-white"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-[#F4F8FD] text-[#082557] transition hover:border-[#0B5FA5] hover:text-[#0B5FA5] dark:border-white/15 dark:bg-white/5 dark:text-white"
             >
               <ShoppingBag className="h-4 w-4" />
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D4A039] px-1 text-[10px] font-bold text-[#0F2342]">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#F5B81A] px-1 text-[10px] font-extrabold text-[#082557]">
                 {cartItems.length}
               </span>
             </button>
@@ -393,14 +533,22 @@ export function SiteHeader({
             aria-label={searchOpen ? "Tutup pencarian program" : "Cari program pelatihan"}
             aria-expanded={searchOpen}
             aria-controls="header-search"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0F2342] transition hover:bg-slate-100 dark:text-white dark:hover:bg-white/10"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#082557] transition hover:bg-[#E8F2FC] hover:text-[#0B5FA5] dark:text-white dark:hover:bg-white/10"
           >
             {searchOpen ? <X className="h-4.5 w-4.5" /> : <Search className="h-4.5 w-4.5" />}
           </button>
 
           <Link
+            href="/tna?tab=rfq"
+            className="inline-flex h-9 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#0B5FA5] px-3.5 text-xs font-bold text-white shadow-sm shadow-[#0B5FA5]/30 transition hover:bg-[#084B84] sm:hidden"
+          >
+            Proposal
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+
+          <Link
             href="/kontak"
-            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-105 sm:inline-flex"
+            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full bg-[#0B5FA5] px-5 text-[13px] font-bold text-white shadow-sm shadow-[#0B5FA5]/30 transition hover:bg-[#084B84] sm:inline-flex"
           >
             Hubungi Kami
           </Link>
@@ -415,7 +563,7 @@ export function SiteHeader({
             aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             aria-expanded={mobileOpen}
             aria-controls="header-mobile"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#0F2342] lg:hidden dark:border-white/15 dark:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-[#082557] lg:hidden dark:border-white/15 dark:text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           </button>
@@ -430,7 +578,7 @@ export function SiteHeader({
             className="mx-auto flex max-w-2xl items-center gap-2"
           >
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 aria-label="Cari program pelatihan"
@@ -438,12 +586,12 @@ export function SiteHeader({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari program training, regulasi OJK, sertifikasi, atau topik..."
                 autoFocus
-                className="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-[#0F2342] focus:border-[#D4A039] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#091527] dark:text-white"
+                className="h-10 w-full rounded-full border border-slate-300 bg-[#F4F8FD] pl-10 pr-4 text-sm text-[#082557] focus:border-[#0B5FA5] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#091527] dark:text-white"
               />
             </div>
             <button
               type="submit"
-              className="h-10 rounded-lg bg-[#0F2342] px-5 text-xs font-bold text-white transition hover:bg-[#1B4B8A]"
+              className="h-10 rounded-full bg-[#0B5FA5] px-5 text-xs font-bold text-white transition hover:bg-[#084B84]"
             >
               Cari
             </button>
@@ -517,14 +665,38 @@ export function SiteHeader({
             </Link>
           </nav>
 
-          <div className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10">
+          <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-4 dark:border-white/10">
             <Link
-              href="/kontak"
+              href="/tna?tab=rfq"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] text-sm font-bold text-white"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B5FA5] text-sm font-bold text-white shadow-sm transition hover:bg-[#084B84]"
             >
-              Hubungi Kami
+              Minta Proposal &amp; Estimasi
+              <ArrowRight className="h-4 w-4" />
             </Link>
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#0F766E] px-3 text-xs font-bold text-white transition hover:brightness-110"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                Chat WhatsApp
+              </a>
+              <a
+                href={`tel:${phoneDisplay.replace(/[^\d+]/g, "")}`}
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-[#F4F8FD] px-3 text-xs font-bold text-[#082557] dark:border-white/15 dark:bg-white/5 dark:text-white"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#0B5FA5] dark:text-[#F5B81A]" />
+                {phoneDisplay}
+              </a>
+            </div>
+            <p className="pt-1 text-center text-[11px] text-slate-500 dark:text-slate-400">
+              Respons tim konsultan &lt; 15 menit (Senin–Jumat, 08.30–17.30 WIB)
+            </p>
           </div>
         </div>
       )}

@@ -673,8 +673,8 @@ export function ProgramExplorerClient({
                 </p>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {isEn
-                    ? "RTI Institute can design a custom syllabus, recommend trainers, and prepare an initial proposal for your institution."
-                    : "RTI Institute siap merancang silabus, merekomendasikan trainer, dan menyiapkan penawaran awal sesuai kebutuhan institusi Anda."}
+                    ? "Seraya Institute can design a custom syllabus, recommend trainers, and prepare an initial proposal for your institution."
+                    : "Seraya Institute siap merancang silabus, merekomendasikan trainer, dan menyiapkan penawaran awal sesuai kebutuhan institusi Anda."}
                 </p>
                 <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
                   <Link

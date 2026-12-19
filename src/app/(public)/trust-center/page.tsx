@@ -13,7 +13,7 @@ const sections = [
   { title: "Kurikulum & hasil pembelajaran", text: "Tinjau silabus program, metode pembelajaran dan keluaran yang direncanakan. Ruang lingkup akhir mengikuti penawaran yang disepakati.", href: "/program", label: "Lihat katalog program" },
   { title: "Dokumen pengadaan", text: "Akses dokumen katalog yang tersedia dan ajukan permintaan dokumen legalitas, profil kandidat, atau referensi melalui tim konsultasi.", href: "/dokumen", label: "Lihat dokumen" },
   { title: "Pelindungan data pribadi", text: "Pelajari kebijakan pemrosesan data untuk konsultasi dan layanan, termasuk kanal kontak dan hak subjek data.", href: "/privasi", label: "Baca kebijakan privasi" },
-  { title: "Identitas penyelenggara", text: "Tinjau informasi perusahaan dan hubungi kanal resmi untuk konfirmasi administrasi vendor.", href: "/tentang", label: "Tentang RTI Institute" },
+  { title: "Identitas penyelenggara", text: "Tinjau informasi perusahaan dan hubungi kanal resmi untuk konfirmasi administrasi vendor.", href: "/tentang", label: "Tentang Seraya Institute" },
   { title: "Penawaran resmi & persetujuan", text: "Sampaikan kebutuhan, anggaran, dan persyaratan procurement untuk mendapatkan ruang lingkup dan penawaran yang dapat ditinjau institusi.", href: "/tna?tab=rfq", label: "Ajukan RFQ resmi" },
 ];
 
@@ -34,7 +34,7 @@ export default function TrustCenterPage() {
       </div>
       <div className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-6">
         <h2 className="text-xl font-bold">Membutuhkan bukti atau dokumen tambahan?</h2>
-        <p className="mt-2 text-sm text-[var(--text-secondary)]">Sampaikan kebutuhan verifikasi institusi Anda. Ketersediaan dan hak pengungkapan dokumen akan dikonfirmasi oleh tim RTI Institute.</p>
+        <p className="mt-2 text-sm text-[var(--text-secondary)]">Sampaikan kebutuhan verifikasi institusi Anda. Ketersediaan dan hak pengungkapan dokumen akan dikonfirmasi oleh tim Seraya Institute.</p>
         <Link href="/kontak#quick-inquiry" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#0B1F3A] px-5 text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]">Hubungi tim konsultasi</Link>
       </div>
     </div>

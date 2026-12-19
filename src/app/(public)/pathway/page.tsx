@@ -416,7 +416,7 @@ export default async function PathwayMatrixIndexPage() {
         <ContextualLeadCta
           eyebrow="PENYUSUNAN IDP & CORPORATE ACADEMY"
           title="Butuh Pemetaan Kompetensi & Rancangan IDP Unit Kerja Anda?"
-          description="Tim konsultan RTI Institute membantu menyelaraskan matriks kompetensi, jalur karier spesialis, dan paket Annual Learning Partnership dengan target RBB bank Anda."
+          description="Tim konsultan Seraya Institute membantu menyelaraskan matriks kompetensi, jalur karier spesialis, dan paket Annual Learning Partnership dengan target RBB bank Anda."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai penyusunan Learning Pathway & Competency Matrix untuk institusi kami.`}
         />

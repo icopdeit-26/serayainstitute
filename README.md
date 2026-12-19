@@ -1,9 +1,9 @@
-# RTI Institute — Learning Commerce & AI Sales Platform
+# Seraya Institute — Learning Commerce & AI Sales Platform
 
-Platform web **RTI Institute (Riset Teknologi Indonesia)** menggunakan Next.js dan PostgreSQL. Rilis katalog dan panel admin mengikuti [panduan operasi produksi](docs/deployment-production.md).
+Platform web **Seraya Institute** menggunakan Next.js dan PostgreSQL. Rilis katalog dan panel admin mengikuti [panduan operasi produksi](docs/deployment-production.md).
 
 ## Fitur Utama Fase 1
-- **Storefront Publik (`rtiinstitute.id`)**:
+- **Storefront Publik (`serayainstitute.id`)**:
   - Beranda dinamis berbasis Page Builder (Hero Carousel dengan tombol Pause + pencarian autosuggest, 10 Segment Tiles, Angka Faktual Katalog, 12 Academy Carousel dengan latar adaptif, 15 Flagship Carousel dengan expand 4-tahap Learning Journey, 8 Hot Topics 2027, Tangga Kemitraan 4 Tahap, Contoh Deliverable Terverifikasi, Final CTA).
   - **Program Explorer (`/program`)**: pencarian & filter faset (academy, level, format, segmen, regulasi, flagship), URL filter dapat dibagikan, tampilan Grid/List, dan **Bandingkan hingga 3 program berdampingan**.
   - **Detail Program (`/program/[code]-[slug]`)**: seluruh 25 elemen katalog, kalkulator titik impas In-House vs Publik, jalur Pathway, program terkait, redirect 301 otomatis bila slug berubah, serta JSON-LD `Course` + `Offer` + `BreadcrumbList`.

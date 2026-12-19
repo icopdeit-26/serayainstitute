@@ -11,7 +11,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata: Metadata = buildPageMetadata({
   title: "Syarat & Ketentuan Layanan Institusi",
   description:
-    "Ketentuan penggunaan situs katalog, estimasi tarif awal, pengajuan penawaran (RFQ/TNA), hak kekayaan intelektual materi, dan kepatuhan privasi RTI Institute.",
+    "Ketentuan penggunaan situs katalog, estimasi tarif awal, pengajuan penawaran (RFQ/TNA), hak kekayaan intelektual materi, dan kepatuhan privasi Seraya Institute.",
   canonicalPath: "/terms",
 });
 
@@ -73,7 +73,7 @@ export default async function TermsPage() {
             <p className="mt-1.5">
               Template kerja, contoh kertas kerja, dan studi kasus yang diberikan dalam pelatihan
               bersifat materi edukatif yang perlu disesuaikan dengan kebijakan, profil risiko, dan
-              prosedur internal masing-masing bank. RTI Institute memisahkan sasaran pembelajaran
+              prosedur internal masing-masing bank. Seraya Institute memisahkan sasaran pembelajaran
               dari target bisnis internal klien dan tidak memberikan jaminan peningkatan kinerja
               finansial tertentu.
             </p>
@@ -85,7 +85,9 @@ export default async function TermsPage() {
             </h2>
             <p className="mt-1.5">
               Seluruh struktur katalog, modul, slide deck, dan workbook merupakan milik{" "}
-              {settings.brand.name} ({settings.brand.legalName}) kecuali dinyatakan lain secara
+              {settings.brand.legalName && settings.brand.legalName !== settings.brand.name
+                ? `${settings.brand.name} (${settings.brand.legalName})`
+                : settings.brand.name} kecuali dinyatakan lain secara
               tertulis. Informasi internal yang dibagikan klien selama proses TNA dan pelaksanaan
               in-house training dijaga kerahasiaannya.
             </p>

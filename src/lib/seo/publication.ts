@@ -1,6 +1,6 @@
 import type { SiteSettings } from "@/lib/cms/settings";
 
-const PRODUCTION_ORIGIN = "https://rtiinstitute.id";
+const PRODUCTION_ORIGIN = "https://serayainstitute.id";
 
 export function getPublicSiteOrigin(): URL | null {
   const value = process.env.NEXT_PUBLIC_SITE_URL?.trim();

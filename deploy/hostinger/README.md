@@ -1,4 +1,4 @@
-# Rilis RTI Institute pada Hostinger VPS
+# Rilis Seraya Institute pada Hostinger VPS
 
 Template ini mengasumsikan VPS Linux dengan systemd, Nginx yang langsung menerima HTTPS, dan satu instans aplikasi. Pasang Node.js 24 LTS minimal 24.22.3. Sesuaikan jalur absolut Node dalam unit layanan. Jika ada CDN di depan Nginx, konfigurasikan sumber IP tepercaya sesuai jaringan CDN sebelum mengandalkan pembatasan laju per klien.
 

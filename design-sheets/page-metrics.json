@@ -8,7 +8,7 @@
     "filename": "01-beranda.png",
     "sizeKB": 3051,
     "scale": 1.5,
-    "title": "RTI Institute — Strategic Learning & Human Capital Development Partner",
+    "title": "Seraya Institute — Strategic Learning & Human Capital Development Partner",
     "h1": "Developing People. Strengthening Institutions. Transforming Banking.",
     "h2s": [
       "Susun RBB 2028 yang Patuh Regulasi & Terukur Eksekusinya",
@@ -97,7 +97,7 @@
     "filename": "02-program-explorer.png",
     "sizeKB": 1126,
     "scale": 1.5,
-    "title": "Program Explorer — 306 Program Pelatihan Jasa Keuangan 2027 | RTI Institute",
+    "title": "Program Explorer — 306 Program Pelatihan Jasa Keuangan 2027 | Seraya Institute",
     "h1": "Program Explorer Katalog 2027",
     "h2s": [],
     "width": 1440,
@@ -119,7 +119,7 @@
     "filename": "03-detail-program.png",
     "sizeKB": 833,
     "scale": 1.5,
-    "title": "SBG-01 Fundamental Banking Sales & Product Knowledge | RTI Institute",
+    "title": "SBG-01 Fundamental Banking Sales & Product Knowledge | Seraya Institute",
     "h1": "Fundamental Banking Sales & Product Knowledge",
     "h2s": [
       "Latar Belakang, Relevansi Bisnis & Regulasi",
@@ -151,7 +151,7 @@
     "filename": "04-detail-academy.png",
     "sizeKB": 2539,
     "scale": 1.5,
-    "title": "SBG — Banking Sales & Business Growth | RTI Institute",
+    "title": "SBG — Banking Sales & Business Growth | Seraya Institute",
     "h1": "Banking Sales & Business Growth",
     "h2s": [
       "Mengapa Academy Ini Penting",
@@ -183,7 +183,7 @@
     "filename": "05-flagship-index.png",
     "sizeKB": 648,
     "scale": 1.5,
-    "title": "15 Program Flagship 2027 — RTI Institute | RTI Institute",
+    "title": "15 Program Flagship 2027 — Seraya Institute | Seraya Institute",
     "h1": "Program Unggulan dengan Learning Journey 4 Tahap",
     "h2s": [
       "Banking Business Growth Accelerator",
@@ -223,7 +223,7 @@
     "filename": "06-detail-flagship.png",
     "sizeKB": 984,
     "scale": 1.5,
-    "title": "FLG-01 Banking Business Growth Accelerator | RTI Institute",
+    "title": "FLG-01 Banking Business Growth Accelerator | Seraya Institute",
     "h1": "Banking Business Growth Accelerator",
     "h2s": [
       "Learning Journey 4 Tahap",
@@ -255,7 +255,7 @@
     "filename": "07-learning-pathway.png",
     "sizeKB": 679,
     "scale": 1.5,
-    "title": "Pathway: Relationship Manager & Commercial Banker | RTI Institute",
+    "title": "Pathway: Relationship Manager & Commercial Banker | Seraya Institute",
     "h1": "Relationship Manager & Commercial Banker",
     "h2s": [
       "Urutan Program Bertahap",
@@ -285,7 +285,7 @@
     "filename": "08-solusi-segmen.png",
     "sizeKB": 1059,
     "scale": 1.5,
-    "title": "Solusi Bank Umum & BPD | RTI Institute",
+    "title": "Solusi Bank Umum & BPD | Seraya Institute",
     "h1": "Bangun Kapabilitas Bank Umum & BPD yang Patuh Regulasi dan Unggul secara Komersial",
     "h2s": [
       "Tantangan Khas & Prioritas Kompetensi",
@@ -316,7 +316,7 @@
     "filename": "09-hot-topic-2027.png",
     "sizeKB": 1056,
     "scale": 1.5,
-    "title": "Hot Topic 2027: Kesiapan RBB & Strategi 2027–2028 (POJK 17/2026) | RTI Institute",
+    "title": "Hot Topic 2027: Kesiapan RBB & Strategi 2027–2028 (POJK 17/2026) | Seraya Institute",
     "h1": "Kesiapan RBB & Strategi 2027–2028 (POJK 17/2026)",
     "h2s": [
       "Dampak bagi Institusi",
@@ -349,7 +349,7 @@
     "filename": "10-harga-kemitraan.png",
     "sizeKB": 1849,
     "scale": 1.5,
-    "title": "Harga, Tier Investasi & Annual Learning Partnership 2027 | RTI Institute",
+    "title": "Harga, Tier Investasi & Annual Learning Partnership 2027 | Seraya Institute",
     "h1": "Skema Investasi & Kemitraan Tahunan 2027",
     "h2s": [
       "Tier Harga In-House & Kelas Publik",
@@ -382,7 +382,7 @@
     "filename": "11-request-tema.png",
     "sizeKB": 839,
     "scale": 1.5,
-    "title": "Request Tema Pelatihan Kustom — RTI Institute | RTI Institute",
+    "title": "Request Tema Pelatihan Kustom — Seraya Institute | Seraya Institute",
     "h1": "Request Tema Pelatihan Khusus Institusi Anda",
     "h2s": [
       "Spesifikasi Tema & Ruang Lingkup Pelatihan",
@@ -407,14 +407,14 @@
   {
     "id": "12",
     "slug": "tentang-kami",
-    "name": "Tentang RTI Institute",
+    "name": "Tentang Seraya Institute",
     "route": "/tentang",
     "template": "/tentang",
     "filename": "12-tentang-kami.png",
     "sizeKB": 986,
     "scale": 1.5,
-    "title": "Tentang RTI Institute — Strategic Learning & Human Capital Partner | RTI Institute",
-    "h1": "RTI Institute — Strategic Learning & Human Capital Development Partner",
+    "title": "Tentang Seraya Institute — Strategic Learning & Human Capital Partner | Seraya Institute",
+    "h1": "Seraya Institute — Strategic Learning & Human Capital Development Partner",
     "h2s": [
       "Beyond Training. Building Capabilities. Delivering Business Impact.",
       "Mulai Perencanaan SDM 2027"
@@ -424,7 +424,7 @@
     "sections": [
       {
         "index": 1,
-        "heading": "RTI Institute — Strategic Learning & Human Capital Development Partner",
+        "heading": "Seraya Institute — Strategic Learning & Human Capital Development Partner",
         "height": 438
       },
       {
@@ -443,10 +443,10 @@
     "filename": "13-kontak-konsultasi.png",
     "sizeKB": 300,
     "scale": 1.5,
-    "title": "Kontak & Konsultasi — RTI Institute | RTI Institute",
+    "title": "Kontak & Konsultasi — Seraya Institute | Seraya Institute",
     "h1": "Hubungi Tim Business & Training Consultation",
     "h2s": [
-      "Saluran Resmi RTI Institute",
+      "Saluran Resmi Seraya Institute",
       "Pindai QR untuk Konsultasi Cepat"
     ],
     "width": 1440,
@@ -459,7 +459,7 @@
       },
       {
         "index": 2,
-        "heading": "Saluran Resmi RTI Institute",
+        "heading": "Saluran Resmi Seraya Institute",
         "height": 528
       }
     ]
@@ -473,7 +473,7 @@
     "filename": "14-kebijakan-privasi.png",
     "sizeKB": 309,
     "scale": 1.5,
-    "title": "Kebijakan Privasi & Kepatuhan UU No. 27/2022 (UU PDP) | RTI Institute",
+    "title": "Kebijakan Privasi & Kepatuhan UU No. 27/2022 (UU PDP) | Seraya Institute",
     "h1": "Kebijakan Pelindungan Data Pribadi",
     "h2s": [
       "1. Tujuan & Dasar Pemrosesan Data",

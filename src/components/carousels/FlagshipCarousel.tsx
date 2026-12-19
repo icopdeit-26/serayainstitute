@@ -49,7 +49,7 @@ export function FlagshipCarousel({
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="15 Program Flagship RTI Institute"
+      aria-label="15 Program Flagship Seraya Institute"
       className="py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

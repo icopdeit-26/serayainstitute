@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { prisma } from "@/lib/db/prisma";
 
 export const dynamic = "force-dynamic";
-export const alt = "Program Flagship Pelatihan Perbankan RTI Institute";
+export const alt = "Program Flagship Pelatihan Perbankan Seraya Institute";
 export const size = {
   width: 1200,
   height: 630,
@@ -14,7 +14,7 @@ export const contentType = "image/png";
 
 async function loadEmblemDataUri(): Promise<string | null> {
   try {
-    const raw = await readFile(join(process.cwd(), "public", "brand", "rti-emblem.png"), "base64");
+    const raw = await readFile(join(process.cwd(), "public", "brand", "seraya-emblem.png"), "base64");
     return `data:image/png;base64,${raw}`;
   } catch {
     return null;
@@ -104,7 +104,7 @@ export default async function FlagshipOpenGraphImage({
             {emblemSrc ? (
               <img src={emblemSrc} width={44} height={44} alt="" style={{ objectFit: "contain" }} />
             ) : null}
-            <span style={{ fontSize: 22, fontWeight: 800 }}>RTI Institute</span>
+            <span style={{ fontSize: 22, fontWeight: 800 }}>Seraya Institute</span>
           </div>
         </div>
 
@@ -152,7 +152,7 @@ export default async function FlagshipOpenGraphImage({
               fontWeight: 700,
             }}
           >
-            rtiinstitute.id
+            serayainstitute.id
           </div>
         </div>
       </div>

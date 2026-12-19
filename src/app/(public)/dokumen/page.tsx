@@ -86,7 +86,7 @@ export default async function DocumentCenterPage() {
                 Pusat Unduhan Katalog &amp; Dokumen Resmi 2027
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Seluruh paket dokumen resmi Banking Learning &amp; Development Catalog 2027 RTI
+                Seluruh paket dokumen resmi Banking Learning &amp; Development Catalog 2027 Seraya
                 Institute — siap diunduh untuk keperluan rapat Direksi, perencanaan anggaran SDM,
                 penyusunan TNA unit kerja, dan pengajuan penawaran.
               </p>
@@ -186,7 +186,7 @@ export default async function DocumentCenterPage() {
             <p className="mt-1">
               Seluruh dokumen katalog di atas berstatus data per <strong>21 November 2026</strong>.
               Perangkat materi kelas khusus klien (seperti slide deck masterclass ter-kustomisasi)
-              dikelola secara aman di dalam portal internal Training Kit RTI Institute dan hanya
+              dikelola secara aman di dalam portal internal Training Kit Seraya Institute dan hanya
               dibagikan kepada peserta program yang bersangkutan sesuai kepatuhan kerahasiaan
               institusi.
             </p>

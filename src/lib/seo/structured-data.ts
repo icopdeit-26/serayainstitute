@@ -27,7 +27,7 @@ export function formatIsoCourseDuration(days: number): string {
 
 export function buildOrganizationJsonLd(settings: SiteSettings, explicitSiteUrl?: string) {
   const siteUrl = explicitSiteUrl ?? `https://${settings.brand.websiteDomain}`;
-  const logoUrl = `${siteUrl}${settings.brand.logoUrl || "/brand/rti-emblem.png"}`;
+  const logoUrl = `${siteUrl}${settings.brand.logoUrl || "/brand/seraya-emblem.png"}`;
   const ogImageUrl = `${siteUrl}/opengraph-image`;
 
   return {
@@ -35,7 +35,7 @@ export function buildOrganizationJsonLd(settings: SiteSettings, explicitSiteUrl?
     "@type": ["Organization", "EducationalOrganization"],
     "@id": `${siteUrl}/#organization`,
     name: settings.brand.name,
-    alternateName: ["RTIInstitute", "RTI Institute Indonesia"],
+    alternateName: ["SerayaInstitute", "Seraya Institute Indonesia"],
     legalName: settings.brand.legalName,
     url: siteUrl,
     logo: {
@@ -100,7 +100,7 @@ export function buildWebSiteJsonLd(settings: SiteSettings, explicitSiteUrl?: str
     "@id": `${siteUrl}/#website`,
     url: siteUrl,
     name: settings.brand.name,
-    alternateName: ["RTIInstitute", "RTIInstitute.id"],
+    alternateName: ["SerayaInstitute", "SerayaInstitute.id"],
     description: `${settings.brand.tagline} — Katalog pelatihan perbankan dan lembaga jasa keuangan Indonesia.`,
     inLanguage: ["id-ID", "en-US"],
     publisher: {
@@ -175,7 +175,7 @@ export function buildCourseJsonLd(params: {
   } else {
     offers.push({
       "@type": "Offer",
-      name: "Penawaran Institusi & Kelas Publik (Hubungi RTI Institute)",
+      name: "Penawaran Institusi & Kelas Publik (Hubungi Seraya Institute)",
       priceCurrency: "IDR",
       availability: "https://schema.org/InStock",
       url: courseUrl,
@@ -366,7 +366,7 @@ export function buildAboutPageJsonLd(settings: SiteSettings, siteUrl: string) {
     "@type": "AboutPage",
     name: `Tentang ${settings.brand.name}`,
     url: `${siteUrl}/tentang`,
-    description: `${settings.brand.name} (${settings.brand.legalName}) — ${settings.brand.positioning}.`,
+    description: `${settings.brand.legalName && settings.brand.legalName !== settings.brand.name ? `${settings.brand.name} (${settings.brand.legalName})` : settings.brand.name} — ${settings.brand.positioning}.`,
     mainEntity: {
       "@id": `${siteUrl}/#organization`,
     },
@@ -412,7 +412,7 @@ export function buildArticleJsonLd(params: {
       name: params.publisherName,
       logo: {
         "@type": "ImageObject",
-        url: `${params.siteUrl}/brand/rti-emblem.png`,
+        url: `${params.siteUrl}/brand/seraya-emblem.png`,
       },
     },
     ...(params.keywords?.length ? { keywords: params.keywords.join(", ") } : {}),

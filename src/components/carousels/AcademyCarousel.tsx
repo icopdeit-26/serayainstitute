@@ -37,7 +37,7 @@ export function AcademyCarousel({ academies }: { academies: AcademySlideDTO[] })
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="12 Academy Spesialis RTI Institute"
+      aria-label="12 Academy Spesialis Seraya Institute"
       className="py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

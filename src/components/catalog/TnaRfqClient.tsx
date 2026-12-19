@@ -219,7 +219,7 @@ export function TnaRfqClient({
             {result.docCode}
           </span>{" "}
           (Lead ID: <span className="font-mono font-semibold">{result.leadCode}</span>). Tim
-          konsultan RTI Institute menargetkan penyampaian usulan program &amp; penawaran resmi dalam{" "}
+          konsultan Seraya Institute menargetkan penyampaian usulan program &amp; penawaran resmi dalam{" "}
           <strong>3 hari kerja</strong>.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -230,7 +230,7 @@ export function TnaRfqClient({
             className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
           >
             <MessageCircle className="h-4 w-4" />
-            Konfirmasi via WhatsApp RTI
+            Konfirmasi via WhatsApp Seraya Institute
           </a>
           <button
             type="button"
@@ -1010,7 +1010,7 @@ export function TnaRfqClient({
               />
               <span>
                 Saya menyetujui pemrosesan data kontak dan kebutuhan pelatihan oleh{" "}
-                <strong className="text-[var(--text-primary)]">RTI Institute</strong> semata-mata
+                <strong className="text-[var(--text-primary)]">Seraya Institute</strong> semata-mata
                 untuk penyusunan rekomendasi program dan penawaran resmi sesuai{" "}
                 <strong className="text-[var(--text-primary)]">
                   UU No. 27 Tahun 2022 (UU PDP)

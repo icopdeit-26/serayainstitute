@@ -40,7 +40,7 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-sans text-2xl font-bold text-[var(--text-primary)]">
-          Dashboard Pengelolaan RTI Institute
+          Dashboard Pengelolaan Seraya Institute
         </h1>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
           Semua perubahan konten, harga, tema, dan kontak langsung dipublikasikan ke situs publik tanpa deploy ulang.

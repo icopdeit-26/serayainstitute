@@ -83,7 +83,7 @@ export function PriceUnlockModal() {
 
   return (
     <Modal
-      label="Akses Estimasi Investasi Resmi RTI Institute"
+      label="Akses Estimasi Investasi Resmi Seraya Institute"
       onClose={closePriceUnlockModal}
       className="fixed inset-0 z-[98] flex items-center justify-center bg-[#0A1628]/65 p-4 backdrop-blur-xs"
     >
@@ -123,7 +123,7 @@ export function PriceUnlockModal() {
         {isRequestOnly ? (
           <div className="mt-4 space-y-4 text-xs text-[var(--text-secondary)]">
             <p className="leading-relaxed">
-              Untuk menjaga ketepatan struktur investasi sesuai jumlah peserta, kustomisasi studi kasus, dan skema kemitraan institusi Anda, rincian biaya dikirimkan langsung melalui penawaran resmi oleh tim konsultasi RTI Institute.
+              Untuk menjaga ketepatan struktur investasi sesuai jumlah peserta, kustomisasi studi kasus, dan skema kemitraan institusi Anda, rincian biaya dikirimkan langsung melalui penawaran resmi oleh tim konsultasi Seraya Institute.
             </p>
             <a
               href={waUrl}

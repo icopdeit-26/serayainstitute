@@ -1,7 +1,7 @@
 // Read-only checks of the actual production deployment. User-agent strings
 // simulate crawler requests, but do not prove access from verified crawler IPs.
-const origin = "https://rtiinstitute.id";
-const agents = ["RTI-SEOSmoke/1.0", "Googlebot", "bingbot", "OAI-SearchBot"];
+const origin = "https://serayainstitute.id";
+const agents = ["Seraya-SEOSmoke/1.0", "Googlebot", "bingbot", "OAI-SearchBot"];
 const failures = [];
 async function check(label, fn) {
   try { await fn(); console.log("PASS", label); }
@@ -38,7 +38,7 @@ for (const agent of agents) {
     const { body } = await get("/sitemap.xml", agent);
     requireCondition(/<urlset\b/i.test(body), "Not a sitemap URL set");
     requireCondition(body.includes("<loc>" + origin + "/program</loc>"), "Catalogue missing");
-    requireCondition(!/<loc>https?:\/\/(?!rtiinstitute\.id(?:\/|<))/i.test(body), "Noncanonical sitemap URL");
+    requireCondition(!/<loc>https?:\/\/(?!serayainstitute\.id(?:\/|<))/i.test(body), "Noncanonical sitemap URL");
   });
   for (const path of ["/", "/program", "/tentang", "/kontak"]) {
     await check(agent + " " + path, async () => {
@@ -47,7 +47,7 @@ for (const agent of agents) {
       const canonical = (body.match(/<link\b[^>]*>/gi) ?? []).find(tag => /rel\s*=\s*["']canonical["']/i.test(tag));
       const href = canonical?.match(/href\s*=\s*["']([^"']+)["']/i)?.[1];
       requireCondition(href && new URL(href).origin === origin && new URL(href).pathname === path, "Missing or incorrect canonical");
-      requireCondition(/RTI Institute/i.test(body), "Brand missing in public HTML");
+      requireCondition(/Seraya Institute/i.test(body), "Brand missing in public HTML");
     });
   }
 }

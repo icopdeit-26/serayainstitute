@@ -289,7 +289,7 @@ export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSli
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Sorotan Utama RTI Institute"
+      aria-label="Sorotan Utama Seraya Institute"
       onKeyDown={handleKeyDown}
       className="relative overflow-hidden border-b border-[var(--border-subtle)] rti-hero-boardroom"
     >
@@ -458,7 +458,7 @@ export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSli
                   <div className="relative h-32 w-full overflow-hidden bg-[#0B1F3A]">
                     <Image
                       src="/brand/executive-boardroom.jpg"
-                      alt="Ruang pembelajaran eksekutif perbankan RTI Institute"
+                      alt="Ruang pembelajaran eksekutif perbankan Seraya Institute"
                       fill
                       priority
                       sizes="(min-width: 1024px) 42vw, 100vw"

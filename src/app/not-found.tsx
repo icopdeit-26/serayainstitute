@@ -65,7 +65,7 @@ export default function NotFound() {
           <div className="flex items-center gap-3">
             <MessageCircle className="h-5 w-5 shrink-0 text-[#0B1F3A] dark:text-[#E2C78E]" />
             <div>
-              <p className="text-sm font-bold text-[var(--text-primary)]">Konsultasi Tim RTI</p>
+              <p className="text-sm font-bold text-[var(--text-primary)]">Konsultasi Tim Seraya Institute</p>
               <p className="text-xs text-[var(--text-secondary)]">Hubungi WhatsApp &amp; Advisory Desk</p>
             </div>
           </div>

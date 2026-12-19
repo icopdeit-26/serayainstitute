@@ -51,7 +51,7 @@ export default async function FlagshipListPage() {
   const itemListJsonLd = buildItemListJsonLd({
     siteUrl,
     name: "15 Program Flagship Pelatihan Perbankan 2027",
-    description: "Program unggulan perbankan RTI Institute dengan 4-Stage Learning Journey & Opsi Investasi A/B/C.",
+    description: "Program unggulan perbankan Seraya Institute dengan 4-Stage Learning Journey & Opsi Investasi A/B/C.",
     path: "/flagship",
     items: flagships.map((flg) => ({
       name: `${flg.code} — ${flg.titleId}`,

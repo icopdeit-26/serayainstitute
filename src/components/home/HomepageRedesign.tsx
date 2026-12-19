@@ -97,7 +97,7 @@ export function HomeHeroBanner() {
       <div className="absolute inset-0 lg:left-[18%] lg:right-[10%]">
         <Image
           src="/brand/hero-banking-team.jpg"
-          alt="Profesional perbankan berkolaborasi dalam program pengembangan kompetensi SDM RTI Institute"
+          alt="Profesional perbankan berkolaborasi dalam program pengembangan kompetensi SDM Seraya Institute"
           fill
           priority
           sizes="(min-width: 1024px) 72vw, 100vw"
@@ -274,7 +274,7 @@ const VALUE_PROPS = [
 export function HomeValuePropsBar() {
   return (
     <section
-      aria-label="Keunggulan RTI Institute"
+      aria-label="Keunggulan Seraya Institute"
       className="border-b border-slate-200/80 bg-[#F4F7FB] dark:border-white/10 dark:bg-[#0D1A2E]"
     >
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
@@ -428,7 +428,7 @@ const CREDIBILITY_STATS = [
 export function HomeCredibilityStatsBar() {
   return (
     <section
-      aria-label="Statistik pencapaian RTI Institute"
+      aria-label="Statistik pencapaian Seraya Institute"
       className="bg-[#F4F7FC] py-4 dark:bg-[#07101D]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -555,7 +555,7 @@ export function HomeFeaturedAndHighlightSection() {
               <div className="absolute inset-y-0 right-0 hidden w-[56%] sm:block">
                 <Image
                   src="/brand/executive-workshop.jpg"
-                  alt="Pelatihan In-House dan Sertifikasi Eksekutif Perbankan RTI Institute"
+                  alt="Pelatihan In-House dan Sertifikasi Eksekutif Perbankan Seraya Institute"
                   fill
                   sizes="(min-width: 1024px) 38vw, 60vw"
                   className="object-cover object-center"
@@ -773,7 +773,7 @@ export function HomeConsultationCtaBanner() {
               className="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-white px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:bg-slate-100"
             >
               <MessageCircle className="h-4.5 w-4.5 text-[#13294B]" />
-              {settings.contact.consultationPhoneDisplay || "0811 1143 989"}
+              {settings.contact.consultationPhoneDisplay || "0878 8333 6017"}
             </a>
           </div>
         </div>

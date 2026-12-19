@@ -13,13 +13,13 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata: Metadata = buildPageMetadata({
   title: "Standar Kualifikasi & Ekosistem Associate Trainer Perbankan",
   description:
-    "Standar kualifikasi fasilitator & associate trainer praktisi perbankan RTI Institute per 12 Academy, proses kurasi sebelum kelas, dan permintaan resmi profil/CV trainer.",
+    "Standar kualifikasi fasilitator & associate trainer praktisi perbankan Seraya Institute per 12 Academy, proses kurasi sebelum kelas, dan permintaan resmi profil/CV trainer.",
   canonicalPath: "/trainer",
   keywords: [
     "trainer pelatihan perbankan",
     "fasilitator training bank",
     "associate trainer perbankan",
-    "praktisi perbankan RTI Institute",
+    "praktisi perbankan Seraya Institute",
   ],
 });
 
@@ -32,7 +32,7 @@ const VETTING_STEPS = [
   {
     no: "02",
     title: "Kalibrasi Silabus 25 Elemen & Studi Kasus",
-    desc: "Penyelarasan materi ajar, latihan praktik, dan rujukan regulasi OJK/BI terkini bersama tim kurikulum RTI Institute sebelum pelaksanaan kelas.",
+    desc: "Penyelarasan materi ajar, latihan praktik, dan rujukan regulasi OJK/BI terkini bersama tim kurikulum Seraya Institute sebelum pelaksanaan kelas.",
   },
   {
     no: "03",
@@ -86,7 +86,7 @@ export default async function TrainerStandardsPage() {
               Standar Kualifikasi Associate Trainer &amp; Praktisi Perbankan
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              RTI Institute menjaga integritas data dan privasi mitra: identitas serta CV lengkap
+              Seraya Institute menjaga integritas data dan privasi mitra: identitas serta CV lengkap
               associate trainer hanya dibagikan secara resmi pada proses proposal/pengadaan dengan
               persetujuan tertulis. Di bawah ini adalah standar kualifikasi objektif yang kami
               terapkan pada seluruh {academies.length} Academy.
@@ -103,7 +103,7 @@ export default async function TrainerStandardsPage() {
                 href="/tentang"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
               >
-                Pelajari Metodologi &amp; Tata Kelola RTI
+                Pelajari Metodologi &amp; Tata Kelola Seraya Institute
               </Link>
             </div>
           </div>
@@ -142,7 +142,7 @@ export default async function TrainerStandardsPage() {
             <Award className="h-4 w-4" /> Standar Kualifikasi per Academy
           </div>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
-            Kriteria Kompetensi Trainer pada {academies.length} Academy RTI Institute
+            Kriteria Kompetensi Trainer pada {academies.length} Academy Seraya Institute
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {academies.map((ac) => (
@@ -182,7 +182,7 @@ export default async function TrainerStandardsPage() {
               Kebijakan Verifikasi Profil &amp; Integritas Publikasi
             </p>
             <p className="mt-1">
-              Sesuai prinsip tata kelola RTI Institute, kami tidak mempublikasikan profil fiktif atau
+              Sesuai prinsip tata kelola Seraya Institute, kami tidak mempublikasikan profil fiktif atau
               mencantumkan nama/logo institusi tanpa persetujuan tertulis. Opsi kandidat trainer
               beserta ringkasan pengalaman yang relevan disertakan pada dokumen proposal resmi untuk
               kebutuhan verifikasi HRD &amp; Procurement bank Anda.
@@ -193,7 +193,7 @@ export default async function TrainerStandardsPage() {
         <ContextualLeadCta
           eyebrow="REQUEST PROFIL & OPSI TRAINER"
           title="Membutuhkan Opsi CV Trainer Praktisi untuk Proses Pengadaan Bank?"
-          description="Sampaikan topik pelatihan, level peserta, dan jadwal indikatif. Tim RTI Institute menyiapkan rekomendasi opsi trainer beserta silabus 25 elemen."
+          description="Sampaikan topik pelatihan, level peserta, dan jadwal indikatif. Tim Seraya Institute menyiapkan rekomendasi opsi trainer beserta silabus 25 elemen."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin meminta opsi profil & kualifikasi trainer untuk kebutuhan pelatihan bank kami.`}
           primaryHref="/tna?tab=rfq"

@@ -25,7 +25,7 @@ export interface AcademyBarDTO {
 }
 
 /**
- * Infografis 4 Langkah Akuisisi Layanan RTI Institute + Editorial Workshop Photo
+ * Infografis 4 Langkah Akuisisi Layanan Seraya Institute + Editorial Workshop Photo
  * Memudahkan HRD & Procurement Bank memahami alur kerja sama dalam 5 detik.
  */
 export function AcquisitionFlowSection() {
@@ -119,7 +119,7 @@ export function AcquisitionFlowSection() {
               <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0B1F3A]">
                 <Image
                   src="/brand/executive-workshop.jpg"
-                  alt="Sesi workshop eksekutif perbankan RTI Institute"
+                  alt="Sesi workshop eksekutif perbankan Seraya Institute"
                   fill
                   sizes="(min-width: 1024px) 42vw, 100vw"
                   className="object-cover"
@@ -337,9 +337,10 @@ export function PricingComparisonInfographic() {
       badge: "1–9 PESERTA",
       title: "Kelas Publik",
       highlight: "Per Peserta",
-      points: ["Jadwal terjadwal rutin", "Cocok untuk spesialis / individu", "Sertifikat resmi RTI"],
+      points: ["Jadwal terjadwal rutin", "Cocok untuk spesialis / individu", "Sertifikat resmi Seraya Institute"],
       Icon: UserCheck,
       accent: "#0F766E",
+      cta: "Lihat Jadwal Publik",
       href: "/program",
     },
     {
@@ -348,7 +349,8 @@ export function PricingComparisonInfographic() {
       highlight: "Hemat s.d. 41%",
       points: ["1 kelas 25–30 peserta", "Studi kasus & regulasi bank Anda", "Laporan evaluasi L1–L2 HRD"],
       Icon: Users,
-      accent: "#1B4B8A",
+      accent: "#0B5FA5",
+      cta: "Hitung Titik Impas",
       href: "#kalkulator-breakeven",
     },
     {
@@ -357,8 +359,9 @@ export function PricingComparisonInfographic() {
       highlight: "Efisiensi 6–21%",
       points: ["12–60+ Learning Credits lintas divisi", "Satu perjanjian induk tahunan", "Dukungan kalender RBB 12 bulan"],
       Icon: Building2,
-      accent: "#0B1F3A",
+      accent: "#082557",
       featured: true,
+      cta: "Lihat Paket Kemitraan",
       href: "#kemitraan",
     },
   ];
@@ -373,84 +376,94 @@ export function PricingComparisonInfographic() {
   return (
     <div className="mb-10 grid gap-5 lg:grid-cols-12">
       {/* Left: 3-Option Visual Selector Guide */}
-      <div className="grid gap-3.5 sm:grid-cols-3 lg:col-span-8">
+      <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
         {options.map((opt) => {
           const Icon = opt.Icon;
           return (
             <Link
               key={opt.title}
               href={opt.href}
-              className={`rti-card rti-card-hover relative flex flex-col overflow-hidden p-5 ${
-                opt.featured ? "border-[#0B1F3A] dark:border-[#D4B474]" : ""
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-5 shadow-[0_8px_24px_-16px_rgba(8,37,87,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-18px_rgba(8,37,87,0.22)] dark:bg-[#102038] ${
+                opt.featured
+                  ? "border-[#082557]/40 ring-1 ring-[#082557]/10 dark:border-[#F7D44C]/50"
+                  : "border-slate-200/90 hover:border-[#0B5FA5]/40 dark:border-white/10"
               }`}
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
-                style={{ backgroundColor: opt.accent }}
+                className="pointer-events-none absolute inset-x-0 top-0 h-[3.5px]"
+                style={{ backgroundColor: opt.featured ? "#F5B81A" : opt.accent }}
               />
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface)] text-[#0B1F3A] dark:text-[#E2C78E]">
-                  <Icon className="h-4.5 w-4.5" />
-                </span>
-                <span className="rounded bg-[var(--surface)] px-2 py-0.5 font-mono text-[9.5px] font-bold text-[var(--text-secondary)]">
-                  {opt.badge}
-                </span>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8F2FC] text-[#0B5FA5] transition group-hover:bg-[#0B5FA5] group-hover:text-white dark:bg-white/10 dark:text-[#F7D44C]">
+                    <Icon className="h-4.5 w-4.5" />
+                  </span>
+                  <span className="rounded-full bg-[#F4F8FD] px-2.5 py-0.5 font-mono text-[9.5px] font-extrabold text-[#334663] dark:bg-white/10 dark:text-slate-300">
+                    {opt.badge}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-sans text-sm font-extrabold text-[#082557] dark:text-white">
+                  {opt.title}
+                </h3>
+                <p
+                  className="mt-1 font-sans text-xl font-extrabold tracking-tight"
+                  style={{ color: opt.featured ? "#B47B09" : opt.accent }}
+                >
+                  {opt.highlight}
+                </p>
+                <ul className="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5 text-[11.5px] text-[#52627A] dark:border-white/10 dark:text-slate-300">
+                  {opt.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-2">
+                      <FileCheck2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="mt-3.5 font-sans text-sm font-bold text-[var(--text-primary)]">
-                {opt.title}
-              </h3>
-              <p
-                className="mt-1 font-editorial text-xl font-semibold"
-                style={{ color: opt.featured ? "#A8843E" : opt.accent }}
-              >
-                {opt.highlight}
-              </p>
-              <ul className="mt-3 space-y-1.5 border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--text-secondary)]">
-                {opt.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-1.5">
-                    <FileCheck2 className="mt-0.5 h-3 w-3 shrink-0 text-[#0F766E]" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              <span className="mt-4 inline-flex items-center gap-1 border-t border-slate-100 pt-3 text-[11.5px] font-extrabold text-[#0B5FA5] transition group-hover:text-[#082557] dark:border-white/10 dark:text-[#F7D44C]">
+                {opt.cta}
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+              </span>
             </Link>
           );
         })}
       </div>
 
       {/* Right: Visual Ascending Efficiency Chart */}
-      <div className="flex flex-col justify-between rounded-xl border border-[#D4B474]/35 p-5 text-white rti-hex-grid lg:col-span-4">
-        <div className="flex items-center justify-between">
+      <div className="flex flex-col justify-between rounded-2xl border border-[#0B5FA5]/30 bg-gradient-to-br from-[#082557] via-[#0B3A75] to-[#0B5FA5] p-6 text-white shadow-[0_18px_40px_-18px_rgba(8,37,87,0.45)] lg:col-span-4">
+        <div className="flex items-start justify-between gap-2">
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#E2C78E]">
-              GRAFIK EFISIENSI ANGGARAN
+            <span className="font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#F7D44C]">
+              Grafik Efisiensi Anggaran
             </span>
-            <p className="mt-1 font-editorial text-lg font-semibold text-white">
+            <p className="mt-1 font-sans text-lg font-extrabold leading-snug text-white">
               Skala Hemat Kemitraan Tahunan
             </p>
           </div>
-          <TrendingUp className="h-5 w-5 text-[#E2C78E]" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-[#F7D44C]">
+            <TrendingUp className="h-4.5 w-4.5" />
+          </span>
         </div>
 
         <div className="mt-5 grid h-36 grid-cols-4 items-end gap-3 border-b border-white/15 pb-2">
           {roiBars.map((bar) => (
             <div key={bar.label} className="flex h-full flex-col items-center justify-end gap-1.5">
-              <span className="font-mono text-xs font-bold text-[#E2C78E] tabular-nums">
+              <span className="font-mono text-xs font-extrabold text-[#F7D44C] tabular-nums">
                 -{bar.saving}%
               </span>
               <div
-                className="w-full rounded-t bg-gradient-to-t from-[#1B4B8A] to-[#E2C78E]"
+                className="w-full rounded-t-md bg-gradient-to-t from-[#38BDF8]/65 to-[#F7D44C]"
                 style={{ height: bar.height }}
               />
             </div>
           ))}
         </div>
 
-        <div className="mt-2 grid grid-cols-4 gap-2 text-center">
+        <div className="mt-2.5 grid grid-cols-4 gap-2 text-center">
           {roiBars.map((bar) => (
             <div key={bar.label}>
-              <p className="text-[10.5px] font-bold text-white">{bar.label}</p>
+              <p className="text-[10.5px] font-extrabold text-white">{bar.label}</p>
               <p className="text-[9.5px] text-slate-300">{bar.credits}</p>
             </div>
           ))}

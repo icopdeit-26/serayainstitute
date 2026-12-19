@@ -76,14 +76,14 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[var(--card-bg)] p-7 shadow-2xl">
         <div className="flex items-center gap-2.5 text-[var(--royal)]">
           <Image
-            src="/brand/rti-emblem.png"
-            alt="Logo RTI Institute"
+            src="/brand/seraya-emblem.png"
+            alt="Logo Seraya Institute"
             width={34}
             height={34}
             className="h-8 w-8 object-contain"
           />
           <span className="text-xs font-extrabold uppercase tracking-widest">
-            RTI Institute · Admin Panel
+            Seraya Institute · Admin Panel
           </span>
         </div>
         <h1 className="mt-2 font-sans text-2xl font-bold text-[var(--text-primary)]">

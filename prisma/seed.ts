@@ -780,55 +780,135 @@ async function seedCmsHomeAndSlides(prisma: SeedDatabase) {
     await prisma.heroSlide.createMany({
       data: [
         {
-          badgeId: "Banking Learning & Development Catalog 2027",
-          titleId: "Developing People. Strengthening Institutions. Transforming Banking.",
+          badgeId: "Program Unggulan 2027 · POJK 17/2026 & RBB",
+          titleId: "Banking Strategic Planning & RBB Masterclass. Siap Patuh POJK 17/2026.",
           subtitleId:
-            "Strategic Learning & Human Capital Development Partner untuk perbankan Indonesia: 12 Academy, 306 program (25 elemen), 15 Flagship, Kalender 2027, dan Annual Learning Partnership.",
-          mediaType: "pattern",
-          accentHex: "#C4A05C",
-          ctaPrimaryJson: { labelId: "Jelajahi 306 Program", labelEn: "Explore 306 Programs", href: "/program" },
-          ctaSecondaryJson: { labelId: "Unduh Katalog 2027", labelEn: "Download 2027 Catalog", href: "/dokumen" },
+            "Susun RBB yang tajam, terukur, dan selaras dengan POJK 17/2026, CRMS, serta target pertumbuhan bank Anda — lengkap dengan simulasi kertas kerja dan opsi pendampingan implementasi.",
+          mediaUrl: "/brand/carousel-slide-02.jpg",
+          mediaType: "image",
+          accentHex: "#0B5FA5",
+          ctaPrimaryJson: {
+            labelId: "Lihat Detail & Pesan Program",
+            labelEn: "View Details & Order",
+            href: "/flagship/flg-14-banking-strategic-planning-rbb-masterclass#penawaran",
+          },
+          ctaSecondaryJson: {
+            labelId: "Ajukan Penawaran (RFQ)",
+            labelEn: "Request Proposal (RFQ)",
+            href: "/tna?tab=rfq",
+          },
           targetSegments: ["bank-umum-bpd", "bumn-bumd-korporasi"],
           sortOrder: 1,
           status: "PUBLISHED",
         },
         {
-          badgeId: "Hot Topic 2027 · POJK 17/2026 & RP3I 2026–2030",
-          titleId: "Susun RBB 2028 yang Patuh Regulasi & Terukur Eksekusinya",
+          badgeId: "Program Unggulan · AI Governance OJK & Produktivitas",
+          titleId: "AI for Banking Professionals. Produktif & Patuh Tata Kelola OJK.",
           subtitleId:
-            "RBB 2028 menjadi RBB pertama berdasarkan POJK 17/2026 (batas 30 Nov 2027), dilengkapi kesiapan CRMS 2026, PSPK 1 & 2, serta ICOFR.",
-          mediaType: "pattern",
-          accentHex: "#2458A6",
-          ctaPrimaryJson: { labelId: "Lihat Flagship RBB", labelEn: "View RBB Flagship", href: "/flagship/flg-14-banking-strategic-planning-rbb-masterclass" },
-          ctaSecondaryJson: { labelId: "Radar Regulasi 2027", labelEn: "2027 Regulatory Radar", href: "/regulasi" },
-          targetSegments: ["bank-umum-bpd"],
+            "Penerapan AI praktis untuk analis kredit, operasional, dan layanan perbankan yang selaras dengan Panduan Tata Kelola Kecerdasan Artifisial Perbankan OJK dan UU PDP.",
+          mediaUrl: "/brand/carousel-slide-04.jpg",
+          mediaType: "image",
+          accentHex: "#6D28D9",
+          ctaPrimaryJson: {
+            labelId: "Lihat Detail & Pesan Program",
+            labelEn: "View Details & Order",
+            href: "/flagship/flg-10-ai-for-banking-professionals#penawaran",
+          },
+          ctaSecondaryJson: {
+            labelId: "Jadwal Pelatihan 2027",
+            labelEn: "2027 Training Calendar",
+            href: "/kalender",
+          },
+          targetSegments: ["fintech-p2p-payment", "bank-umum-bpd"],
           sortOrder: 2,
           status: "PUBLISHED",
         },
         {
-          badgeId: "Annual Learning Partnership · 12–60 Learning Credits",
-          titleId: "Efisiensi Biaya 6–21% untuk Kalender Kompetensi Tahunan Bank",
+          badgeId: "Program Unggulan · PTIBU, SEOJK 29 & UU PDP",
+          titleId: "Banking Cybersecurity & Digital Resilience. Tangguh Hadapi Ancaman Siber.",
           subtitleId:
-            "Konversi kebutuhan 12 hingga 60+ kelas lintas direktorat ke dalam kontrak Learning Credit yang transparan, dilengkapi TNA, dashboard kuartalan, dan evaluasi Level 3–4.",
-          mediaType: "pattern",
-          accentHex: "#168B83",
-          ctaPrimaryJson: { labelId: "Simulasi Paket Tahunan", labelEn: "Explore Annual Packages", href: "/harga#kemitraan" },
-          ctaSecondaryJson: { labelId: "Isi TNA Form 2027", labelEn: "Fill 2027 TNA Form", href: "/tna" },
-          targetSegments: ["bank-umum-bpd", "bumn-bumd-korporasi", "multifinance-leasing"],
+            "Tingkatkan kesiapan tim IT, Risk, dan Compliance dalam mitigasi serangan siber, fraud digital, dan kepatuhan PADK TI Bank Umum serta UU No. 27/2022 Pelindungan Data Pribadi.",
+          mediaUrl: "/brand/carousel-slide-01.jpg",
+          mediaType: "image",
+          accentHex: "#0F766E",
+          ctaPrimaryJson: {
+            labelId: "Lihat Detail & Pesan Program",
+            labelEn: "View Details & Order",
+            href: "/flagship/flg-11-banking-cybersecurity-digital-resilience#penawaran",
+          },
+          ctaSecondaryJson: {
+            labelId: "Ajukan Penawaran (RFQ)",
+            labelEn: "Request Proposal (RFQ)",
+            href: "/tna?tab=rfq",
+          },
+          targetSegments: ["bank-umum-bpd", "fintech-p2p-payment"],
           sortOrder: 3,
           status: "PUBLISHED",
         },
         {
-          badgeId: "Digital, AI Governance & Cyber Resilience",
-          titleId: "Produktif dengan AI & Tangguh Siber Tanpa Mengorbankan Kepatuhan",
+          badgeId: "Program Unggulan · CRMS OJK, TKBI & Keuangan Berkelanjutan",
+          titleId: "CRMS & Sustainable Banking Masterclass. Jawab Mandate Risiko Iklim OJK.",
           subtitleId:
-            "Selaras Panduan Tata Kelola AI Perbankan OJK, PADK TI Bank Umum 2026, SEOJK 29/2022, dan UU No. 27/2022 Pelindungan Data Pribadi.",
-          mediaType: "pattern",
-          accentHex: "#6D28D9",
-          ctaPrimaryJson: { labelId: "Lihat Flagship AI", labelEn: "AI Flagship", href: "/flagship/flg-10-ai-for-banking-professionals" },
-          ctaSecondaryJson: { labelId: "Kalender Pelatihan 2027", labelEn: "2027 Training Calendar", href: "/kalender" },
-          targetSegments: ["fintech-p2p-payment", "bank-umum-bpd"],
+            "Kuasai kerangka Climate Risk Management & Scenario Analysis (CRMS), Taksonomi Keuangan Berkelanjutan Indonesia (TKBI), dan pelaporan RAKB secara aplikatif.",
+          mediaUrl: "/brand/carousel-slide-03.jpg",
+          mediaType: "image",
+          accentHex: "#168B83",
+          ctaPrimaryJson: {
+            labelId: "Lihat Detail & Pesan Program",
+            labelEn: "View Details & Order",
+            href: "/flagship/flg-09-crms-sustainable-banking-masterclass#penawaran",
+          },
+          ctaSecondaryJson: {
+            labelId: "Simulasi Paket Kemitraan",
+            labelEn: "Annual Partnership",
+            href: "/harga#kemitraan",
+          },
+          targetSegments: ["bank-umum-bpd", "bumn-bumd-korporasi", "multifinance-leasing"],
           sortOrder: 4,
+          status: "PUBLISHED",
+        },
+        {
+          badgeId: "Program Unggulan · Analisis Kredit & Mitigasi NPL",
+          titleId: "Advanced Credit Analysis Masterclass. Perkuat Kualitas Portofolio Kredit.",
+          subtitleId:
+            "Tingkatkan ketajaman underwriting, analisis arus kas, struktur agunan, serta early warning system untuk menjaga kualitas kredit komersial dan korporasi.",
+          mediaUrl: "/brand/cat-credit-audit.jpg",
+          mediaType: "image",
+          accentHex: "#1D4ED8",
+          ctaPrimaryJson: {
+            labelId: "Lihat Detail & Pesan Program",
+            labelEn: "View Details & Order",
+            href: "/flagship/flg-03-advanced-credit-analysis-masterclass#penawaran",
+          },
+          ctaSecondaryJson: {
+            labelId: "Ajukan Penawaran (RFQ)",
+            labelEn: "Request Proposal (RFQ)",
+            href: "/tna?tab=rfq",
+          },
+          targetSegments: ["bank-umum-bpd", "bpr-bprs", "multifinance-leasing"],
+          sortOrder: 5,
+          status: "PUBLISHED",
+        },
+        {
+          badgeId: "Program Unggulan · Pertumbuhan Bisnis & CASA Defense",
+          titleId: "Banking Business Growth Accelerator. Dorong Akuisisi & Margin Sehat.",
+          subtitleId:
+            "Strategi eksekusi pertumbuhan dana murah (CASA), akuisisi nasabah potensial, dan cross-selling terukur untuk tim bisnis, RM, dan pimpinan cabang.",
+          mediaUrl: "/brand/hero-banking-team.jpg",
+          mediaType: "image",
+          accentHex: "#D97706",
+          ctaPrimaryJson: {
+            labelId: "Lihat Detail & Pesan Program",
+            labelEn: "View Details & Order",
+            href: "/flagship/flg-01-banking-business-growth-accelerator#penawaran",
+          },
+          ctaSecondaryJson: {
+            labelId: "Jadwal Pelatihan 2027",
+            labelEn: "2027 Training Calendar",
+            href: "/kalender",
+          },
+          targetSegments: ["bank-umum-bpd", "bpr-bprs"],
+          sortOrder: 6,
           status: "PUBLISHED",
         },
       ],
@@ -840,9 +920,9 @@ async function seedCmsHomeAndSlides(prisma: SeedDatabase) {
     update: {},
     create: {
       slug: "home",
-      titleId: "Beranda — RTI Institute",
-      titleEn: "Home — RTI Institute",
-      seoTitle: "RTI Institute | Strategic Learning & Human Capital Partner Perbankan 2027",
+      titleId: "Beranda — Seraya Institute",
+      titleEn: "Home — Seraya Institute",
+      seoTitle: "Seraya Institute | Strategic Learning & Human Capital Partner Perbankan 2027",
       seoDescription:
         "306 program pelatihan perbankan & jasa keuangan lintas 12 Academy, 15 Flagship, 15 Learning Pathway, Kalender 2027, dan Annual Learning Partnership.",
       status: "PUBLISHED",
@@ -972,7 +1052,7 @@ async function main() {
     await seedCatalog(database);
     await seedCmsHomeAndSlides(database);
   }, { timeout: 120000 });
-  console.log("Katalog, pengaturan, dan peran RTI telah disiapkan.");
+  console.log("Katalog, pengaturan, dan peran Seraya Institute telah disiapkan.");
 }
 
 main()

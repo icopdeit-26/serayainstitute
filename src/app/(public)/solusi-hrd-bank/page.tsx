@@ -172,15 +172,15 @@ const HRD_SOLUTIONS_10: HrdSolutionItem[] = [
     deliverables: "Laporan Pre/Post-Test, Ringkasan Deliverable Unit, Evaluasi Tindak Lanjut",
     businessValue: "Memberikan bukti terukur bagi HRD dalam mengevaluasi efektivitas investasi pengembangan SDM.",
     ctaHref: "/tentang",
-    ctaLabel: "Pelajari Model Evaluasi RTI",
+    ctaLabel: "Pelajari Model Evaluasi Seraya Institute",
   },
 ];
 
 const HRD_CENTER_FAQS: FaqSchemaItem[] = [
   {
-    question: "Apakah RTI Institute dapat membantu menyusun rencana pelatihan tahunan dari nol?",
+    question: "Apakah Seraya Institute dapat membantu menyusun rencana pelatihan tahunan dari nol?",
     answer:
-      "Ya. Melalui kombinasi formulir TNA 2027, HRD Training Planner, dan sesi diskusi bersama konsultan pembelajaran kami, RTI Institute membantu memetakan kebutuhan lintas divisi menjadi kalender pelatihan 12 bulan beserta simulasi anggarannya.",
+      "Ya. Melalui kombinasi formulir TNA 2027, HRD Training Planner, dan sesi diskusi bersama konsultan pembelajaran kami, Seraya Institute membantu memetakan kebutuhan lintas divisi menjadi kalender pelatihan 12 bulan beserta simulasi anggarannya.",
   },
   {
     question: "Bagaimana mekanisme kerja sama untuk tim Procurement & Vendor Management bank?",
@@ -188,9 +188,9 @@ const HRD_CENTER_FAQS: FaqSchemaItem[] = [
       "Kami menyediakan dokumen lengkap untuk kebutuhan pengadaan: Katalog Resmi 2027, Silabus 25 Elemen, profil kualifikasi trainer, penawaran resmi terstruktur dengan ketentuan wilayah & PPN yang transparan, serta opsi satu kontrak induk melalui Annual Learning Partnership.",
   },
   {
-    question: "Apakah RTI Institute menjamin kenaikan KPI bisnis setelah pelatihan?",
+    question: "Apakah Seraya Institute menjamin kenaikan KPI bisnis setelah pelatihan?",
     answer:
-      "Secara profesional, RTI Institute memisahkan target pembelajaran (kompetensi, deliverable, dan rencana aksi) dari target bisnis yang dipengaruhi banyak faktor operasional bank. Evaluasi dampak dilakukan secara transparan melalui kerangka Kirkpatrick Level 1–4.",
+      "Secara profesional, Seraya Institute memisahkan target pembelajaran (kompetensi, deliverable, dan rencana aksi) dari target bisnis yang dipengaruhi banyak faktor operasional bank. Evaluasi dampak dilakukan secara transparan melalui kerangka Kirkpatrick Level 1–4.",
   },
 ];
 
@@ -288,7 +288,7 @@ export default async function HrdSolutionCenterPage() {
                   </div>
 
                   <div>
-                    <p className="font-bold text-[var(--royal)]">Pendekatan RTI Institute</p>
+                    <p className="font-bold text-[var(--royal)]">Pendekatan Seraya Institute</p>
                     <p className="mt-1 text-[var(--text-secondary)]">{sol.approach}</p>
                   </div>
 
@@ -408,7 +408,7 @@ export default async function HrdSolutionCenterPage() {
         <ContextualLeadCta
           eyebrow="KONSULTASI STRATEGIS HRD & PROCUREMENT"
           title="Jadwalkan Diskusi 30 Menit untuk Rencana Kompetensi & Anggaran Bank Anda"
-          description="Tim konsultan RTI Institute membantu menyusun peta TNA, rekomendasi program prioritas, serta simulasi paket Annual Learning Partnership."
+          description="Tim konsultan Seraya Institute membantu menyusun peta TNA, rekomendasi program prioritas, serta simulasi paket Annual Learning Partnership."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami dari Divisi HRD/L&D ingin mendiskusikan solusi pengembangan kompetensi SDM bank kami.`}
           primaryHref="/hrd-planner"

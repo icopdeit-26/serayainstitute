@@ -1,4 +1,4 @@
-# Audit Kesiapan Produksi — RTI Institute Platform
+# Audit Kesiapan Produksi — Seraya Institute Platform
 
 Tanggal audit: 22 November 2026
 Lingkup: seluruh repositori di `C:\Users\THINKPAD\Downloads\RTIInstitute` (Next.js 16.4.6, React 19, Prisma 6.19.3 / PostgreSQL, 60 rute, 49 model, 14 enum).
@@ -15,7 +15,7 @@ Instalasi bersih dari lockfile, lint, typecheck, build, dan 36 tes unit serta in
 
 Uji HTTP pada build produksi lulus untuk 27 jenis halaman publik dan akses panel tujuh peran. Alurnya meliputi login 2FA, pembatasan menu dan API, perubahan katalog dan rollback, harga dan unduhan berpagar, formulir dan pencabutan persetujuan, retry relay simulasi, serta unggah dan pembatasan akses aset perangkat training. Uji Chromium lulus untuk menu CMS di situs publik, navigasi desktop dan mobile, pencarian dan fokus, pengiriman RFQ, perbandingan, keranjang, dialog harga, penyimpanan program, serta login 2FA dengan tautan tujuan admin.
 
-Sesi audit belum terhubung ke VPS Hostinger. Domain `rtiinstitute.id` tidak terurai dari lingkungan audit. HTTP 404 dari GitHub tanpa kredensial menyatakan remote tidak dapat dibaca publik dari sesi ini, tetapi visibilitasnya masih perlu dikonfirmasi lewat akun pemilik. Persetujuan go-live tetap membutuhkan validasi HTTPS dan ingress VPS, runtime dan konfigurasi PostgreSQL produksi, akun Super Admin 2FA, relay notifikasi, serta uji beban. Ikuti [runbook Hostinger VPS](../deploy/hostinger/README.md).
+Sesi audit belum terhubung ke VPS Hostinger. Domain `serayainstitute.id` tidak terurai dari lingkungan audit. HTTP 404 dari GitHub tanpa kredensial menyatakan remote tidak dapat dibaca publik dari sesi ini, tetapi visibilitasnya masih perlu dikonfirmasi lewat akun pemilik. Persetujuan go-live tetap membutuhkan validasi HTTPS dan ingress VPS, runtime dan konfigurasi PostgreSQL produksi, akun Super Admin 2FA, relay notifikasi, serta uji beban. Ikuti [runbook Hostinger VPS](../deploy/hostinger/README.md).
 
 Pembayaran daring, chatbot AI, dan portal peserta belum memiliki alur aplikasi. Pengajuan komersial fase ini melalui formulir, tim prospek, dan WhatsApp.
 
@@ -207,6 +207,6 @@ Seluruh temuan yang dapat diselesaikan di dalam kode sudah diterapkan pada commi
 4. **Terapkan migrasi pada database produksi** (B-5), lalu `db:initialize` dan `db:provision-admin`. Rangkaian migrasi kini berisi tiga berkas; `20261122002000_content_version_unique` menyertakan penyesuaian data untuk nomor versi ganda yang mungkin sudah tersimpan.
 
    Jalur yang sudah dijalankan dan terbukti pada database lokal `db:push`, dan dapat diulang pada target: bandingkan lebih dahulu dengan `prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script` untuk memastikan perbedaannya tepat sebesar migrasi yang belum diterapkan, lalu `prisma migrate resolve --applied 20261122000000_baseline`, lalu `npm run db:deploy`. Perlu dicatat bahwa `migrate diff` tidak membandingkan fungsi dan trigger; baseline hanya memuat objek yang dimodelkan Prisma sehingga perbandingan itu lengkap untuknya, tetapi `production_controls` memasang `prevent_audit_log_mutation()` beserta dua trigger `AuditLog` yang harus diperiksa terpisah lewat `pg_trigger`. Pada target produksi, ambil cadangan dan uji rangkaian ini pada restore lebih dahulu seperti pada dokumen operasi.
-5. **Tetapkan `visibilityMode` harga secara eksplisit** sesuai keputusan komersial RTI, agar perilaku `/dokumen` tidak bergantung pada bawaan `REQUEST_ONLY`.
+5. **Tetapkan `visibilityMode` harga secara eksplisit** sesuai keputusan komersial Seraya Institute, agar perilaku `/dokumen` tidak bergantung pada bawaan `REQUEST_ONLY`.
 6. **Jalankan `npm run test:production`** pada staging dengan database `rti_verify`, lalu uji beban (atas dasar nol cache halaman), uji restore, dan latihan rotasi kredensial.
 7. **Baru setelah itu** nyalakan `RTI_PUBLIC_INDEXING=1` dan catat persetujuan go-live beserta jalur eskalasi operator.

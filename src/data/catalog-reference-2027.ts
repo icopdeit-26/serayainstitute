@@ -220,7 +220,7 @@ export const BUSINESS_DYNAMICS_2027 = [
 ] as const;
 
 // ============================================================================
-// ABOUT RTI INSTITUTE, METHODOLOGY, QA & PARTNERSHIP DATA (Doc 02 & 03)
+// ABOUT SERAYA INSTITUTE, METHODOLOGY, QA & PARTNERSHIP DATA (Doc 02 & 03)
 // ============================================================================
 
 export const RTI_FOUR_ROLES = [
@@ -281,7 +281,7 @@ export const PARTNERSHIP_GOVERNANCE = [
   {
     no: "1",
     title: "Steering Committee",
-    description: "SDM bank & RTI Institute; menetapkan prioritas dan menyetujui kalender tahunan.",
+    description: "SDM bank & Seraya Institute; menetapkan prioritas dan menyetujui kalender tahunan.",
   },
   {
     no: "2",
@@ -712,7 +712,7 @@ export const COLLATERAL_VALUATION_CHECKLIST: TrainingChecklist = {
   ],
   softwareTools: [
     "Laptop dengan Microsoft Excel terpasang untuk seluruh peserta (Valuation Lab Modul 5)",
-    "Workbook Excel Collateral Valuation & Haircut Calculator (disediakan RTI Institute)",
+    "Workbook Excel Collateral Valuation & Haircut Calculator (disediakan Seraya Institute)",
     "Collateral Inspection Checklist & Decision Sheet (Accept/Conditions/Escalate/Verify/Reject)",
   ],
   participantPrework: [

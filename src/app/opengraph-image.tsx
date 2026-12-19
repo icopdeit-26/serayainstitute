@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "RTI Institute — Katalog Pelatihan Perbankan & Jasa Keuangan 2027";
+export const alt = "Seraya Institute — Katalog Pelatihan Perbankan & Jasa Keuangan 2027";
 export const size = {
   width: 1200,
   height: 630,
@@ -12,7 +12,7 @@ export const contentType = "image/png";
 
 async function loadEmblemDataUri(): Promise<string | null> {
   try {
-    const raw = await readFile(join(process.cwd(), "public", "brand", "rti-emblem.png"), "base64");
+    const raw = await readFile(join(process.cwd(), "public", "brand", "seraya-emblem.png"), "base64");
     return `data:image/png;base64,${raw}`;
   } catch {
     return null;
@@ -56,7 +56,7 @@ export default async function OpenGraphImage() {
             ) : null}
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: -0.5, color: "#FFFFFF" }}>
-                RTI Institute
+                Seraya Institute
               </span>
               <span style={{ fontSize: 15, fontWeight: 600, color: "#E2C78E", letterSpacing: 1.4 }}>
                 STRATEGIC LEARNING &amp; HUMAN CAPITAL PARTNER
@@ -131,7 +131,7 @@ export default async function OpenGraphImage() {
               borderRadius: 12,
             }}
           >
-            rtiinstitute.id
+            serayainstitute.id
           </div>
         </div>
       </div>

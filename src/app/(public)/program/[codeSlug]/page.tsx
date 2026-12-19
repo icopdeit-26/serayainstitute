@@ -189,7 +189,7 @@ export default async function ProgramDetailPage({
     },
     {
       question: "Bagaimana cara mendapatkan silabus lengkap, CV trainer, dan proposal resmi?",
-      answer: `Klik tombol Ajukan Penawaran di halaman ini atau kirimkan kebutuhan melalui halaman TNA/RFQ. Tim konsultan RTI Institute mengirimkan draft silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dalam < 24 jam kerja.`,
+      answer: `Klik tombol Ajukan Penawaran di halaman ini atau kirimkan kebutuhan melalui halaman TNA/RFQ. Tim konsultan Seraya Institute mengirimkan draft silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dalam < 24 jam kerja.`,
     },
   ];
   const faqJsonLd = buildFaqJsonLd(programFaqs);
@@ -211,8 +211,8 @@ export default async function ProgramDetailPage({
     <div className="bg-[#F6F8FC] dark:bg-[#07101D]">
       <JsonLd data={[courseJsonLd, breadcrumbJsonLd, faqJsonLd]} nonce={nonce} />
 
-      {/* 1. HERO BANNER (Deep Navy Left + Gold Diagonal Accent + Right Thematic Image) */}
-      <section className="relative overflow-hidden bg-[#0E2240] pb-20 pt-6 sm:pb-24 sm:pt-8">
+      {/* 1. HERO BANNER (Seraya Corporate Blue + Golden Ribbon + Thematic Image) */}
+      <section className="relative overflow-hidden bg-[#082557] pb-20 pt-6 sm:pb-24 sm:pt-8">
         {/* Right Cover Image */}
         <div className="absolute inset-0 lg:left-[44%]">
           <Image
@@ -224,11 +224,11 @@ export default async function ProgramDetailPage({
             sizes="(min-width: 1024px) 56vw, 100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1C36]/95 via-[#0E2240]/88 to-[#0E2240]/55 lg:hidden" />
-          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-l from-[#0B1C36]/25 via-transparent to-[#0E2240]/35 lg:block" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#082557]/95 via-[#0B5FA5]/85 to-[#082557]/55 lg:hidden" />
+          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-l from-[#082557]/25 via-transparent to-[#0B5FA5]/35 lg:block" />
         </div>
 
-        {/* Desktop Curved Navy + Gold Diagonal Ribbon */}
+        {/* Desktop Curved Seraya Blue + Golden Yellow Diagonal Ribbon */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 hidden lg:block"
@@ -240,14 +240,14 @@ export default async function ProgramDetailPage({
           >
             <defs>
               <linearGradient id="detHeroNavy" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#0A1B34" />
-                <stop offset="60%" stopColor="#122B51" />
-                <stop offset="100%" stopColor="#0D2140" />
+                <stop offset="0%" stopColor="#082557" />
+                <stop offset="60%" stopColor="#0B5FA5" />
+                <stop offset="100%" stopColor="#084B84" />
               </linearGradient>
               <linearGradient id="detHeroGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#F5D37E" />
-                <stop offset="52%" stopColor="#D4A039" />
-                <stop offset="100%" stopColor="#B88326" />
+                <stop offset="0%" stopColor="#F7D44C" />
+                <stop offset="52%" stopColor="#F5B81A" />
+                <stop offset="100%" stopColor="#D99B0C" />
               </linearGradient>
             </defs>
 
@@ -413,7 +413,7 @@ export default async function ProgramDetailPage({
               </aside>
             )}
 
-            <div className="mt-7">
+            <div id="penawaran" className="mt-7 scroll-mt-28">
               <ProgramDetailActions
                 id={program.id}
                 code={program.code}
@@ -462,8 +462,8 @@ export default async function ProgramDetailPage({
           {/* LEFT MAIN COLUMN (8 cols) */}
           <div className="space-y-6 lg:col-span-8">
             {/* Card 1: Latar Belakang, Relevansi Bisnis & Regulasi */}
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
-              <h2 className="font-sans text-xl font-extrabold tracking-tight text-[#0F2342] dark:text-white">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(8,37,87,0.12)] dark:border-white/10 dark:bg-[#102038]">
+              <h2 className="seraya-heading-bar font-sans text-xl font-extrabold tracking-tight text-[#082557] dark:text-white">
                 Latar Belakang, Relevansi Bisnis &amp; Regulasi
               </h2>
 
@@ -552,8 +552,8 @@ export default async function ProgramDetailPage({
             </div>
 
             {/* Card 2: Tujuan Pembelajaran, Kompetensi & Pokok Bahasan */}
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
-              <h2 className="font-sans text-xl font-extrabold tracking-tight text-[#0F2342] dark:text-white">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(8,37,87,0.12)] dark:border-white/10 dark:bg-[#102038]">
+              <h2 className="seraya-heading-bar font-sans text-xl font-extrabold tracking-tight text-[#082557] dark:text-white">
                 Tujuan Pembelajaran, Kompetensi &amp; Pokok Bahasan
               </h2>
 

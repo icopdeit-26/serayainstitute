@@ -139,7 +139,7 @@ export default async function ProgramExplorerPage({
     siteUrl,
     name: `Katalog ${publishedCount || ""} Program Pelatihan Perbankan 2027`.replace(/\s+/g, " "),
     description:
-      "Daftar program pelatihan perbankan & jasa keuangan RTI Institute berbasis kebutuhan industri dan regulasi OJK/BI.",
+      "Daftar program pelatihan perbankan & jasa keuangan Seraya Institute berbasis kebutuhan industri dan regulasi OJK/BI.",
     path: "/program",
     items: results.items.map((p) => ({
       name: `${p.code} — ${p.titleId}`,
@@ -157,7 +157,7 @@ export default async function ProgramExplorerPage({
         <div className="absolute inset-0 lg:left-[44%]">
           <Image
             src="/brand/bank-building-modern.jpg"
-            alt="Gedung perbankan modern Katalog Program Pengembangan Kompetensi RTI Institute"
+            alt="Gedung perbankan modern Katalog Program Pengembangan Kompetensi Seraya Institute"
             fill
             priority
             sizes="(min-width: 1024px) 56vw, 100vw"

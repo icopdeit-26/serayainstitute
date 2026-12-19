@@ -154,7 +154,7 @@ export default async function SegmentSolutionPage({
                 Kurikulum khusus segmen ini sedang disiapkan
               </strong>
               <p className="mt-1 text-[var(--text-secondary)]">
-                Program di bawah ini adalah program Katalog 2027 yang relevan untuk segmen ini. Untuk kurasi sesuai profil institusi Anda, hubungi tim RTI melalui{" "}
+                Program di bawah ini adalah program Katalog 2027 yang relevan untuk segmen ini. Untuk kurasi sesuai profil institusi Anda, hubungi tim Seraya Institute melalui{" "}
                 <Link href="/kontak" className="font-semibold text-[var(--royal)] underline">
                   halaman kontak
                 </Link>

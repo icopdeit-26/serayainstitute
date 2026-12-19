@@ -132,7 +132,7 @@ export default async function CustomTopicRequestPage({
               <div className="relative aspect-[16/10] w-full bg-[#0B1F3A]">
                 <Image
                   src="/brand/banking-advisory.jpg"
-                  alt={isEn ? "Custom banking curriculum design and workbooks" : "Penyusunan kurikulum kustom & workbook pelatihan RTI Institute"}
+                  alt={isEn ? "Custom banking curriculum design and workbooks" : "Penyusunan kurikulum kustom & workbook pelatihan Seraya Institute"}
                   fill
                   sizes="(min-width: 1024px) 34vw, 100vw"
                   className="object-cover"

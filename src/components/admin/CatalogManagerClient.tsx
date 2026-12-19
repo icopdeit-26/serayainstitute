@@ -942,7 +942,7 @@ export function CatalogManagerClient({
                         id="catalog-seo-title"
                         type="text"
                         maxLength={160}
-                        placeholder={`${editing.titleId} — Pelatihan Perbankan | RTI Institute`}
+                        placeholder={`${editing.titleId} — Pelatihan Perbankan | Seraya Institute`}
                         disabled={changingProgram || !detailLoaded}
                         value={editing.seoTitle}
                         onChange={(e) => setEditing({ ...editing, seoTitle: e.target.value })}
@@ -977,10 +977,10 @@ export function CatalogManagerClient({
                         Pratinjau Hasil Pencarian Google
                       </p>
                       <p className="mt-1 text-[11px] text-emerald-700 dark:text-emerald-400">
-                        https://rtiinstitute.id/program/{editing.slug}
+                        https://serayainstitute.id/program/{editing.slug}
                       </p>
                       <p className="mt-0.5 text-sm font-semibold text-blue-700 dark:text-blue-400">
-                        {editing.seoTitle.trim() || `${editing.titleId} | RTI Institute`}
+                        {editing.seoTitle.trim() || `${editing.titleId} | Seraya Institute`}
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                         {editing.seoDescription.trim() || editing.taglineId}

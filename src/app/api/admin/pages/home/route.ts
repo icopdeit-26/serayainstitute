@@ -13,11 +13,24 @@ const CtaSchema = z.object({
   href: z.string().trim().refine(isPublicHeaderHref, "Gunakan jalur lokal yang valid."),
 });
 
+const SlideMediaUrlSchema = z
+  .string()
+  .trim()
+  .max(200)
+  .refine(
+    (value) => !value || /^\/brand\/[\w/-]+\.(png|webp|jpe?g)$/i.test(value),
+    "Gunakan gambar lokal dari direktori /brand/."
+  )
+  .optional()
+  .nullable()
+  .transform((v) => (v ? v : null));
+
 const SlideInputSchema = z.object({
   id: z.string().uuid().optional(),
   badgeId: z.string().trim().max(120).optional().nullable(),
   titleId: z.string().trim().min(3).max(220),
   subtitleId: z.string().trim().min(3).max(500),
+  mediaUrl: SlideMediaUrlSchema,
   accentHex: z
     .string()
     .trim()
@@ -57,8 +70,9 @@ const UpdateHomeSchema = z
       })
       .optional(),
     slides: z.array(SlideInputSchema).max(12).optional(),
+    deleteSlideIds: z.array(z.string().uuid()).max(20).optional(),
   })
-  .refine((value) => Boolean(value.blocks || value.seo || value.slides), {
+  .refine((value) => Boolean(value.blocks || value.seo || value.slides || value.deleteSlideIds?.length), {
     message: "Sertakan minimal satu konfigurasi yang diperbarui.",
   });
 
@@ -89,7 +103,7 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: "Konfigurasi beranda tidak valid" }, { status: 400 });
     }
 
-    const { blocks, seo, slides } = parsed.data;
+    const { blocks, seo, slides, deleteSlideIds } = parsed.data;
 
     await prisma.$transaction(async (tx) => {
       if (blocks) {
@@ -109,12 +123,21 @@ export async function PUT(request: Request) {
         });
       }
 
+      if (deleteSlideIds && deleteSlideIds.length > 0) {
+        await tx.heroSlide.updateMany({
+          where: { id: { in: deleteSlideIds }, deletedAt: null },
+          data: { deletedAt: new Date(), status: "ARCHIVED" },
+        });
+      }
+
       if (slides) {
         for (const slide of slides) {
           const slideData = {
             badgeId: slide.badgeId || null,
             titleId: slide.titleId,
             subtitleId: slide.subtitleId,
+            mediaUrl: slide.mediaUrl ?? null,
+            mediaType: slide.mediaUrl ? "image" : "pattern",
             accentHex: slide.accentHex || null,
             ctaPrimaryJson: slide.ctaPrimaryJson as Prisma.InputJsonValue,
             ctaSecondaryJson: slide.ctaSecondaryJson
@@ -134,12 +157,13 @@ export async function PUT(request: Request) {
       await writeAuditEntry(tx, {
         actorId: session.userId,
         actorEmail: session.email,
-        action: blocks && !seo && !slides ? "HOME_BLOCKS_UPDATED" : "HOME_PAGE_UPDATED",
+        action: blocks && !seo && !slides && !deleteSlideIds?.length ? "HOME_BLOCKS_UPDATED" : "HOME_PAGE_UPDATED",
         entityType: "PAGE",
         after: {
           ...(blocks ? { blocks: blocks.map(({ id, sortOrder, isActive }) => ({ id, sortOrder, isActive })) } : {}),
           ...(seo ? { seo } : {}),
           ...(slides ? { slideCount: slides.length } : {}),
+          ...(deleteSlideIds?.length ? { deletedSlideCount: deleteSlideIds.length } : {}),
         },
         userAgent: request.headers.get("user-agent"),
       });

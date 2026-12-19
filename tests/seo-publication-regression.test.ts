@@ -16,33 +16,33 @@ describe("public SEO publication", () => {
   }
 
   it("defaults to indexing the canonical production origin", () => {
-    configure(" https://rtiinstitute.id ", undefined);
-    expect(getPublicSiteOrigin()?.origin).toBe("https://rtiinstitute.id");
+    configure(" https://serayainstitute.id ", undefined);
+    expect(getPublicSiteOrigin()?.origin).toBe("https://serayainstitute.id");
     expect(canIndexPublicSite(settings())).toBe(true);
   });
 
   it("honors an explicit opt-out", () => {
-    configure("https://rtiinstitute.id", "0");
+    configure("https://serayainstitute.id", "0");
     expect(canIndexPublicSite(settings())).toBe(false);
   });
 
   it("rejects malformed flags", () => {
-    configure("https://rtiinstitute.id", "yes");
+    configure("https://serayainstitute.id", "yes");
     expect(canIndexPublicSite(settings())).toBe(false);
   });
 
   it("blocks maintenance mode", () => {
-    configure("https://rtiinstitute.id", "1");
+    configure("https://serayainstitute.id", "1");
     expect(canIndexPublicSite(settings(true))).toBe(false);
   });
 
   it("keeps staging opt-in", () => {
-    configure("https://staging.rtiinstitute.id", undefined);
+    configure("https://staging.serayainstitute.id", undefined);
     expect(canIndexPublicSite(settings())).toBe(false);
   });
 
   it("does not index local development by default", () => {
-    configure("https://rtiinstitute.id", undefined, "development");
+    configure("https://serayainstitute.id", undefined, "development");
     expect(canIndexPublicSite(settings())).toBe(false);
   });
 
@@ -52,7 +52,7 @@ describe("public SEO publication", () => {
   });
 
   it("accepts an explicit indexing opt-in with a valid origin", () => {
-    configure("https://rtiinstitute.id", " 1 ");
+    configure("https://serayainstitute.id", " 1 ");
     expect(canIndexPublicSite(settings())).toBe(true);
   });
 });

@@ -55,7 +55,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "TNA perbankan yang efektif tidak berhenti pada pengumpulan daftar judul kelas dari unit kerja. Artikel ini memaparkan kerangka 4 tahap menyelaraskan TNA dengan Rencana Bisnis Bank (RBB), profil risiko, dan matriks kompetensi 4 jenjang.",
@@ -94,7 +94,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Banking Learning & Development Catalog 2027 — RTI Institute (TNA Framework & 13 Functions × 4 Levels Matrix)",
+      "Banking Learning & Development Catalog 2027 — Seraya Institute (TNA Framework & 13 Functions × 4 Levels Matrix)",
       "Kerangka Evaluasi Pelatihan Kirkpatrick Level 1–4",
     ],
     keywords: [
@@ -119,7 +119,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Menyusun kalender pelatihan tahunan bank memerlukan sinkronisasi antara momentum bisnis, siklus pelaporan semester, kesiapan audit, serta periode penyusunan RBB tahun berikutnya.",
@@ -150,7 +150,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Annual Training Calendar 2027 — RTI Institute (12-Month & 7-Segment Roadmap)",
+      "Annual Training Calendar 2027 — Seraya Institute (12-Month & 7-Segment Roadmap)",
     ],
     keywords: [
       "cara membuat training plan bank",
@@ -173,7 +173,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Proses seleksi vendor training di perbankan menuntut keseimbangan antara kualitas substansi perbankan, kepatuhan tata kelola pengadaan, serta efisiensi anggaran tahunan.",
@@ -201,7 +201,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Investment & Pricing Matrix 2027 — RTI Institute",
+      "Investment & Pricing Matrix 2027 — Seraya Institute",
       "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
     ],
     keywords: [
@@ -225,7 +225,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Evaluasi pelatihan perbankan perlu melampaui kuesioner kepuasan di akhir sesi. Pelajari bagaimana menerapkan instrumen Level 1 sampai Level 4 secara realistis tanpa klaim berlebihan.",
@@ -249,7 +249,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "RTI Capability Development Model & Quality Assurance Framework 2027",
+      "Seraya Capability Development Model & Quality Assurance Framework 2027",
     ],
     keywords: [
       "cara mengukur efektivitas in-house training",
@@ -258,7 +258,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     ],
     relatedAcademyCodes: ["LHP", "GRC"],
     ctaPath: "/solusi-hrd-bank",
-    ctaLabel: "Lihat 10 Solusi HRD & Evaluasi RTI",
+    ctaLabel: "Lihat 10 Solusi HRD & Evaluasi Seraya Institute",
   },
   {
     slug: "strategi-optimalisasi-anggaran-training-bank",
@@ -272,7 +272,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Keterbatasan anggaran L&D bukan halangan untuk mencapai target jam belajar bank. Dengan perhitungan breakeven dan konsolidasi kontrak tahunan, efisiensi 6–21% dapat dicapai secara transparan.",
@@ -295,7 +295,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Investment & Pricing Matrix 2027 — RTI Institute",
+      "Investment & Pricing Matrix 2027 — Seraya Institute",
     ],
     keywords: [
       "strategi optimalisasi anggaran training bank",
@@ -318,7 +318,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Kualitas portofolio kredit sangat ditentukan oleh ketajaman analisis di tahap inisiasi, objektifitas penilaian agunan, serta kecepatan deteksi dini penurunan kinerja debitur.",
@@ -342,7 +342,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Banking Sales & Business Growth Academy (SBG) — Katalog 2027 RTI Institute",
+      "Banking Sales & Business Growth Academy (SBG) — Katalog 2027 Seraya Institute",
     ],
     keywords: [
       "training analisis kredit bank",
@@ -365,7 +365,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Manajemen risiko perbankan tidak hanya menjadi tanggung jawab Risk Management Unit, melainkan lini pertama (business & operations) hingga Direksi. Kurikulum harus dibedakan per peran dan jenjang.",
@@ -388,7 +388,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Governance, Risk & Compliance Academy (GRC) — Katalog 2027 RTI Institute",
+      "Governance, Risk & Compliance Academy (GRC) — Katalog 2027 Seraya Institute",
     ],
     keywords: [
       "training manajemen risiko perbankan",
@@ -412,7 +412,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Fungsi SKAI dituntut bergerak dari pemeriksaan kepatuhan prosedural menuju assurance berbasis risiko yang proaktif, mencakup keandalan pelaporan keuangan (ICOFR) dan kontrol sistem teknologi.",
@@ -436,7 +436,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Internal Audit, Assurance & Control Academy (IAC) — Katalog 2027 RTI Institute",
+      "Internal Audit, Assurance & Control Academy (IAC) — Katalog 2027 Seraya Institute",
     ],
     keywords: [
       "pelatihan audit internal bank",
@@ -459,7 +459,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Risiko kejahatan keuangan digital, skema fraud internal/eksternal, dan pelindungan data nasabah menuntut peningkatan kewaspadaan dari frontline cabang hingga unit kepatuhan pusat.",
@@ -482,7 +482,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Referensi Regulasi & Dinamika Bisnis Perbankan 2027 — RTI Institute",
+      "Referensi Regulasi & Dinamika Bisnis Perbankan 2027 — Seraya Institute",
       "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
     ],
     keywords: [
@@ -507,7 +507,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Sebagian besar insiden keamanan siber berawal dari faktor manusia. Mengombinasikan pelatihan cyber awareness seluruh pegawai dengan latihan tabletop BCM memperkuat ketahanan operasional bank.",
@@ -530,7 +530,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Digital Banking, Technology & Cybersecurity Academy (DTC) — Katalog 2027 RTI Institute",
+      "Digital Banking, Technology & Cybersecurity Academy (DTC) — Katalog 2027 Seraya Institute",
     ],
     keywords: [
       "training cybersecurity awareness bank",
@@ -553,7 +553,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Integrasi risiko iklim dan prinsip ESG ke dalam keputusan kredit, manajemen risiko, serta pelaporan keberlanjutan menjadi agenda strategis perbankan Indonesia menjelang 2027.",
@@ -571,7 +571,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Hot Topic: Climate Risk & Sustainable Finance 2027 — RTI Institute",
+      "Hot Topic: Climate Risk & Sustainable Finance 2027 — Seraya Institute",
     ],
     keywords: [
       "pelatihan sustainable finance bank",
@@ -594,7 +594,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     readingMinutes: 5,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-22",
-    reviewer: "Tim Kurikulum RTI Institute",
+    reviewer: "Tim Kurikulum Seraya Institute",
     status: "PUBLISHED",
     summary:
       "Pertumbuhan dana murah (CASA), kualitas layanan nasabah, dan pengelolaan likuiditas/margin (ALCO) saling terhubung erat dalam menentukan kinerja keuangan bank.",
@@ -617,7 +617,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       },
     ],
     references: [
-      "Customer Experience Academy (CXS), Treasury & Finance Academy (TFB), dan Leadership Academy (LHP) — RTI Institute",
+      "Customer Experience Academy (CXS), Treasury & Finance Academy (TFB), dan Leadership Academy (LHP) — Seraya Institute",
     ],
     keywords: [
       "program pengembangan kompetensi branch manager",

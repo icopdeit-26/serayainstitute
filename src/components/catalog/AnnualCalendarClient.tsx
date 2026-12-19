@@ -108,14 +108,14 @@ export function AnnualCalendarClient({
     <div className="space-y-6">
       {/* Controls bar */}
       <div className="rti-card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-1">
+        <div className="inline-flex flex-wrap gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1">
           <button
             type="button"
             onClick={() => setView("monthly")}
-            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
               view === "monthly"
-                ? "bg-[#0B1F3A] text-white dark:bg-[#D4B474] dark:text-[#071528]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "bg-[#0B5FA5] text-white"
+                : "text-[var(--text-secondary)] hover:text-[#0B5FA5]"
             }`}
           >
             <CalendarDays className="h-3.5 w-3.5" />
@@ -124,10 +124,10 @@ export function AnnualCalendarClient({
           <button
             type="button"
             onClick={() => setView("segment")}
-            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
               view === "segment"
-                ? "bg-[#0B1F3A] text-white dark:bg-[#D4B474] dark:text-[#071528]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "bg-[#0B5FA5] text-white"
+                : "text-[var(--text-secondary)] hover:text-[#0B5FA5]"
             }`}
           >
             <Building2 className="h-3.5 w-3.5" />
@@ -136,10 +136,10 @@ export function AnnualCalendarClient({
           <button
             type="button"
             onClick={() => setView("regulatory")}
-            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
               view === "regulatory"
-                ? "bg-[#0B1F3A] text-white dark:bg-[#D4B474] dark:text-[#071528]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "bg-[#0B5FA5] text-white"
+                : "text-[var(--text-secondary)] hover:text-[#0B5FA5]"
             }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -151,17 +151,17 @@ export function AnnualCalendarClient({
           {view === "monthly" && (
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-secondary)]">
-                <Filter className="h-3.5 w-3.5" /> Level:
+                <Filter className="h-3.5 w-3.5 text-[#0B5FA5]" /> Level:
               </span>
               {(["ALL", "basic", "intermediate", "advanced", "executive"] as const).map((lv) => (
                 <button
                   key={lv}
                   type="button"
                   onClick={() => setLevelFilter(lv)}
-                  className={`rounded-md border px-2.5 py-1 text-[11px] font-bold transition ${
+                  className={`rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                     levelFilter === lv
-                      ? "border-[#0B1F3A] bg-[#0B1F3A] text-white dark:border-[#D4B474] dark:bg-[#D4B474] dark:text-[#071528]"
-                      : "border-[var(--border-subtle)] bg-[var(--card-bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                      ? "border-[#0B5FA5] bg-[#0B5FA5] text-white"
+                      : "border-[var(--border-subtle)] bg-[var(--card-bg)] text-[var(--text-secondary)] hover:border-[#0B5FA5]"
                   }`}
                 >
                   {lv === "ALL" ? "Semua" : LEVEL_STYLES[lv].label}
@@ -173,7 +173,7 @@ export function AnnualCalendarClient({
           <a
             href="/downloads/06_Annual_Training_Calendar_2027.pdf"
             download
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#A8843E]/50 bg-[#A8843E]/10 px-3.5 py-2 text-xs font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0B5FA5] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#084B84]"
           >
             <Download className="h-3.5 w-3.5" />
             Unduh PDF Kalender 2027
@@ -186,16 +186,16 @@ export function AnnualCalendarClient({
           {monthly.map((row) => (
             <article key={row.month} className="rti-card overflow-hidden">
               <div className="grid lg:grid-cols-12">
-                <div className="flex flex-col justify-between bg-[#0B1F3A] p-5 text-white lg:col-span-3">
+                <div className="flex flex-col justify-between bg-gradient-to-br from-[#082557] to-[#0B5FA5] p-5 text-white lg:col-span-3">
                   <div>
-                    <span className="inline-flex rounded bg-[#A8843E] px-2.5 py-0.5 font-mono text-xs font-extrabold uppercase tracking-wider text-[#071528]">
+                    <span className="inline-flex rounded-full bg-[#F7D44C] px-3 py-0.5 font-mono text-xs font-extrabold uppercase tracking-wider text-[#082557]">
                       {row.month} 2027
                     </span>
                     <h2 className="mt-3 font-sans text-base font-bold leading-snug text-white">
                       {row.theme}
                     </h2>
                   </div>
-                  <p className="mt-4 border-t border-white/15 pt-3 text-[11.5px] text-[#E2C78E]">
+                  <p className="mt-4 border-t border-white/15 pt-3 text-[11.5px] text-[#F7D44C]">
                     <strong>Momentum:</strong> {row.momentum}
                   </p>
                 </div>
@@ -223,9 +223,9 @@ export function AnnualCalendarClient({
           ))}
         </div>
       ) : view === "segment" ? (
-        <div className="rti-card overflow-x-auto">
+        <div className="rti-card overflow-hidden overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-left text-xs">
-            <thead className="bg-[#0B1F3A] text-white">
+            <thead className="bg-[#0B5FA5] text-white">
               <tr>
                 <th className="w-48 px-4 py-3.5 font-bold">Segmen / Unit Kerja</th>
                 <th className="px-4 py-3.5 font-bold">Triwulan I (Jan–Mar)</th>
@@ -275,13 +275,13 @@ export function AnnualCalendarClient({
             </Link>
           </div>
           <table className="w-full min-w-[780px] border-collapse text-left text-xs">
-            <thead className="bg-[#0B1F3A] text-white">
+            <thead className="bg-[#0B5FA5] text-white">
               <tr>
                 <th className="w-32 px-4 py-3 font-bold">Bulan</th>
                 <th className="w-56 px-4 py-3 font-bold">Program / Agenda</th>
                 <th className="w-56 px-4 py-3 font-bold">Kategori Kewajiban</th>
                 <th className="px-4 py-3 font-bold">Target Peserta</th>
-                <th className="w-72 px-4 py-3 font-bold">Padanan Katalog RTI</th>
+                <th className="w-72 px-4 py-3 font-bold">Padanan Katalog Seraya Institute</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]">

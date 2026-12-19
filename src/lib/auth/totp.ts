@@ -41,7 +41,7 @@ export function decryptTotpSecret(payload: string): string {
 
 export function generateTotpSetup(email: string) {
   const secret = authenticator.generateSecret(20);
-  const otpauthUrl = authenticator.keyuri(email, "RTI Institute Admin", secret);
+  const otpauthUrl = authenticator.keyuri(email, "Seraya Institute Admin", secret);
   return { secret, otpauthUrl };
 }
 
