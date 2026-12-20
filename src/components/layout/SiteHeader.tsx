@@ -224,7 +224,7 @@ export function SiteHeader({
   );
 
   return (
-    <header onKeyDown={handleEscape} className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/98 shadow-[0_2px_14px_-8px_rgba(8,37,87,0.12)] backdrop-blur-md dark:border-white/10 dark:bg-[#081529]/98">
+    <header onKeyDown={handleEscape} className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-white/95 shadow-[0_1px_8px_-6px_rgba(11,31,58,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-[#071528]/95">
       {/* Main Navigation Row */}
       <div className="relative mx-auto flex h-[62px] max-w-7xl items-center justify-between gap-2 px-3.5 sm:h-[72px] sm:gap-4 sm:px-6 lg:px-8">
         {/* Official Seraya Institute Full Horizontal Logo */}
