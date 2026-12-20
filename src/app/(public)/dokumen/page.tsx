@@ -82,7 +82,7 @@ export default async function DocumentCenterPage() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#E2C78E]">
                 <FolderDown className="h-3.5 w-3.5" /> Official 2027 Catalog Package
               </span>
-              <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
+              <h1 className="mt-3 font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl">
                 Pusat Unduhan Katalog &amp; Dokumen Resmi 2027
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">

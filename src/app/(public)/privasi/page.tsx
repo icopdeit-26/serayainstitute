@@ -38,7 +38,7 @@ export default async function PrivacyPage() {
             Versi Kebijakan {settings.pdp.policyVersion} · Kepatuhan UU No. 27 Tahun 2022
           </span>
         </div>
-        <h1 className="mt-2 text-3xl font-bold text-[var(--text-primary)]">
+        <h1 className="mt-2 font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)]">
           Kebijakan Pelindungan Data Pribadi
         </h1>
 
