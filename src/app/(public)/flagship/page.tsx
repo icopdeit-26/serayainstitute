@@ -69,7 +69,7 @@ export default async function FlagshipListPage() {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)]/35 bg-[var(--gold)]/12 px-3.5 py-1 text-xs font-bold text-amber-900 dark:text-[var(--gold)]">
             <Sparkles className="h-3.5 w-3.5" /> {isEn ? "15 Flagship Programs 2027" : "15 Program Flagship 2027"}
           </span>
-          <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
+          <h1 className="mt-3 font-editorial text-3xl font-medium text-[var(--text-primary)] sm:text-5xl">
             {isEn ? "Flagship Programs with 4-Stage Learning Journeys" : "Program Unggulan dengan Learning Journey 4 Tahap"}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
