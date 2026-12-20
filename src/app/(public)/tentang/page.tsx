@@ -125,7 +125,7 @@ export default async function AboutPage() {
                   </span>
                 </div>
 
-                <h1 className="mt-4 font-sans text-3xl font-extrabold leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[44px] dark:text-white">
+                <h1 className="mt-4 font-editorial text-3xl font-medium leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[44px] dark:text-white">
                   {settings.brand.name} —{" "}
                   <span className="text-[#0B5FA5] dark:text-[#7CC4FA]">
                     {settings.brand.positioning}

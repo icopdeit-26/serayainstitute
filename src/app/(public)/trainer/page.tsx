@@ -82,7 +82,7 @@ export default async function TrainerStandardsPage() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#E2C78E]">
               <Users className="h-3.5 w-3.5" /> Associate Trainer Governance &amp; Qualification Standards
             </span>
-            <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
+            <h1 className="mt-3 font-editorial text-3xl font-medium text-[var(--text-primary)] sm:text-5xl">
               Standar Kualifikasi Associate Trainer &amp; Praktisi Perbankan
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
