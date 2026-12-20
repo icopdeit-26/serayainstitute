@@ -36,7 +36,7 @@ export default async function TermsPage() {
             Ketentuan Layanan · {settings.brand.legalName}
           </span>
         </div>
-        <h1 className="mt-2 text-3xl font-bold text-[var(--text-primary)]">
+        <h1 className="mt-2 font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)]">
           Syarat &amp; Ketentuan Layanan
         </h1>
 
