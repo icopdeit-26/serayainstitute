@@ -169,7 +169,7 @@ export default async function PricingPage() {
                   </span>
                 </div>
 
-                <h1 className="mt-3.5 font-sans text-3xl font-extrabold leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[44px] dark:text-white">
+                <h1 className="mt-3.5 font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[44px]">
                   Skema Investasi &amp;{" "}
                   <span className="text-[#0B5FA5] dark:text-[#7CC4FA]">
                     Kemitraan Tahunan 2027
