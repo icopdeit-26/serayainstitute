@@ -166,7 +166,7 @@ export default async function InsightCenterPage({
                   Seraya Insights · Banking Thought Leadership
                 </span>
               </div>
-              <h1 className="mt-3 font-sans text-3xl font-extrabold leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[44px] dark:text-white">
+              <h1 className="mt-3 font-editorial text-3xl font-medium leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[44px] dark:text-white">
                 Insight &amp; Panduan Praktis{" "}
                 <span className="text-[#0B5FA5] dark:text-[#7CC4FA]">
                   Pengembangan SDM Perbankan
@@ -293,7 +293,7 @@ export default async function InsightCenterPage({
         {/* ================================================================= */}
         {leadArticle && (
           <section aria-label="Publikasi pilihan utama" className="mb-12">
-            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_18px_48px_-22px_rgba(8,37,87,0.2)] lg:grid lg:grid-cols-12 dark:border-white/10 dark:bg-[#102038]">
+            <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[0_18px_48px_-22px_rgba(8,37,87,0.2)] lg:grid lg:grid-cols-12 dark:border-white/10 dark:bg-[#102038]">
               {/* Left 7 Cols: Deep Seraya Navy Editorial Report Cover */}
               <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#082557] via-[#0B3C78] to-[#0B5FA5] p-6 text-white sm:p-9 lg:col-span-7">
                 <div
@@ -424,7 +424,7 @@ export default async function InsightCenterPage({
                 return (
                   <article
                     key={article.slug}
-                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_22px_-14px_rgba(8,37,87,0.14)] transition duration-200 hover:-translate-y-0.5 hover:border-[#0B5FA5]/35 hover:shadow-[0_18px_36px_-18px_rgba(8,37,87,0.22)] dark:border-white/10 dark:bg-[#102038]"
+                    className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[0_6px_22px_-14px_rgba(8,37,87,0.14)] transition duration-200 hover:-translate-y-0.5 hover:border-[#0B5FA5]/35 hover:shadow-[0_18px_36px_-18px_rgba(8,37,87,0.22)] dark:border-white/10 dark:bg-[#102038]"
                   >
                     {/* 3px Color-Coded Practice Top Rule */}
                     <div className="h-[3.5px] w-full" style={{ backgroundColor: style.bar }} />
@@ -502,7 +502,7 @@ export default async function InsightCenterPage({
         {/* ================================================================= */}
         <section
           aria-label="Perangkat kerja dan referensi HRD"
-          className="mt-14 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_8px_28px_-16px_rgba(8,37,87,0.12)] sm:p-8 dark:border-white/10 dark:bg-[#102038]"
+          className="mt-14 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 shadow-[0_8px_28px_-16px_rgba(8,37,87,0.12)] sm:p-8 dark:border-white/10 dark:bg-[#102038]"
         >
           <div className="flex flex-col justify-between gap-3 border-b border-slate-200/80 pb-5 sm:flex-row sm:items-end dark:border-white/10">
             <div className="seraya-heading-bar">
