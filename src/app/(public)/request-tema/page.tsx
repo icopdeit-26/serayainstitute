@@ -90,7 +90,7 @@ export default async function CustomTopicRequestPage({
           <div className="inline-flex items-center gap-2.5">
             <span className="h-[2px] w-6 bg-[#A8843E]" aria-hidden="true" />
             <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1B4B8A] dark:text-[#D4B474]">
-              PENGEMBANGAN KURIKULUM KUSTOM
+              {isEn ? "CUSTOM CURRICULUM DESIGN" : "PENGEMBANGAN KURIKULUM KUSTOM"}
             </span>
           </div>
           <h1 className="mt-3 max-w-3xl font-editorial text-3xl font-medium leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
@@ -152,7 +152,7 @@ export default async function CustomTopicRequestPage({
 
               <div className="p-5">
                 <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
-                  {isEn ? "ALUR PENYUSUNAN KURIKULUM" : "ALUR PENYUSUNAN TEMA KUSTOM"}
+                  {isEn ? "CUSTOM CURRICULUM WORKFLOW" : "ALUR PENYUSUNAN TEMA KUSTOM"}
                 </p>
                 <ol className="mt-4 space-y-3.5">
                   {processSteps.map((st) => (
