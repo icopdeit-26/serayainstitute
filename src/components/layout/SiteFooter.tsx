@@ -41,7 +41,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
   const logoFullSrc = settings.brand.logoFullUrl || "/brand/seraya-logo.png";
 
   return (
-    <footer className="border-t border-slate-200/80 bg-white pb-24 text-[#082557] lg:pb-0 dark:border-white/10 dark:bg-[#081529] dark:text-white">
+    <footer className="border-t border-[var(--border-subtle)] bg-[var(--surface)] pb-24 text-[var(--text-primary)] lg:pb-0 dark:border-white/10 dark:bg-[#071528] dark:text-white">
       <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid gap-7 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12">
           {/* Column 1: Official Seraya Institute Logo + Direct Lead CTA */}
@@ -200,7 +200,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
       </div>
 
       {/* BOOST-inspired Solid Brand Blue Bottom Copyright Strip */}
-      <div className="bg-[#0B5FA5] text-white">
+      <div className="border-t border-white/10 bg-[#071528] text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p className="text-white/95">
             &copy; {new Date().getFullYear()}{" "}
