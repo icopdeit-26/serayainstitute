@@ -90,10 +90,10 @@ export default async function CustomTopicRequestPage({
           <div className="inline-flex items-center gap-2.5">
             <span className="h-[2px] w-6 bg-[#A8843E]" aria-hidden="true" />
             <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1B4B8A] dark:text-[#D4B474]">
-              Custom Curriculum &amp; TNA Desk
+              {isEn ? "CUSTOM CURRICULUM DESIGN" : "PENGEMBANGAN KURIKULUM KUSTOM"}
             </span>
           </div>
-          <h1 className="mt-3 max-w-3xl text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
+          <h1 className="mt-3 max-w-3xl font-editorial text-3xl font-medium leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
             {isEn
               ? "Request a Custom Training Topic for Your Institution"
               : "Request Tema Pelatihan Khusus Institusi Anda"}
