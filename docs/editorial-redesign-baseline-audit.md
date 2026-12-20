@@ -30,7 +30,7 @@ The repository already contains a 14-template design specification and full-page
 1. GitHub reports this repository as **public**.
 2. The tracked `storage/catalog-price-documents/` directory contains commercial catalogue/pricing deliverables, including a master program pricing calendar workbook and other catalogue/pricing documents. The prior merged PR #1 also explicitly identified these tracked materials as a confidentiality concern.
 3. The baseline `main` branch reports `protected: false`, and the repository rulesets endpoint returned an empty list. PR #1 recommended required PR checks/reviews and no force-push/deletion, but those administrative controls are not evidenced as configured.
-4. This audit branch does not change repository visibility, rewrite history, delete tracked assets, or configure repository administration. Those actions require a separate owner-approved security operation. Treat the commercial files as exposed until the owner confirms their classification and remediation.
+4. This audit branch does not change repository visibility, rewrite history, delete tracked assets, or configure repository administration. Those actions require a separate owner-approved security operation. The owner has explicitly confirmed that the catalogue and pricing documents are approved for public access. Their presence is therefore not treated as a confidentiality incident for this project. This approval does not establish that unrelated secrets or personal data may be public; those remain subject to normal scanning and review.
 
 ### P1 — Editorial visual consistency
 
