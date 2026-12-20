@@ -462,7 +462,7 @@ export default async function ProgramDetailPage({
           {/* LEFT MAIN COLUMN (8 cols) */}
           <div className="space-y-6 lg:col-span-8">
             {/* Card 1: Latar Belakang, Relevansi Bisnis & Regulasi */}
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(8,37,87,0.12)] dark:border-white/10 dark:bg-[#102038]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 shadow-[0_6px_24px_-12px_rgba(8,37,87,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <h2 className="seraya-heading-bar font-sans text-xl font-extrabold tracking-tight text-[#082557] dark:text-white">
                 Latar Belakang, Relevansi Bisnis &amp; Regulasi
               </h2>
@@ -552,7 +552,7 @@ export default async function ProgramDetailPage({
             </div>
 
             {/* Card 2: Tujuan Pembelajaran, Kompetensi & Pokok Bahasan */}
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(8,37,87,0.12)] dark:border-white/10 dark:bg-[#102038]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 shadow-[0_6px_24px_-12px_rgba(8,37,87,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <h2 className="seraya-heading-bar font-sans text-xl font-extrabold tracking-tight text-[#082557] dark:text-white">
                 Tujuan Pembelajaran, Kompetensi &amp; Pokok Bahasan
               </h2>
@@ -621,7 +621,7 @@ export default async function ProgramDetailPage({
             </div>
 
             {/* Card 3: Deliverable Kegiatan, Learning Outcomes & Metodologi */}
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <h2 className="font-sans text-xl font-extrabold tracking-tight text-[#0F2342] dark:text-white">
                 Deliverable Kegiatan, Learning Outcomes &amp; Metodologi
               </h2>
@@ -702,7 +702,7 @@ export default async function ProgramDetailPage({
             {/* Optional Structured Syllabus & Public Preview Assets (Managed in Admin) */}
             {(Array.isArray(program.syllabusJson) && program.syllabusJson.length > 0) ||
             program.trainingAssets.length > 0 ? (
-              <div className="space-y-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
+              <div className="space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
                 {Array.isArray(program.syllabusJson) && program.syllabusJson.length > 0 && (
                   <div>
                     <h2 className="font-sans text-lg font-extrabold text-[#0F2342] dark:text-white">
@@ -779,7 +779,7 @@ export default async function ProgramDetailPage({
           {/* RIGHT SIDEBAR RAIL (4 cols) */}
           <aside className="space-y-6 lg:col-span-4">
             {/* Sidebar Card 1: Informasi Program */}
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <div className="flex items-center gap-2 border-b border-slate-100 pb-3.5 dark:border-white/10">
                 <CalendarCheck2 className="h-5 w-5 text-[#102A52] dark:text-[#F3CB6E]" />
                 <h2 className="font-sans text-base font-extrabold text-[#0F2342] dark:text-white">
@@ -876,7 +876,7 @@ export default async function ProgramDetailPage({
             />
 
             {/* Sidebar Card 3: Fokus dalam Learning Pathway */}
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <div className="flex items-center gap-2">
                 <Network className="h-4.5 w-4.5 shrink-0 text-[#D4A039]" />
                 <h3 className="font-sans text-[15px] font-extrabold text-[#0F2342] dark:text-white">
