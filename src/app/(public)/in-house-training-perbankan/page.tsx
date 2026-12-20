@@ -203,14 +203,14 @@ export default async function InHouseTrainingPage() {
       {/* ================================================================= */}
       {/* 1. EXECUTIVE HERO BAND (Big 4 Institutional Navy Split Layout)    */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#061830] text-white">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#0B1F3A] text-white">
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#A8843E] via-[#E2C78E] to-[#A8843E]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          className="hidden"
           style={{
             backgroundImage:
               "linear-gradient(to right, #FFFFFF 1px, transparent 1px), linear-gradient(to bottom, #FFFFFF 1px, transparent 1px)",
@@ -219,7 +219,7 @@ export default async function InHouseTrainingPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="hidden"
           style={{
             background:
               "radial-gradient(ellipse 60% 80% at 88% 18%, rgba(27,75,138,0.42), transparent 60%)",
@@ -290,12 +290,12 @@ export default async function InHouseTrainingPage() {
               </div>
             </div>
 
-            {/* Right: Executive Brief Dossier Panel */}
+            {/* Right: Ringkasan Layanan Dossier Panel */}
             <div className="lg:col-span-5">
-              <div className="border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-7">
+              <div className="border border-white/15 bg-white/[0.04] p-6  sm:p-7">
                 <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
                   <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#E2C78E]">
-                    Executive Brief
+                    Ringkasan Layanan
                   </span>
                   <span className="font-mono text-[10.5px] tracking-wider text-slate-300/75">
                     IN-HOUSE 2027
@@ -380,7 +380,7 @@ export default async function InHouseTrainingPage() {
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-[2px] w-7 bg-[#A8843E]" aria-hidden="true" />
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#A8843E]">
-                  Exhibit 01 · Metodologi Pelaksanaan
+                  01 · METODE PELAKSANAAN
                 </span>
               </div>
               <h2 className="mt-2.5 font-editorial text-2xl font-semibold leading-tight text-[var(--text-primary)] sm:text-3xl">
@@ -388,7 +388,7 @@ export default async function InHouseTrainingPage() {
               </h2>
             </div>
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              End-to-End Governance
+              Alur Pelaksanaan
             </span>
           </div>
 
@@ -436,7 +436,7 @@ export default async function InHouseTrainingPage() {
             <div className="border-b border-[var(--border-subtle)] pb-5">
               <span className="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#A8843E]">
                 <Calculator className="h-3.5 w-3.5" />
-                Exhibit 02 · Analisis Titik Impas Anggaran
+                02 · SIMULASI ANGGARAN
               </span>
               <h2
                 id="breakeven-heading"
