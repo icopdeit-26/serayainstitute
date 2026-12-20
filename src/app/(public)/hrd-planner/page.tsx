@@ -125,7 +125,7 @@ export default async function HrdTrainingPlannerPage() {
                   </span>
                 </div>
 
-                <h1 className="mt-3.5 font-sans text-3xl font-extrabold leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[42px] dark:text-white">
+                <h1 className="mt-3.5 font-editorial text-3xl font-medium leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[42px] dark:text-white">
                   HRD Training Planner —{" "}
                   <span className="text-[#0B5FA5] dark:text-[#7CC4FA]">
                     Petakan Kebutuhan &amp; Rekomendasi Program
