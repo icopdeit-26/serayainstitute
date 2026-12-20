@@ -107,7 +107,7 @@ export default async function PathwayPage({
           <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider">
             Learning Pathway · {pathway.certification || "Jalur Karier"}
           </span>
-          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{pathway.nameId}</h1>
+          <h1 className="mt-3 font-editorial text-3xl font-medium text-white sm:text-4xl">{pathway.nameId}</h1>
           <p className="mt-3 max-w-2xl text-sm text-white/90">{pathway.descriptionId}</p>
         </div>
       </section>

@@ -185,7 +185,7 @@ export default async function FlagshipDetailPage({
               {flg.durationLabel} · {flg.format}
             </span>
           </div>
-          <h1 className="mt-4 max-w-4xl text-3xl font-bold text-white sm:text-4xl">{flg.titleId}</h1>
+          <h1 className="mt-4 max-w-4xl font-editorial text-3xl font-medium text-white sm:text-4xl">{flg.titleId}</h1>
           <p className="mt-3 max-w-3xl text-base text-white/90">{flg.taglineId}</p>
           <p className="mt-4 text-xs text-white/75">
             <strong>Target Peserta:</strong> {flg.target}

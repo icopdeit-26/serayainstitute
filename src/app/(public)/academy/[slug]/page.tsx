@@ -109,7 +109,7 @@ export default async function AcademyDetailPage({
           <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold tracking-widest">
             ACADEMY #{academy.no} · {academy.code} · {cards.length} PROGRAM
           </span>
-          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{academy.nameId}</h1>
+          <h1 className="mt-3 font-editorial text-3xl font-medium text-white sm:text-4xl">{academy.nameId}</h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/90 sm:text-base">
             {academy.focusId}
           </p>

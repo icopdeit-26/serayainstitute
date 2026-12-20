@@ -132,7 +132,7 @@ export default async function SegmentSolutionPage({
           <span className="inline-flex rounded-full bg-[var(--royal)]/12 px-3.5 py-1 text-xs font-bold text-[var(--royal)]">
             Segmen: {segment.nameId}
           </span>
-          <h1 className="mt-3 max-w-4xl text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
+          <h1 className="mt-3 max-w-4xl font-editorial text-3xl font-medium text-[var(--text-primary)] sm:text-5xl">
             {copy.heroHeadline || `Solusi Pembelajaran untuk ${segment.nameId}`}
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
