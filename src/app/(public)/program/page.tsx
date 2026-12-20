@@ -184,7 +184,7 @@ export default async function ProgramExplorerPage({
                   </span>
                 </div>
 
-                <h1 className="mt-3.5 font-sans text-3xl font-extrabold leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[44px] dark:text-white">
+                <h1 className="mt-3.5 font-editorial text-3xl font-medium leading-[1.12] tracking-tight text-[#082557] sm:text-4xl lg:text-[44px] dark:text-white">
                   Program Pengembangan Kompetensi{" "}
                   <span className="text-[#0B5FA5] dark:text-[#7CC4FA]">Perbankan &amp; LJK</span>
                 </h1>
