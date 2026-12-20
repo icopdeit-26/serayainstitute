@@ -195,10 +195,10 @@ export default async function HomePage() {
             href: "/tna?tab=rfq",
           },
         }));
-  const section = "mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-16 lg:px-8";
-  const card = "group block rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_18px_-10px_rgba(8,37,87,0.12)] transition duration-200 hover:-translate-y-0.5 hover:border-[#0B5FA5]/40 hover:shadow-[0_14px_28px_-14px_rgba(11,95,165,0.2)] focus-visible:outline-2 focus-visible:outline-[#0B5FA5] sm:p-5 dark:border-white/10 dark:bg-[#102038]";
-  const heading = "font-sans text-xl font-extrabold uppercase tracking-tight text-[#082557] sm:text-[28px] dark:text-white";
-  const description = "mt-1.5 text-xs leading-relaxed text-[#52627A] sm:mt-2 sm:text-sm dark:text-slate-300";
+  const section = "mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8";
+  const card = "group block rounded-xl border border-[var(--border-subtle)] bg-[var(--card-bg)] p-4 shadow-[0_1px_3px_rgba(11,31,58,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--royal)]/35 hover:shadow-[0_12px_28px_-18px_rgba(11,31,58,0.22)] focus-visible:outline-2 focus-visible:outline-[var(--royal)] sm:p-5";
+  const heading = "font-editorial text-[clamp(1.55rem,2.2vw,2rem)] font-medium leading-tight tracking-[-0.025em] text-[var(--navy)] dark:text-white";
+  const description = "mt-2 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] sm:mt-2.5 sm:text-[15px]";
   const waUrl = buildWhatsAppUrl(
     settings.contact.whatsappNumber,
     `Halo Tim ${settings.brand.name}, saya ingin berkonsultasi mengenai program training & penawaran resmi untuk institusi kami.`
