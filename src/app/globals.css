@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #082557;
-  --navy-deep: #061A3E;
-  --royal: #0B5FA5;
-  --royal-hover: #084B84;
-  --ice-blue: #E8F2FC;
-  --gold: #F5B81A;
-  --gold-light: #F7D44C;
+  --navy: #0B1F3A;
+  --navy-deep: #071528;
+  --royal: #1B4B8A;
+  --royal-hover: #153D70;
+  --ice-blue: #EDF2F8;
+  --gold: #A8843E;
+  --gold-light: #D4B474;
   --teal: #0F766E;
   --surface: #F7F9FC;
-  --surface-muted: #EEF4FB;
+  --surface-muted: #EEF2F7;
   --card-bg: #FFFFFF;
   --text-primary: #14223B;
   --text-secondary: #52627A;
-  --border-subtle: rgba(8, 37, 87, 0.1);
-  --border-strong: rgba(8, 37, 87, 0.18);
+  --border-subtle: rgba(11, 31, 58, 0.11);
+  --border-strong: rgba(11, 31, 58, 0.18);
   --level-basic: #0F766E;
-  --level-intermediate: #0B5FA5;
+  --level-intermediate: #1B4B8A;
   --level-advanced: #5B439E;
-  --level-executive-bg: #082557;
-  --level-executive-text: #F7D44C;
+  --level-executive-bg: #0B1F3A;
+  --level-executive-text: #E2C78E;
   --radius-card: 16px;
   --radius-pill: 9999px;
   --radius-modal: 20px;
@@ -51,8 +51,9 @@
   }
 
   h1, h2 {
-    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
   .font-editorial {
@@ -99,23 +100,23 @@
   position: relative;
   background-color: var(--card-bg);
   background-image:
-    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(11, 95, 165, 0.08), transparent 60%),
-    radial-gradient(ellipse 50% 70% at 0% 100%, rgba(245, 184, 26, 0.08), transparent 60%),
-    linear-gradient(180deg, #FFFFFF 0%, #F4F8FD 100%);
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(27, 75, 138, 0.07), transparent 60%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, rgba(168, 132, 62, 0.06), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%);
 }
 
 .dark .rti-page-aura {
   background-image:
-    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(11, 95, 165, 0.18), transparent 60%),
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(27, 75, 138, 0.16), transparent 60%),
     linear-gradient(180deg, var(--card-bg) 0%, var(--surface) 100%);
 }
 
 /* Signature Seraya × BOOST Corporate Blue surface */
 .rti-hex-grid {
-  background-color: #082557;
+  background-color: #0B1F3A;
   background-image:
-    radial-gradient(ellipse 55% 75% at 92% 10%, rgba(245, 184, 26, 0.2), transparent 55%),
-    linear-gradient(135deg, #082557 0%, #0B5FA5 70%, #094D88 100%);
+    radial-gradient(ellipse 55% 75% at 92% 10%, rgba(168, 132, 62, 0.18), transparent 55%),
+    linear-gradient(135deg, #0B1F3A 0%, #1B4B8A 70%, #153D70 100%);
 }
 
 /* Delicate dot lattice overlay */
@@ -143,7 +144,7 @@
     bottom: 0.15em;
     width: 4px;
     border-radius: 9999px;
-    background: linear-gradient(180deg, #F7D44C 0%, #F5B81A 100%);
+    background: linear-gradient(180deg, #D4B474 0%, #A8843E 100%);
   }
 
   /* Primary & Outlined Pill CTAs */
@@ -153,15 +154,15 @@
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    background-color: #0B5FA5;
+    background-color: var(--royal);
     color: #FFFFFF;
     font-weight: 700;
     transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-    box-shadow: 0 6px 18px -8px rgba(11, 95, 165, 0.55);
+    box-shadow: 0 6px 18px -8px rgba(27, 75, 138, 0.42);
   }
 
   .seraya-pill-primary:hover {
-    background-color: #084B84;
+    background-color: var(--royal-hover);
     transform: translateY(-1px);
   }
 
@@ -171,16 +172,16 @@
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    border: 1.5px solid #0B5FA5;
+    border: 1.5px solid var(--royal);
     background-color: #FFFFFF;
-    color: #0B5FA5;
+    color: var(--royal);
     font-weight: 700;
     transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
   }
 
   .seraya-pill-outline:hover {
-    background-color: #E8F2FC;
-    color: #082557;
+    background-color: #EDF2F8;
+    color: var(--navy);
   }
 
   /* Structured institutional card — crisp borders, measured elevation.
@@ -190,8 +191,8 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
     box-shadow:
-      0 2px 6px rgba(8, 37, 87, 0.04),
-      0 10px 24px -14px rgba(8, 37, 87, 0.09);
+      0 2px 6px rgba(11, 31, 58, 0.04),
+      0 10px 24px -14px rgba(11, 31, 58, 0.09);
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 180ms ease;
@@ -199,10 +200,10 @@
 
   .rti-card-hover:hover {
     transform: translateY(-2px);
-    border-color: rgba(11, 95, 165, 0.35);
+    border-color: rgba(27, 75, 138, 0.3);
     box-shadow:
-      0 4px 10px rgba(8, 37, 87, 0.06),
-      0 16px 32px -14px rgba(11, 95, 165, 0.16);
+      0 4px 10px rgba(11, 31, 58, 0.06),
+      0 16px 32px -14px rgba(27, 75, 138, 0.14);
   }
 
   .dark .rti-card {
