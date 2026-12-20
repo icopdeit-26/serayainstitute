@@ -69,7 +69,7 @@ export default async function AnnualCalendarPage() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#E2C78E]">
                 <CalendarCheck2 className="h-3.5 w-3.5" /> Annual Training Roadmap 2027
               </span>
-              <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
+              <h1 className="mt-3 font-editorial text-3xl font-medium text-[var(--text-primary)] sm:text-5xl">
                 Kalender Pembelajaran Perbankan 12 Bulan
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
