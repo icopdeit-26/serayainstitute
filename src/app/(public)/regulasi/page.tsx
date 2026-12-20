@@ -102,7 +102,7 @@ export default async function RegulatoryReferencePage() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#E2C78E]">
                 <Radar className="h-3.5 w-3.5" /> Status Data Per 21 November 2026
               </span>
-              <h1 className="mt-3 max-w-4xl text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
+              <h1 className="mt-3 max-w-4xl font-editorial text-3xl font-medium text-[var(--text-primary)] sm:text-5xl">
                 Referensi Regulasi, Radar 2027 &amp; Dinamika Bisnis Perbankan
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
@@ -771,7 +771,7 @@ export default async function RegulatoryReferencePage() {
                   className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4"
                 >
                   <div>
-                    <p className="font-editorial text-3xl font-bold text-[#0B1F3A] dark:text-[#E2C78E] tabular-nums">
+                    <p className="font-editorial font-editorial text-3xl font-medium text-[#0B1F3A] dark:text-[#E2C78E] tabular-nums">
                       {item.percentage}
                     </p>
                     <p className="mt-1.5 text-xs font-bold text-[var(--text-primary)]">
