@@ -115,7 +115,7 @@ export default async function InsightArticlePage({
             </span>
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl">
+          <h1 className="mt-4 font-editorial text-3xl font-medium leading-tight text-[var(--text-primary)] sm:text-4xl">
             {article.title}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
