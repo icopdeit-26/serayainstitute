@@ -314,7 +314,7 @@ export default async function HrdSolutionCenterPage() {
       {/* ================================================================= */}
       {/* 1. EXECUTIVE HERO BAND (Big 4 Institutional Navy Split Layout)    */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#061830] text-white">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#0B1F3A] text-white">
         {/* Crisp top gold hairline */}
         <div
           aria-hidden="true"
@@ -323,7 +323,7 @@ export default async function HrdSolutionCenterPage() {
         {/* Subtle architectural drafting grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          className="hidden"
           style={{
             backgroundImage:
               "linear-gradient(to right, #FFFFFF 1px, transparent 1px), linear-gradient(to bottom, #FFFFFF 1px, transparent 1px)",
@@ -333,7 +333,7 @@ export default async function HrdSolutionCenterPage() {
         {/* Soft directional navy spotlight */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="hidden"
           style={{
             background:
               "radial-gradient(ellipse 60% 80% at 88% 18%, rgba(27,75,138,0.42), transparent 60%)",
@@ -400,10 +400,10 @@ export default async function HrdSolutionCenterPage() {
 
             {/* Right Column: Big 4 Executive Summary Dossier */}
             <div className="lg:col-span-5">
-              <div className="border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-7">
+              <div className="border border-white/15 bg-white/[0.04] p-6  sm:p-7">
                 <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
                   <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#E2C78E]">
-                    Executive Brief
+                    Ringkasan Layanan
                   </span>
                   <span className="font-mono text-[10.5px] tracking-wider text-slate-300/75">
                     KATALOG 2027
