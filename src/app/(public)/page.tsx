@@ -27,7 +27,8 @@ import {
 import {
   VerifiedProofSection,
 } from "@/components/home/HomeSections";
-import { HomeHeroCarousel, type HomeHeroSlideItem } from "@/components/home/HomeHeroCarousel";
+import type { HomeHeroSlideItem } from "@/components/home/HomeHeroCarousel";
+import { HomeHeroEditorial } from "@/components/home/HomeHeroEditorial";
 import { HomeAcademyShowcase } from "@/components/home/HomeAcademyShowcase";
 import { MobileHomeExperience } from "@/components/home/MobileHomeExperience";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -240,7 +241,7 @@ export default async function HomePage() {
 
   const blocks: Record<(typeof homeBlockTypes)[number], React.ReactNode> = {
     HERO_CAROUSEL: (
-      <HomeHeroCarousel slides={heroSlides} programCount={home.stats.programs} />
+      <HomeHeroEditorial slides={heroSlides} programCount={home.stats.programs} />
     ),
     FACTUAL_STATS: (
       <section
