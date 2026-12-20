@@ -121,7 +121,7 @@ export default async function HotTopicDetailPage({
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--navy)] px-3.5 py-1 text-xs font-bold text-[#E5C88A]">
             <Flame className="h-3.5 w-3.5" /> Future-Ready Banking 2027 · Prioritas #0{topic.no}
           </span>
-          <h1 className="mt-3 max-w-4xl text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
+          <h1 className="mt-3 max-w-4xl font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {topic.titleId}
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
