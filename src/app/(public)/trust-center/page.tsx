@@ -21,7 +21,7 @@ export default function TrustCenterPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <p className="text-xs font-bold uppercase tracking-wider text-[var(--royal)]">HRD & Procurement</p>
-      <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">Trust Center</h1>
+      <h1 className="mt-3 font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl">Trust Center</h1>
       <p className="mt-4 max-w-3xl leading-relaxed text-[var(--text-secondary)]">Informasi untuk membantu institusi melakukan due diligence sebelum memilih mitra pembelajaran. Identitas trainer, testimoni, logo dan referensi klien hanya boleh dipublikasikan setelah verifikasi dan persetujuan yang sesuai.</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((item) => (
